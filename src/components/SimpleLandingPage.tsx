@@ -774,6 +774,7 @@ export const SimpleLandingPage: React.FC<SimpleLandingPageProps> = ({
                 <span>신짜오투어 (XinChao Tour)</span>
               </p>
               <p><strong className="text-slate-300">상호:</strong> {COMPANY_INFO.brandName} ({COMPANY_INFO.name}) | <strong className="text-slate-300">대표자:</strong> {COMPANY_INFO.representative}</p>
+              <p><strong className="text-slate-300">한국 주소:</strong> {COMPANY_INFO.koreaOffice}</p>
               <p><strong className="text-slate-300">현지 사무실:</strong> {COMPANY_INFO.vietnamOffice}</p>
               <p><strong className="text-slate-300">고객센터:</strong> {COMPANY_PHONE} | <strong className="text-slate-300">이메일:</strong> {COMPANY_INFO.email}</p>
               <p><strong className="text-slate-300">안전보증:</strong> {COMPANY_INFO.tourLicense}</p>

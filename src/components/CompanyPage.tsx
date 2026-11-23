@@ -243,6 +243,10 @@ export const CompanyPage: React.FC<CompanyPageProps> = ({ onOpenConsultation }) 
 
             <div className="space-y-3.5">
               <div className="flex items-start gap-3">
+                <span className="font-bold text-white w-24 shrink-0">한국 주소 :</span>
+                <span>{COMPANY_INFO.koreaOffice}</span>
+              </div>
+              <div className="flex items-start gap-3">
                 <span className="font-bold text-white w-24 shrink-0">현지 사무실 :</span>
                 <span>{COMPANY_INFO.vietnamOffice}</span>
               </div>

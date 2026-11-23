@@ -280,6 +280,9 @@ export const Footer: React.FC<FooterProps> = ({
                   <strong className="text-slate-200">상호명:</strong> {COMPANY_INFO.brandName} ({COMPANY_INFO.name}) | <strong className="text-slate-200">대표자:</strong> {COMPANY_INFO.representative}
                 </p>
                 <p>
+                  <strong className="text-slate-200">한국 주소:</strong> {COMPANY_INFO.koreaOffice}
+                </p>
+                <p>
                   <strong className="text-slate-200">현지 사무실:</strong> {COMPANY_INFO.vietnamOffice}
                 </p>
                 <p>

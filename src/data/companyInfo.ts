@@ -14,6 +14,7 @@ export interface CompanyInfo {
   kakaoChannel: string;
   officeAddress: string;
   address?: string;
+  koreaOffice: string;
   vietnamOffice: string;
   businessNumber?: string;
   tourLicense: string;
@@ -41,6 +42,7 @@ export const COMPANY_INFO: CompanyInfo = {
   kakaoChannel: 'https://pf.kakao.com/_xincaotour',
   officeAddress: '394B Điện Biên Phủ, Phường Thanh Khê, Thành phố Đà Nẵng, Việt Nam',
   address: '394B Điện Biên Phủ, Phường Thanh Khê, Thành phố Đà Nẵng, Việt Nam',
+  koreaOffice: '강원도 영월군 김삿갓면 영월동로 1278',
   vietnamOffice: '394B Điện Biên Phủ, Phường Thanh Khê, Thành phố Đà Nẵng, Việt Nam (현지 사무실)',
   tourLicense: '관광사업등록 및 기획여행보증보험 1억원 가입',
   workingHours: '연중무휴 24시간 한국어 카카오톡 & 전화 긴급 지원',
