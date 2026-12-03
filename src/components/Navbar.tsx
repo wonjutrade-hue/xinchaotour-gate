@@ -86,21 +86,22 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-xs border-b border-slate-100">
       {/* Top Banner Bar */}
       <div className="bg-gradient-to-r from-slate-950 via-teal-950 to-slate-950 text-slate-200 text-xs py-1.5 px-3 sm:px-4 border-b border-teal-900/30">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 overflow-x-auto scrollbar-none">
-          <div className="flex items-center gap-2 text-slate-300 text-[11px] sm:text-xs shrink-0 whitespace-nowrap">
-            <span className="flex items-center gap-1.5 font-black text-emerald-300">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+          <div className="min-w-0 flex-1 flex items-center gap-2 text-slate-300 text-[11px] sm:text-xs overflow-hidden">
+            <span className="flex items-center gap-1 font-black text-emerald-300 min-w-0 truncate">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span>100% 현지 직영 · VITRACO TOUR 공식 MOU 파트너십 (단독 VIP 리무진 직영 배차)</span>
+              <span className="truncate hidden xl:inline">100% 현지 직영 · VITRACO TOUR 공식 MOU 파트너십 (단독 VIP 리무진 직영 배차)</span>
+              <span className="truncate xl:hidden">100% 현지 직영 · VITRACO MOU</span>
             </span>
-            <span className="hidden lg:inline-block text-teal-800">|</span>
+            <span className="hidden lg:inline-block text-teal-800 shrink-0">|</span>
             {/* Live Exchange Rate Indicator */}
             <button
               onClick={onOpenRateCalculator}
-              className="hidden sm:inline-flex items-center gap-1 text-slate-300 hover:text-emerald-300 transition cursor-pointer font-bold bg-white/5 px-2 py-0.5 rounded-md border border-white/10"
+              className="hidden md:inline-flex items-center gap-1 text-slate-300 hover:text-emerald-300 transition cursor-pointer font-bold bg-white/5 px-2 py-0.5 rounded-md border border-white/10 shrink-0 whitespace-nowrap"
               title="실시간 베트남 동(VND) 현찰 살 때 환율 계산기 열기"
             >
               <DollarSign className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-              <span>현찰 살때: 1,000원 ≒ <strong className="text-amber-300">{vndPerThousandKRW.toLocaleString()}동</strong> (100동당 {cashBuyRate100.toFixed(2)}원)</span>
+              <span>1,000원 ≒ <strong className="text-amber-300">{vndPerThousandKRW.toLocaleString()}동</strong> <span className="hidden 2xl:inline">(100동당 {cashBuyRate100.toFixed(2)}원)</span></span>
             </button>
 
             {/* Live Flights Trigger Button */}
@@ -120,19 +121,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }
                 }
               }}
-              className="inline-flex items-center gap-1 text-slate-200 hover:text-amber-300 transition cursor-pointer font-bold bg-teal-500/20 hover:bg-teal-500/30 px-2.5 py-0.5 rounded-md border border-teal-400/40 text-[11px] sm:text-xs"
+              className="hidden sm:inline-flex items-center gap-1 text-slate-200 hover:text-amber-300 transition cursor-pointer font-bold bg-teal-500/20 hover:bg-teal-500/30 px-2 py-0.5 rounded-md border border-teal-400/40 text-[11px] shrink-0 whitespace-nowrap"
               title="베트남 주요 공항(다낭 DAD, 하노이 HAN 등) 실시간 항공편 운항 정보"
             >
-              <Plane className="w-3.5 h-3.5 text-teal-300 shrink-0" />
-              <span>✈️ 실시간 항공편 (DAD/HAN)</span>
+              <Plane className="w-3 h-3 text-teal-300 shrink-0" />
+              <span>실시간 항공편</span>
             </button>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-2.5 text-xs shrink-0 whitespace-nowrap ml-auto">
+          <div className="flex items-center gap-1.5 sm:gap-2 text-xs shrink-0 whitespace-nowrap">
             {/* Travel info guide trigger */}
             <button
               onClick={() => handleItemClick('travel_info')}
-              className="hidden xl:flex items-center gap-1 text-slate-200 hover:text-amber-300 transition cursor-pointer text-xs font-bold"
+              className="hidden 2xl:flex items-center gap-1 text-slate-200 hover:text-amber-300 transition cursor-pointer text-xs font-bold"
             >
               <BookOpen className="w-3 h-3 text-amber-400" />
               <span>여행정보 꿀팁</span>
@@ -142,7 +143,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {onOpenAiAssistant && (
               <button
                 onClick={onOpenAiAssistant}
-                className="hidden xl:flex items-center gap-1 text-teal-300 hover:text-white transition cursor-pointer text-xs font-bold bg-teal-500/20 px-2 py-0.5 rounded-md border border-teal-400/30"
+                className="hidden 2xl:flex items-center gap-1 text-teal-300 hover:text-white transition cursor-pointer text-xs font-bold bg-teal-500/20 px-2 py-0.5 rounded-md border border-teal-400/30"
               >
                 <Bot className="w-3.5 h-3.5" />
                 <span>AI 상담</span>
@@ -152,7 +153,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Phone button */}
             <a
               href={COMPANY_PHONE_TEL}
-              className="hidden md:flex items-center gap-1 text-slate-200 hover:text-emerald-300 font-bold transition"
+              className="hidden lg:flex items-center gap-1 text-slate-200 hover:text-emerald-300 font-bold transition"
             >
               <PhoneCall className="w-3 h-3 text-emerald-400" />
               <span>{COMPANY_PHONE}</span>
@@ -165,7 +166,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 e.preventDefault();
                 handleItemClick('dev_products');
               }}
-              className="hidden lg:inline-flex items-center gap-1 text-amber-200 hover:text-white font-extrabold transition cursor-pointer bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:bg-amber-500/30 px-2 py-0.5 rounded-md border border-amber-400/40 text-[11px]"
+              className="hidden xl:inline-flex items-center gap-1 text-amber-200 hover:text-white font-extrabold transition cursor-pointer bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:bg-amber-500/30 px-2 py-0.5 rounded-md border border-amber-400/40 text-[11px]"
               title="협력사 VITRACO TOUR 베트남 관광 상품 (베트남 현지 가격 복사본)"
             >
               <Sparkles className="w-3 h-3 text-amber-300" />
@@ -188,11 +189,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Admin trigger button */}
             {onOpenAdmin && (
               <button
-                onClick={onOpenAdmin}
-                className="text-[11px] bg-slate-900 hover:bg-slate-800 text-amber-300 hover:text-amber-200 flex items-center gap-1 px-2 py-0.5 rounded-md border border-amber-400/40 transition cursor-pointer font-bold shrink-0"
+                onClick={() => onOpenAdmin()}
+                className="text-[11px] bg-amber-400 hover:bg-amber-300 text-slate-950 flex items-center gap-1 px-2.5 py-0.5 rounded-md border border-amber-300 transition cursor-pointer font-black shrink-0 shadow-xs"
                 title="관리자 모드 (상품 등록·수정·관리)"
               >
-                <Lock className="w-3 h-3 text-amber-400" />
+                <Lock className="w-3 h-3 text-slate-950" />
                 <span>관리자</span>
               </button>
             )}
@@ -211,7 +212,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           />
 
           {/* Desktop Navigation Links - Always Single Row */}
-          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 shrink-0 flex-nowrap whitespace-nowrap">
+          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 min-w-0 overflow-x-auto scrollbar-none whitespace-nowrap">
             {navItems.map(item => {
               const isActive = currentPage === item.key;
               return (
@@ -282,6 +283,18 @@ export const Navbar: React.FC<NavbarProps> = ({
               <CalendarCheck className="w-3.5 h-3.5" />
               <span>1:1 상담</span>
             </button>
+
+            {/* Quick Admin / Content Edit button in Main Nav */}
+            {onOpenAdmin && (
+              <button
+                onClick={() => onOpenAdmin()}
+                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 hover:text-amber-200 text-xs font-black border border-amber-400/40 transition shadow-xs cursor-pointer shrink-0 whitespace-nowrap"
+                title="관리자 모드 (상품 등록·내용 수정·관리)"
+              >
+                <Lock className="w-3.5 h-3.5 text-amber-400" />
+                <span>수정/관리</span>
+              </button>
+            )}
 
             {/* Mobile Hamburger Toggle (only on smaller screens) */}
             <button
