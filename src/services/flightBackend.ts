@@ -1,4 +1,4 @@
-import { GoogleGenAI } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { FlightInfo, LiveFlightResponse, GroundingSource } from '../types.js';
 
 export interface AirportMeta {
@@ -1190,13 +1190,22 @@ Respond with a JSON block enclosed in \`\`\`json ... \`\`\` containing:
   ]
 }`;
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
+    const generatePromise = ai.models.generateContent({
+      model: 'gemini-4-hydrogen',
       contents: prompt,
       config: {
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
         tools: [{ googleSearch: {} }]
       }
     });
+
+    const timeoutMs = 20000;
+    const response = await Promise.race([
+      generatePromise,
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error(`Flight search grounding timed out after ${timeoutMs}ms`)), timeoutMs)
+      )
+    ]);
 
     const groundingMetadata = response.candidates?.[0]?.groundingMetadata;
     const searchQueries: string[] = (groundingMetadata?.webSearchQueries as string[]) || [];
@@ -1213,10 +1222,13 @@ Respond with a JSON block enclosed in \`\`\`json ... \`\`\` containing:
     let parsedFlights: FlightInfo[] = [];
 
     const text = response.text || '';
-    const jsonMatch = text.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
-    if (jsonMatch && jsonMatch[1]) {
+    const jsonFenceMatch = text.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
+    const rawJsonMatch = !jsonFenceMatch ? text.match(/\{[\s\S]*"flights"[\s\S]*\}/) : null;
+    const jsonCandidate = jsonFenceMatch?.[1] || rawJsonMatch?.[0];
+
+    if (jsonCandidate) {
       try {
-        const parsed = JSON.parse(jsonMatch[1]);
+        const parsed = JSON.parse(jsonCandidate);
         if (parsed.advisory && typeof parsed.advisory === 'string') {
           advisory = parsed.advisory;
         }

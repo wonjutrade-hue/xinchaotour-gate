@@ -15,9 +15,45 @@
       "kakaoClicks": 0,
       "phoneClicks": 0,
       "inquiries": 0
+    },
+    "2026-12-04": {
+      "date": "2026-12-04",
+      "uv": 1,
+      "pv": 2,
+      "kakaoClicks": 0,
+      "phoneClicks": 0,
+      "inquiries": 0
     }
   },
   "recentLogs": [
+    {
+      "id": "log-1796331761439-iv8b2",
+      "timestamp": "2026-12-03T21:02:41.439Z",
+      "date": "2026-12-04",
+      "hour": 6,
+      "page": "신짜오투어 홈페이지 메인",
+      "action": "page_view",
+      "device": "desktop",
+      "browser": "Chrome",
+      "os": "Windows",
+      "referrer": "구글 (Google)",
+      "sessionId": "ses-1796331584161-hrtl26d",
+      "ip": "14.191.***.199"
+    },
+    {
+      "id": "log-1796331761420-qf51p",
+      "timestamp": "2026-12-03T21:02:41.419Z",
+      "date": "2026-12-04",
+      "hour": 6,
+      "page": "신짜오투어 홈페이지 메인",
+      "action": "page_view",
+      "device": "desktop",
+      "browser": "Chrome",
+      "os": "Windows",
+      "referrer": "구글 (Google)",
+      "sessionId": "ses-1796331584161-hrtl26d",
+      "ip": "14.191.***.199"
+    },
     {
       "id": "log-1794242676643-0l94v",
       "timestamp": "2026-11-09T16:44:36.642Z",
@@ -789,18 +825,21 @@
       "ses-1794235630780-9s8rk18",
       "ses-1794223091051-gfacwyd",
       "ses-1794241182585-yi2zq72"
+    ],
+    "2026-12-04": [
+      "ses-1796331584161-hrtl26d"
     ]
   },
   "deviceCounts": {
     "mobile": 22,
-    "desktop": 32,
+    "desktop": 34,
     "tablet": 0
   },
   "referrerCounts": {
-    "구글 (Google)": 54
+    "구글 (Google)": 56
   },
   "pageViews": {
-    "신짜오투어 홈페이지 메인": 54
+    "신짜오투어 홈페이지 메인": 56
   },
   "productViews": {}
 }

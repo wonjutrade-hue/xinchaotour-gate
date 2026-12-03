@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { 
   Plane, 
   PlaneLanding, 
@@ -53,7 +53,15 @@ export const LiveFlightsWidget: React.FC<LiveFlightsWidgetProps> = ({
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const requestIdRef = useRef<number>(0);
+
   const loadFlights = async (airport: string, type: 'arrival' | 'departure', forceRefresh = false) => {
+    abortControllerRef.current?.abort();
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+    const reqId = ++requestIdRef.current;
+
     try {
       if (forceRefresh) {
         setRefreshing(true);
@@ -61,19 +69,26 @@ export const LiveFlightsWidget: React.FC<LiveFlightsWidgetProps> = ({
         setLoading(true);
       }
       setError(null);
-      const res = await flightService.getLiveFlights(airport, type, forceRefresh);
+      const res = await flightService.getLiveFlights(airport, type, forceRefresh, controller.signal);
+      if (reqId !== requestIdRef.current) return;
       setData(res);
     } catch (err: any) {
+      if (controller.signal.aborted || reqId !== requestIdRef.current) return;
       console.error('Failed to load live flight data:', err);
       setError('실시간 운항 정보를 불러오는 중 일시적인 오류가 발생했습니다.');
     } finally {
-      setLoading(false);
-      setRefreshing(false);
+      if (reqId === requestIdRef.current) {
+        setLoading(false);
+        setRefreshing(false);
+      }
     }
   };
 
   useEffect(() => {
     loadFlights(selectedAirport, flightType, false);
+    return () => {
+      abortControllerRef.current?.abort();
+    };
   }, [selectedAirport, flightType]);
 
   const handleManualRefresh = () => {

@@ -2,6 +2,7 @@ import express, { Request, Response } from 'express';
 import { GoogleGenAI } from '@google/genai';
 import { INITIAL_PRODUCTS } from '../src/data/seedProducts.js';
 import { Product, ConsultationRequest, VisitorLog, DailyVisitorStat, AnalyticsSummary } from '../src/types.js';
+import { fetchLiveFlightData } from '../src/services/flightBackend.js';
 
 let products: Product[] = [];
 let inquiries: ConsultationRequest[] = [];
@@ -29,6 +30,21 @@ app.get('/api/exchange-rates', async (req: Request, res: Response) => {
     res.json({ success: true, rates, lastUpdated: nowStr });
   } catch (err) {
     res.json({ success: true, rates: { USD: 1, KRW: 1352.5, VND: 25450.0 }, lastUpdated: '12:00' });
+  }
+});
+
+app.get('/api/flights/live', async (req: Request, res: Response) => {
+  try {
+    const airport = ((req.query.airport as string) || 'DAD').toUpperCase();
+    const type = (req.query.type === 'departure' ? 'departure' : 'arrival') as 'arrival' | 'departure';
+    const refresh = req.query.refresh === 'true';
+
+    const flightData = await fetchLiveFlightData(airport, type, refresh);
+    res.setHeader('Cache-Control', 'public, max-age=60');
+    res.json(flightData);
+  } catch (err: any) {
+    console.error('[Vercel API] Failed to get live flight data:', err);
+    res.status(500).json({ success: false, error: err.message });
   }
 });
 
@@ -162,9 +178,16 @@ app.post('/api/ai-consult', async (req: Request, res: Response) => {
   }
 
   try {
-    const ai = new GoogleGenAI({ apiKey });
+    const ai = new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build'
+        }
+      }
+    });
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-4-hydrogen',
       contents: [
         { role: 'user', parts: [{ text: `너는 신차오투어 여행사의 1:1 베트남 여행 AI 상담원이다.\n\n사용자 질문:\n${prompt}\n\n사용자 맥락:\n${JSON.stringify(userContext || {})}` }] }
       ]
