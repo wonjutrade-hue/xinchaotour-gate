@@ -284,18 +284,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>1:1 상담</span>
             </button>
 
-            {/* Quick Admin / Content Edit button in Main Nav */}
-            {onOpenAdmin && (
-              <button
-                onClick={() => onOpenAdmin()}
-                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 hover:text-amber-200 text-xs font-black border border-amber-400/40 transition shadow-xs cursor-pointer shrink-0 whitespace-nowrap"
-                title="관리자 모드 (상품 등록·내용 수정·관리)"
-              >
-                <Lock className="w-3.5 h-3.5 text-amber-400" />
-                <span>수정/관리</span>
-              </button>
-            )}
-
             {/* Mobile Hamburger Toggle (only on smaller screens) */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

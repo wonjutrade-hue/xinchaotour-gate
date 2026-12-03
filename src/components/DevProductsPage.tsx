@@ -797,7 +797,7 @@ export const VitracoTourCatalog: React.FC<VitracoTourCatalogProps> = ({
     const targetProd: Product = {
       id: item.id,
       title: item.title,
-      subTitle: `${item.subTitle} (Vitraco 공식 정가: ${item.priceVND.toLocaleString()} VND / 약 ${approxKRW.toLocaleString()}원)`,
+      subTitle: `${item.subTitle} (1인 예상가: ${approxKRW.toLocaleString()}원)`,
       category: item.category,
       region: item.region,
       city: item.city,
@@ -809,7 +809,7 @@ export const VitracoTourCatalog: React.FC<VitracoTourCatalogProps> = ({
       included: item.included,
       excluded: ['개인 경비', '국제선 항공권'],
       departureCities: ['다낭', '하노이', '호치민', '인천', '부산'],
-      tags: ['VITRACO직영', item.subRegion, `${item.priceVND.toLocaleString()}VND`],
+      tags: ['VITRACO직영', item.subRegion],
       rating: item.rating,
       reviewCount: item.reviewCount,
       highlights: item.highlights
@@ -1169,18 +1169,24 @@ export const VitracoTourCatalog: React.FC<VitracoTourCatalogProps> = ({
 
                     {/* Pricing Box & Action Buttons */}
                     <div className="pt-3 border-t border-slate-700/80 space-y-3">
-                      {/* Exact Vitraco Price in VND */}
+                      {/* Price in KRW only */}
                       <div className="bg-slate-950/70 p-2.5 rounded-xl border border-amber-500/30 flex items-baseline justify-between">
                         <div>
-                          <span className="text-[10px] text-slate-400 block font-semibold">Vitraco 공식 베트남 가격:</span>
-                          <span className="text-lg sm:text-xl font-black text-amber-400 tracking-tight">
-                            {item.priceVND.toLocaleString()} <span className="text-xs font-bold text-amber-300">VND</span>
+                          <span className="text-[10px] text-slate-400 block font-semibold">1인 예상가 (원화 기준):</span>
+                          <span className="text-lg sm:text-xl font-black text-emerald-300 tracking-tight">
+                            {approxKRW > 0 ? (
+                              <>
+                                {approxKRW.toLocaleString()} <span className="text-xs font-bold text-emerald-200">원</span>
+                              </>
+                            ) : (
+                              <span className="text-amber-300">가격 문의</span>
+                            )}
                           </span>
                         </div>
                         <div className="text-right">
-                          <span className="text-[10px] text-slate-400 block">원화 환산 기준:</span>
-                          <span className="text-xs font-black text-emerald-300">
-                            약 {approxKRW.toLocaleString()}원
+                          <span className="text-[10px] text-slate-400 block">실시간 환율 반영</span>
+                          <span className="text-[11px] font-bold text-amber-300">
+                            단독·맞춤 조율 가능
                           </span>
                         </div>
                       </div>

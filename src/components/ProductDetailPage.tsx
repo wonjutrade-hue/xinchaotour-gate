@@ -40,7 +40,7 @@ import {
   Sun,
   Award
 } from 'lucide-react';
-import { ExchangeRates, calculateVNDFromKRW, calculateKRWFromVND, calculateUSDFromKRW, formatVND, formatUSD } from '../lib/exchangeRate';
+import { ExchangeRates, calculateKRWFromVND } from '../lib/exchangeRate';
 import { handleOpenKakaoTalkDirect } from '../constants';
 import { getProductFallbackImage, getDestinationPhotoPool } from '../lib/imageFallback';
 
@@ -120,23 +120,13 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
   const displaySubtitle = product.subTitle || (product as any).subtitle || '';
 
-  // Real-time calculated KRW and VND based on Live Exchange Rates
+  // Real-time calculated KRW (auto-converts from VND if only VND was entered in Admin)
   let displayKRW = product.priceKRW || 0;
-  let displayVND = product.priceVND || 0;
-
-  if (displayKRW > 0) {
-    displayVND = exchangeRates 
-      ? calculateVNDFromKRW(displayKRW, exchangeRates)
-      : Math.round(displayKRW * 18.817);
-  } else if (displayVND > 0) {
-    displayKRW = exchangeRates 
-      ? calculateKRWFromVND(displayVND, exchangeRates)
-      : Math.round(displayVND / 18.817);
+  if (displayKRW <= 0 && product.priceVND && product.priceVND > 0) {
+    displayKRW = exchangeRates
+      ? calculateKRWFromVND(product.priceVND, exchangeRates)
+      : Math.round(product.priceVND / 18.817);
   }
-
-  const liveUSD = exchangeRates 
-    ? calculateUSDFromKRW(displayKRW, exchangeRates)
-    : Math.round(displayKRW / 1352.5);
 
   const handleShare = () => {
     if (navigator.clipboard) {
@@ -956,21 +946,12 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   )}
                 </div>
 
-                {/* Secondary VND & USD equivalents */}
-                <div className="text-xs font-extrabold text-slate-700 flex flex-wrap items-center gap-1.5 pt-0.5">
+                {/* Secondary KRW assurance note */}
+                <div className="text-xs font-medium text-slate-500 pt-0.5">
                   {displayKRW > 0 ? (
-                    <>
-                      <span className="text-teal-900 bg-teal-50/80 px-2 py-0.5 rounded border border-teal-200">
-                        약 {formatVND(displayVND)}
-                      </span>
-                      <span className="text-slate-500">
-                        ({formatUSD(liveUSD)})
-                      </span>
-                    </>
+                    <span>원화 기준 안내 · 인원 및 옵션에 따라 1:1 맞춤 견적 조정 가능</span>
                   ) : (
-                    <span className="text-slate-500 font-medium">
-                      맞춤 일정 및 견적 상담 문의 (카카오톡/전화 실시간 상담 가능)
-                    </span>
+                    <span>맞춤 일정 및 견적 상담 문의 (카카오톡/전화 실시간 상담 가능)</span>
                   )}
                 </div>
               </div>
@@ -1063,7 +1044,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                       {rel.title}
                     </h5>
                     <p className="text-xs font-black text-amber-600">
-                      약 {rel.priceKRW?.toLocaleString('ko-KR')}원
+                      {rel.priceKRW && rel.priceKRW > 0 ? `${rel.priceKRW.toLocaleString('ko-KR')}원` : '가격 문의'}
                     </p>
                   </div>
                 </div>

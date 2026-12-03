@@ -30,7 +30,7 @@ import {
   Copy,
   Link2
 } from 'lucide-react';
-import { ExchangeRates, calculateVNDFromKRW, calculateKRWFromVND, calculateUSDFromKRW, formatVND, formatUSD } from '../lib/exchangeRate';
+import { ExchangeRates, calculateKRWFromVND } from '../lib/exchangeRate';
 import { COMPANY_INFO } from '../data/companyInfo';
 import { DEFAULT_KAKAO_LINK, handleOpenKakaoTalkDirect } from '../constants';
 import { getProductFallbackImage, getDestinationPhotoPool } from '../lib/imageFallback';
@@ -141,23 +141,13 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
   const displaySubtitle = product.subTitle || (product as any).subtitle || '';
 
-  // Real-time calculated KRW and VND based on Naver Exchange Rate
+  // Real-time calculated KRW (auto-converts from VND if only VND was entered in Admin)
   let displayKRW = product.priceKRW || 0;
-  let displayVND = product.priceVND || 0;
-
-  if (displayKRW > 0) {
-    displayVND = exchangeRates 
-      ? calculateVNDFromKRW(displayKRW, exchangeRates)
-      : Math.round(displayKRW * 18.817);
-  } else if (displayVND > 0) {
-    displayKRW = exchangeRates 
-      ? calculateKRWFromVND(displayVND, exchangeRates)
-      : Math.round(displayVND / 18.817);
+  if (displayKRW <= 0 && product.priceVND && product.priceVND > 0) {
+    displayKRW = exchangeRates
+      ? calculateKRWFromVND(product.priceVND, exchangeRates)
+      : Math.round(product.priceVND / 18.817);
   }
-
-  const liveUSD = exchangeRates 
-    ? calculateUSDFromKRW(displayKRW, exchangeRates)
-    : Math.round(displayKRW / 1352.5);
 
   return (
     <div 
@@ -1047,7 +1037,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 </div>
                 <p className="text-xs font-bold text-slate-600">
                   {displayKRW > 0 ? (
-                    <>(현찰 살 때 환율 기준: 약 <strong className="text-emerald-700">{displayVND.toLocaleString('ko-KR')} ₫</strong> / {formatUSD(liveUSD)})</>
+                    <span>(원화 확정 기준 · 인원 및 옵션에 따라 맞춤 견적 가능)</span>
                   ) : (
                     <span>(일정 및 인원에 따른 맞춤 견적 상담 가능)</span>
                   )}
@@ -1126,9 +1116,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
       {/* 3. Mobile Fixed Bottom Booking Bar (for small/mobile screens) */}
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 p-3 px-4 flex items-center justify-between gap-3 shadow-2xl">
         <div>
-          <span className="text-[10px] text-slate-500 block font-bold">1인 기준 (실시간 환율)</span>
+          <span className="text-[10px] text-slate-500 block font-bold">1인 기준 견적</span>
           <span className="text-base sm:text-lg font-black text-emerald-800">
-            {displayVND.toLocaleString('ko-KR')} ₫~
+            {displayKRW > 0 ? `${displayKRW.toLocaleString('ko-KR')}원~` : '가격 문의'}
           </span>
         </div>
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Product } from '../types';
 import { Star, MapPin, Calendar, CheckCircle2, ArrowRight, MessageCircle, Send, ShieldCheck, Users, Waves, Sparkles } from 'lucide-react';
-import { ExchangeRates, calculateVNDFromKRW, calculateKRWFromVND, calculateUSDFromKRW, formatUSD } from '../lib/exchangeRate';
+import { ExchangeRates, calculateKRWFromVND } from '../lib/exchangeRate';
 import { handleOpenKakaoTalkDirect } from '../constants';
 import { getDisplayProductImage, getProductFallbackImage } from '../lib/imageFallback';
 
@@ -24,23 +24,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const cardImageUrl = getDisplayProductImage(product);
   const fallbackUrl = getProductFallbackImage(product.category, product.city);
 
-  // Real-time calculated KRW and VND
+  // Real-time calculated KRW (auto-converts from VND if only VND was entered in Admin)
   let displayKRW = product.priceKRW || 0;
-  let displayVND = product.priceVND || 0;
-
-  if (displayKRW > 0) {
-    displayVND = exchangeRates 
-      ? calculateVNDFromKRW(displayKRW, exchangeRates)
-      : Math.round(displayKRW * 18.817);
-  } else if (displayVND > 0) {
-    displayKRW = exchangeRates 
-      ? calculateKRWFromVND(displayVND, exchangeRates)
-      : Math.round(displayVND / 18.817);
+  if (displayKRW <= 0 && product.priceVND && product.priceVND > 0) {
+    displayKRW = exchangeRates
+      ? calculateKRWFromVND(product.priceVND, exchangeRates)
+      : Math.round(product.priceVND / 18.817);
   }
-
-  const liveUSD = exchangeRates 
-    ? calculateUSDFromKRW(displayKRW, exchangeRates)
-    : Math.round(displayKRW / 1352.5);
 
   const hasKoreanGuide = product.included?.some(i => i.includes('한국어')) || product.tags?.some(t => t.includes('한국어'));
 
@@ -213,11 +203,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                   </div>
                 )}
               </div>
-              {displayVND > 0 ? (
-                <div className="text-[11px] text-amber-700 font-bold">
-                  {displayVND.toLocaleString()} ₫ <span className="text-[10px] text-slate-400 font-normal">({formatUSD(liveUSD)})</span>
-                </div>
-              ) : (
+              {displayKRW <= 0 && (
                 <div className="text-[10px] text-slate-500 font-medium">
                   맞춤 일정 및 견적 상담 문의
                 </div>
