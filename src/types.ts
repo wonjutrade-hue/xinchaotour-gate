@@ -233,6 +233,8 @@ export interface GroundingSource {
 
 export interface LiveFlightResponse {
   success: boolean;
+  sourceMode?: 'live' | 'schedule';
+  notice?: string;
   airportCode: string;
   airportNameKo: string;
   airportNameEn: string;

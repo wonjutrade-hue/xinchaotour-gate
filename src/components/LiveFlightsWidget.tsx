@@ -25,6 +25,7 @@ import { handleOpenKakaoTalkDirect } from '../constants';
 
 interface LiveFlightsWidgetProps {
   onOpenConsultationWithFlight?: (flight: FlightInfo) => void;
+  onClose?: () => void;
   isCompact?: boolean;
   className?: string;
 }
@@ -39,6 +40,7 @@ const AIRPORTS = [
 
 export const LiveFlightsWidget: React.FC<LiveFlightsWidgetProps> = ({
   onOpenConsultationWithFlight,
+  onClose,
   isCompact = false,
   className = ''
 }) => {
@@ -185,30 +187,39 @@ export const LiveFlightsWidget: React.FC<LiveFlightsWidgetProps> = ({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-2 flex-wrap">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-teal-500/20 text-teal-300 border border-teal-500/30">
-                <Sparkles className="w-3.5 h-3.5 text-teal-400 animate-pulse" />
-                Google Search Grounding 실시간 검색 연동
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                <Radio className="w-3 h-3 text-emerald-400 animate-ping" />
-                Live Tracker
-              </span>
+              {data?.sourceMode === 'schedule' ? (
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-200 border border-amber-400/30">
+                  <Clock className="w-3.5 h-3.5 text-amber-300" />
+                  한국 ↔ 베트남 정기 운항 스케줄
+                </span>
+              ) : (
+                <>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-teal-500/20 text-teal-300 border border-teal-500/30">
+                    <Sparkles className="w-3.5 h-3.5 text-teal-400 animate-pulse" />
+                    Google Search Grounding 실시간 검색 연동
+                  </span>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    <Radio className="w-3 h-3 text-emerald-400 animate-ping" />
+                    Live Tracker
+                  </span>
+                </>
+              )}
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-center gap-2.5">
               <span>✈️ 베트남 주요 공항 실시간 운항 정보</span>
             </h2>
             <p className="text-slate-300 text-sm mt-1">
-              다낭(DAD) · 하노이(HAN) · 호치민(SGN) 등 대한민국 직항편의 실시간 도착/출발 시간표 및 지연 여부를 확인하세요.
+              다낭(DAD) · 하노이(HAN) · 호치민(SGN) 등 대한민국 직항편의 도착/출발 시간표 및 운항 현황을 확인하세요.
             </p>
           </div>
 
           {/* Refresh & Last Updated */}
-          <div className="flex items-center gap-3 self-start md:self-auto shrink-0">
+          <div className="flex items-center gap-2.5 self-start md:self-auto shrink-0">
             {data?.updatedAt && (
               <div className="text-right hidden sm:block">
                 <div className="text-[11px] text-slate-400 flex items-center justify-end gap-1">
                   <Clock className="w-3 h-3 text-slate-400" />
-                  <span>실시간 업데이트:</span>
+                  <span>{data.sourceMode === 'schedule' ? '조회 기준:' : '실시간 업데이트:'}</span>
                 </div>
                 <div className="text-xs font-semibold text-teal-300">{data.updatedAt}</div>
               </div>
@@ -222,6 +233,15 @@ export const LiveFlightsWidget: React.FC<LiveFlightsWidgetProps> = ({
               <RotateCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-amber-300' : ''}`} />
               <span>{refreshing ? '검색 중...' : '실시간 새로고침'}</span>
             </button>
+            {onClose && (
+              <button
+                onClick={onClose}
+                aria-label="창 닫기"
+                className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 flex items-center justify-center font-bold text-sm transition cursor-pointer"
+              >
+                ✕
+              </button>
+            )}
           </div>
         </div>
 
@@ -334,23 +354,40 @@ export const LiveFlightsWidget: React.FC<LiveFlightsWidgetProps> = ({
           </div>
         </div>
 
-        {/* AI Advisory Callout */}
+        {/* AI Advisory / Schedule Notice Callout */}
         {data?.advisory && (
-          <div className="mt-4 p-3.5 rounded-xl bg-teal-50/80 border border-teal-200/80 flex items-start gap-2.5">
-            <Sparkles className="w-5 h-5 text-teal-600 shrink-0 mt-0.5" />
-            <div className="flex-1 text-xs sm:text-sm text-teal-950">
-              <strong className="font-extrabold text-teal-900">현지 공항 브리핑: </strong>
+          <div className={`mt-4 p-3.5 rounded-xl border flex items-start gap-2.5 ${
+            data.sourceMode === 'schedule'
+              ? 'bg-amber-50/90 border-amber-200/90'
+              : 'bg-teal-50/80 border-teal-200/80'
+          }`}>
+            {data.sourceMode === 'schedule' ? (
+              <Clock className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            ) : (
+              <Sparkles className="w-5 h-5 text-teal-600 shrink-0 mt-0.5" />
+            )}
+            <div className={`flex-1 text-xs sm:text-sm ${
+              data.sourceMode === 'schedule' ? 'text-amber-950' : 'text-teal-950'
+            }`}>
+              <strong className={`font-extrabold ${
+                data.sourceMode === 'schedule' ? 'text-amber-900' : 'text-teal-900'
+              }`}>
+                {data.sourceMode === 'schedule' ? '정기 운항 안내: ' : '현지 공항 브리핑: '}
+              </strong>
               <span>{data.advisory}</span>
+              {data.notice && (
+                <p className="text-xs text-slate-600 mt-1">{data.notice}</p>
+              )}
             </div>
           </div>
         )}
 
-        {/* Search Grounding Sources Links */}
+        {/* Search Grounding / Official Live Tracker Links */}
         {data?.groundingSources && data.groundingSources.length > 0 && (
           <div className="mt-3 flex items-center gap-2 flex-wrap text-xs text-slate-600">
             <span className="font-bold text-slate-700 flex items-center gap-1">
               <Search className="w-3 h-3 text-teal-600" />
-              검색 근거 출처:
+              {data.sourceMode === 'schedule' ? '실시간 공식 전광판 바로가기:' : '검색 근거 출처:'}
             </span>
             {data.groundingSources.map((source, idx) => (
               <a
@@ -358,7 +395,7 @@ export const LiveFlightsWidget: React.FC<LiveFlightsWidgetProps> = ({
                 href={source.uri}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white hover:bg-slate-100 text-teal-700 hover:text-teal-900 border border-slate-200 transition text-[11px] font-medium"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white hover:bg-teal-50 text-teal-700 hover:text-teal-900 border border-slate-200 hover:border-teal-300 transition text-[11px] font-semibold"
               >
                 <span>{source.title}</span>
                 <ExternalLink className="w-2.5 h-2.5 opacity-70" />

@@ -156,7 +156,11 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                     {product.title}
                   </h5>
                   <p className="text-[11px] text-teal-700 font-extrabold">
-                    {product.priceKRW > 0 ? `${product.priceKRW.toLocaleString()}원~` : '가격 문의'}
+                    {product.priceKRW > 0
+                      ? `${product.priceKRW.toLocaleString()}원~`
+                      : product.priceVND > 0
+                      ? `${product.priceVND.toLocaleString()} VND`
+                      : '가격 문의'}
                   </p>
                 </div>
               </div>

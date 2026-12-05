@@ -1652,16 +1652,16 @@ export default function App() {
 
       {/* Live Flights Dedicated Modal (accessible from any page via top banner) */}
       {isFlightsModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsFlightsModalOpen(false);
+          }}
+        >
           <div className="relative w-full max-w-6xl max-h-[92vh] overflow-y-auto rounded-3xl shadow-2xl bg-white border border-slate-200">
-            <button
-              onClick={() => setIsFlightsModalOpen(false)}
-              className="absolute top-4 right-4 z-50 w-9 h-9 rounded-full bg-slate-900/80 hover:bg-slate-950 text-white flex items-center justify-center font-bold text-sm shadow-lg transition cursor-pointer"
-            >
-              ✕
-            </button>
             <LiveFlightsWidget
               onOpenConsultationWithFlight={handleOpenConsultationWithFlight}
+              onClose={() => setIsFlightsModalOpen(false)}
             />
           </div>
         </div>

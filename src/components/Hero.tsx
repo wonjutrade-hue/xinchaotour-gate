@@ -304,21 +304,21 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="absolute top-1/3 left-1/3 w-80 h-80 bg-teal-300/15 rounded-full blur-3xl pointer-events-none mix-blend-screen" />
       </div>
 
-      {/* Prev / Next Quick Nav Arrows for Desktop */}
-      <div className="hidden lg:flex absolute top-1/2 -translate-y-1/2 left-4 right-4 z-20 justify-between pointer-events-none">
+      {/* Prev / Next Quick Nav Arrows for Desktop - positioned cleanly above bottom floating widgets */}
+      <div className="hidden lg:flex absolute top-[32%] -translate-y-1/2 left-4 right-4 z-20 justify-between pointer-events-none">
         <button
           onClick={handlePrev}
           aria-label="이전 여행지"
-          className="p-3.5 rounded-2xl bg-black/40 hover:bg-black/70 text-white/90 hover:text-white backdrop-blur-md border border-white/20 transition cursor-pointer pointer-events-auto hover:scale-105 shadow-xl"
+          className="p-3 rounded-full bg-black/35 hover:bg-black/65 text-white/90 hover:text-white backdrop-blur-md border border-white/20 transition cursor-pointer pointer-events-auto hover:scale-105 shadow-lg"
         >
-          <ChevronLeft className="w-6 h-6" />
+          <ChevronLeft className="w-5 h-5" />
         </button>
         <button
           onClick={handleNext}
           aria-label="다음 여행지"
-          className="p-3.5 rounded-2xl bg-black/40 hover:bg-black/70 text-white/90 hover:text-white backdrop-blur-md border border-white/20 transition cursor-pointer pointer-events-auto hover:scale-105 shadow-xl"
+          className="p-3 rounded-full bg-black/35 hover:bg-black/65 text-white/90 hover:text-white backdrop-blur-md border border-white/20 transition cursor-pointer pointer-events-auto hover:scale-105 shadow-lg"
         >
-          <ChevronRight className="w-6 h-6" />
+          <ChevronRight className="w-5 h-5" />
         </button>
       </div>
 
@@ -469,17 +469,35 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5">
-              {HERO_BACKGROUNDS.map((_, idx) => (
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
+                {HERO_BACKGROUNDS.map((_, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => handleSelectSlide(idx)}
+                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                      currentBgIndex === idx ? 'w-6 bg-gradient-to-r from-emerald-400 to-teal-300 shadow-sm' : 'w-1.5 bg-white/40 hover:bg-white/70'
+                    }`}
+                    aria-label={`슬라이드 ${idx + 1}`}
+                  />
+                ))}
+              </div>
+              <div className="flex items-center gap-1 ml-1">
                 <button
-                  key={idx}
-                  onClick={() => handleSelectSlide(idx)}
-                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                    currentBgIndex === idx ? 'w-6 bg-gradient-to-r from-emerald-400 to-teal-300 shadow-sm' : 'w-1.5 bg-white/40 hover:bg-white/70'
-                  }`}
-                  aria-label={`슬라이드 ${idx + 1}`}
-                />
-              ))}
+                  onClick={handlePrev}
+                  aria-label="이전 슬라이드"
+                  className="w-7 h-7 rounded-lg bg-black/45 hover:bg-black/70 text-white/90 hover:text-white border border-white/15 flex items-center justify-center transition cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={handleNext}
+                  aria-label="다음 슬라이드"
+                  className="w-7 h-7 rounded-lg bg-black/45 hover:bg-black/70 text-white/90 hover:text-white border border-white/15 flex items-center justify-center transition cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           </div>
 

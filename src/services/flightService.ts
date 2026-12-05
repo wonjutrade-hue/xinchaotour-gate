@@ -1,4 +1,5 @@
 import { LiveFlightResponse } from '../types';
+import { buildRegularScheduleResponse } from '../data/flightSchedules';
 
 export const flightService = {
   async getLiveFlights(
@@ -11,7 +12,6 @@ export const flightService = {
       forceRefresh ? '&refresh=true' : ''
     }`;
 
-    let lastError: Error | null = null;
     const maxAttempts = 2;
 
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
@@ -20,7 +20,7 @@ export const flightService = {
       }
 
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 28000);
+      const timeoutId = setTimeout(() => controller.abort(), 22000);
       const onExternalAbort = () => controller.abort();
       externalSignal?.addEventListener('abort', onExternalAbort, { once: true });
 
@@ -31,11 +31,20 @@ export const flightService = {
         });
 
         const contentType = res.headers.get('content-type') || '';
+
+        // Static SPA deployments (e.g. Cloudflare Pages without Node /api backend)
+        // return index.html (text/html) or 404 for /api/* routes.
+        // Immediately return the transparent regular Korea-Vietnam flight schedule + official live tracker links.
+        if (res.status === 404 || !contentType.includes('application/json')) {
+          return buildRegularScheduleResponse(
+            airportCode,
+            type,
+            '한국 ↔ 베트남 정기 직항편 표준 스케줄입니다. 기상·지연 등 실시간 변동은 아래 공식 공항/항공 추적 링크에서 바로 확인하실 수 있습니다.'
+          );
+        }
+
         if (!res.ok) {
           throw new Error(`Flight request failed with status: ${res.status}`);
-        }
-        if (!contentType.includes('application/json')) {
-          throw new Error('Unexpected non-JSON response from flight endpoint');
         }
 
         const data = (await res.json()) as LiveFlightResponse;
@@ -47,9 +56,8 @@ export const flightService = {
         if (externalSignal?.aborted) {
           throw err;
         }
-        lastError = err instanceof Error ? err : new Error(String(err));
         if (attempt < maxAttempts) {
-          await new Promise(resolve => setTimeout(resolve, 800));
+          await new Promise(resolve => setTimeout(resolve, 600));
         }
       } finally {
         clearTimeout(timeoutId);
@@ -57,6 +65,11 @@ export const flightService = {
       }
     }
 
-    throw lastError || new Error('Failed to load live flight data');
+    // Graceful fallback if live backend endpoint is temporarily unreachable or timed out
+    return buildRegularScheduleResponse(
+      airportCode,
+      type,
+      '실시간 검색 서버 연결이 지연되어 정기 운항 시간표를 표시합니다. 상단의 새로고침 버튼 또는 아래 공식 공항 링크에서 실시간 현황을 확인하실 수 있습니다.'
+    );
   }
 };

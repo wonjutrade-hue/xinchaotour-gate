@@ -330,7 +330,7 @@ export const VITRACO_PRODUCTS_LIST: VitracoTourItem[] = [
       '온천 파크 자유입장권 & 액티비티 1회 포함',
       '웰빙 특식 2회 및 여행자 보험'
     ],
-    description: '몸과 마음의 피로를 완벽하게 씻어내는 후에 최고의 프리미엄 온천 휴양 코스! VITRACO 특별 제휴 인하가(정가 3,090,000동 → 2,590,000동)로 제공합니다.',
+    description: '몸과 마음의 피로를 완벽하게 씻어내는 후에 최고의 프리미엄 온천 휴양 코스! VITRACO 특별 제휴 조건으로 제공합니다.',
     rating: 4.9,
     reviewCount: 37
   },
@@ -770,14 +770,11 @@ export interface VitracoTourCatalogProps {
 
 export const VitracoTourCatalog: React.FC<VitracoTourCatalogProps> = ({
   onOpenConsultation,
-  exchangeRates,
   isHomeSection = false
 }) => {
   const [selectedRegion, setSelectedRegion] = useState<'전체' | '북부' | '중부' | '남부'>('전체');
   const [selectedSubRegion, setSelectedSubRegion] = useState<string>('전체');
   const [searchQuery, setSearchQuery] = useState<string>('');
-
-  const cashBuyRate100 = exchangeRates.cashBuyRateKRWPer100VND || 5.85;
 
   const filteredItems = VITRACO_PRODUCTS_LIST.filter(item => {
     if (selectedRegion !== '전체' && item.region !== selectedRegion) return false;
@@ -793,15 +790,14 @@ export const VitracoTourCatalog: React.FC<VitracoTourCatalogProps> = ({
   });
 
   const handleConsultItem = (item: VitracoTourItem) => {
-    const approxKRW = Math.round((item.priceVND / 100) * cashBuyRate100);
     const targetProd: Product = {
       id: item.id,
       title: item.title,
-      subTitle: `${item.subTitle} (1인 예상가: ${approxKRW.toLocaleString()}원)`,
+      subTitle: `${item.subTitle} (${item.priceVND.toLocaleString()} VND)`,
       category: item.category,
       region: item.region,
       city: item.city,
-      priceKRW: approxKRW,
+      priceKRW: 0,
       priceVND: item.priceVND,
       duration: item.duration,
       imageUrl: item.imageUrl,
@@ -834,7 +830,7 @@ export const VitracoTourCatalog: React.FC<VitracoTourCatalogProps> = ({
           </h1>
 
           <p className="max-w-3xl mx-auto text-xs sm:text-sm text-slate-300 leading-relaxed font-medium">
-            협력사인 <strong className="text-amber-400 font-extrabold">VITRACO TOUR(비트락코 여행사)</strong>의 공식 베트남 국내 관광 상품과 베트남 현지 가격(VND)을 그대로 복사하여 제공합니다.
+            협력사인 <strong className="text-amber-400 font-extrabold">VITRACO TOUR(비트락코 여행사)</strong>의 공식 베트남 국내 관광 상품과 베트남 현지 가격(VND)을 그대로 제공합니다.
             <br className="hidden sm:inline" />
             원하시는 상품을 선택해 주시면 <strong className="text-emerald-300 font-bold">신짜오투어와 Vitraco 여행사 간에 가격과 일정을 1:1로 직접 맞춤 조정</strong>해 드립니다.
           </p>
@@ -843,7 +839,7 @@ export const VitracoTourCatalog: React.FC<VitracoTourCatalogProps> = ({
           <div className="pt-2 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs font-bold text-slate-300">
             <div className="flex items-center gap-1.5 bg-slate-800/90 px-3 py-1.5 rounded-xl border border-amber-500/40 text-amber-300">
               <ShieldCheck className="w-4 h-4 text-amber-400" />
-              <span>Vitraco 베트남 정가 (VND) 그대로 복사</span>
+              <span>Vitraco 베트남 정가 (VND) 표시</span>
             </div>
             <div className="flex items-center gap-1.5 bg-slate-800/90 px-3 py-1.5 rounded-xl border border-slate-700">
               <Clock className="w-4 h-4 text-emerald-400" />
@@ -1098,8 +1094,6 @@ export const VitracoTourCatalog: React.FC<VitracoTourCatalogProps> = ({
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredItems.map((item) => {
-              const approxKRW = Math.round((item.priceVND / 100) * cashBuyRate100);
-
               return (
                 <div
                   key={item.id}
@@ -1169,23 +1163,23 @@ export const VitracoTourCatalog: React.FC<VitracoTourCatalogProps> = ({
 
                     {/* Pricing Box & Action Buttons */}
                     <div className="pt-3 border-t border-slate-700/80 space-y-3">
-                      {/* Price in KRW only */}
+                      {/* Price in VND */}
                       <div className="bg-slate-950/70 p-2.5 rounded-xl border border-amber-500/30 flex items-baseline justify-between">
                         <div>
-                          <span className="text-[10px] text-slate-400 block font-semibold">1인 예상가 (원화 기준):</span>
-                          <span className="text-lg sm:text-xl font-black text-emerald-300 tracking-tight">
-                            {approxKRW > 0 ? (
+                          <span className="text-[10px] text-slate-400 block font-semibold">현지 정가 (VND):</span>
+                          <span className="text-lg sm:text-xl font-black text-amber-300 tracking-tight">
+                            {item.priceVND > 0 ? (
                               <>
-                                {approxKRW.toLocaleString()} <span className="text-xs font-bold text-emerald-200">원</span>
+                                {item.priceVND.toLocaleString()} <span className="text-xs font-bold text-amber-200">VND</span>
                               </>
                             ) : (
-                              <span className="text-amber-300">가격 문의</span>
+                              <span>가격 문의</span>
                             )}
                           </span>
                         </div>
                         <div className="text-right">
-                          <span className="text-[10px] text-slate-400 block">실시간 환율 반영</span>
-                          <span className="text-[11px] font-bold text-amber-300">
+                          <span className="text-[10px] text-slate-400 block">1인 기준 (베트남 동)</span>
+                          <span className="text-[11px] font-bold text-emerald-300">
                             단독·맞춤 조율 가능
                           </span>
                         </div>
@@ -1259,13 +1253,10 @@ export const VitracoTourCatalog: React.FC<VitracoTourCatalogProps> = ({
 };
 
 export const DevProductsPage: React.FC<DevProductsPageProps> = ({
-  onSelectProduct,
   onOpenConsultation,
   onNavigateHome,
   exchangeRates
 }) => {
-  const cashBuyRate100 = exchangeRates.cashBuyRateKRWPer100VND || 5.85;
-
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 pb-24">
       {/* Top Breadcrumb & Return Bar */}
@@ -1281,8 +1272,8 @@ export const DevProductsPage: React.FC<DevProductsPageProps> = ({
 
           <div className="flex items-center gap-3">
             <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-md border border-amber-400/30 font-bold">
-              <DollarSign className="w-3.5 h-3.5 text-amber-400" />
-              <span>환율 기준: 100동당 {cashBuyRate100.toFixed(2)}원</span>
+              <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
+              <span>VITRACO 직영 상품 · 베트남 VND 표시</span>
             </span>
             <a
               href={COMPANY_PHONE_TEL}

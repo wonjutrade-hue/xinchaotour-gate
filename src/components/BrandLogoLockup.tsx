@@ -7,6 +7,7 @@ interface BrandLogoLockupProps {
   size?: 'sm' | 'md' | 'lg';
   theme?: 'light' | 'dark';
   showSubtitle?: boolean;
+  compact?: boolean;
   className?: string;
 }
 
@@ -20,17 +21,24 @@ export const BrandLogoLockup: React.FC<BrandLogoLockupProps> = ({
   size = 'md',
   theme = 'light',
   showSubtitle = true,
+  compact = false,
   className = ''
 }) => {
   const isDark = theme === 'dark';
 
   // Dimension scaling
-  const emblemDim = size === 'sm' ? 'w-8 h-8' : size === 'lg' ? 'w-11 h-11' : 'w-9 h-9 sm:w-10 sm:h-10';
-  const mainTextSize = size === 'sm' ? 'text-sm sm:text-base' : size === 'lg' ? 'text-lg sm:text-2xl' : 'text-base sm:text-lg';
-  const subTextSize = size === 'sm' ? 'text-[9px]' : size === 'lg' ? 'text-[11px]' : 'text-[9.5px] sm:text-[10px]';
+  const emblemDim = compact
+    ? 'w-8 h-8'
+    : size === 'sm' ? 'w-8 h-8' : size === 'lg' ? 'w-11 h-11' : 'w-9 h-9 sm:w-10 sm:h-10';
+  const mainTextSize = compact
+    ? 'text-sm xl:text-base'
+    : size === 'sm' ? 'text-sm sm:text-base' : size === 'lg' ? 'text-lg sm:text-2xl' : 'text-base sm:text-lg';
+  const subTextSize = compact
+    ? 'text-[9px]'
+    : size === 'sm' ? 'text-[9px]' : size === 'lg' ? 'text-[11px]' : 'text-[9.5px] sm:text-[10px]';
 
   return (
-    <div className={`flex items-center gap-2 sm:gap-3 shrink-0 select-none ${className}`}>
+    <div className={`flex items-center ${compact ? 'gap-1.5 xl:gap-2' : 'gap-2 sm:gap-3'} shrink-0 select-none ${className}`}>
       {/* 1. XinChao Tour Brand Logo */}
       <button
         onClick={onNavigateHome}
@@ -96,7 +104,7 @@ export const BrandLogoLockup: React.FC<BrandLogoLockupProps> = ({
           </div>
           {showSubtitle && (
             <p className={`${subTextSize} font-bold tracking-tight mt-0.5 ${isDark ? 'text-emerald-400/90' : 'text-emerald-700/80'} whitespace-nowrap`}>
-              신짜오투어 <span className="opacity-60 font-medium">| 베트남 맞춤여행</span>
+              신짜오투어 <span className={`opacity-60 font-medium ${compact ? 'hidden 2xl:inline' : ''}`}>| 베트남 맞춤여행</span>
             </p>
           )}
         </div>
@@ -170,7 +178,7 @@ export const BrandLogoLockup: React.FC<BrandLogoLockupProps> = ({
           {showSubtitle && (
             <p className={`${subTextSize} font-bold tracking-tight mt-0.5 ${isDark ? 'text-amber-400/90' : 'text-amber-700/80'} whitespace-nowrap flex items-center gap-1`}>
               <span>비트라코</span>
-              <span className="opacity-60 font-medium">| 다낭 본사 운송·투어</span>
+              <span className={`opacity-60 font-medium ${compact ? 'hidden 2xl:inline' : ''}`}>| 다낭 본사 운송·투어</span>
             </p>
           )}
         </div>
