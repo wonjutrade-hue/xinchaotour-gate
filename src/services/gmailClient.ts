@@ -69,10 +69,32 @@ export const logoutGmailAuth = async (): Promise<void> => {
   await auth.signOut();
 };
 
+const NON_GMAIL_CONSUMER_DOMAINS = [
+  'hanmail.net',
+  'daum.net',
+  'naver.com',
+  'nate.com',
+  'kakao.com',
+  'hotmail.com',
+  'outlook.com',
+  'live.com',
+  'yahoo.com',
+  'icloud.com'
+];
+
+export function isLikelyNonGmailAccount(email?: string | null): boolean {
+  if (!email) return false;
+  const domain = email.trim().toLowerCase().split('@')[1] || '';
+  return NON_GMAIL_CONSUMER_DOMAINS.includes(domain);
+}
+
 export function formatGmailAuthError(error: any): string {
   const code = error?.code || '';
   const msg = String(error?.message || '');
 
+  if (code === 'GMAIL_NOT_ENABLED' || msg.includes('Mail service not enabled') || msg.includes('GMAIL_NOT_ENABLED')) {
+    return '현재 로그인한 Google 계정에 Gmail 메일함이 활성화되어 있지 않습니다(@hanmail.net 등 외부 이메일로 만든 Google 계정). 받는 이메일(wonjutrade@hanmail.net)은 그대로 두고, 발송 계정만 @gmail.com 계정으로 변경해 주세요.';
+  }
   if (code === 'auth/popup-blocked') {
     return '브라우저에서 Google 로그인 팝업이 차단되었습니다. 주소창 오른쪽의 팝업 차단 해제 후 다시 시도해 주세요.';
   }
@@ -247,7 +269,22 @@ export async function sendGmailWithAttachment(
 
   if (!response.ok) {
     const errText = await response.text();
-    throw new Error(`Gmail 발송 오류 (${response.status}): ${errText}`);
+    let parsedMessage = '';
+    try {
+      const parsed = JSON.parse(errText);
+      parsedMessage = parsed?.error?.message || '';
+    } catch {
+      parsedMessage = errText;
+    }
+    if (
+      parsedMessage.toLowerCase().includes('mail service not enabled') ||
+      errText.includes('FAILED_PRECONDITION')
+    ) {
+      const err: any = new Error('GMAIL_NOT_ENABLED');
+      err.code = 'GMAIL_NOT_ENABLED';
+      throw err;
+    }
+    throw new Error(`Gmail 발송 오류 (${response.status}): ${parsedMessage || errText}`);
   }
 
   const data = await response.json();

@@ -32,6 +32,7 @@ import {
   getCurrentGoogleUser,
   getGmailAccessToken,
   initGmailAuth,
+  isLikelyNonGmailAccount,
   logoutGmailAuth,
   sendGmailWithAttachment,
   signInWithGoogleForGmail
@@ -187,6 +188,11 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
     }));
   }, [breakdownResult]);
 
+  const isNonGmailSender = useMemo(
+    () => !needsAuth && isLikelyNonGmailAccount(googleUser?.email),
+    [needsAuth, googleUser]
+  );
+
   const handleGoogleLogin = async (): Promise<boolean> => {
     setIsLoggingIn(true);
     setAuthError(null);
@@ -195,6 +201,12 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
       const result = await signInWithGoogleForGmail();
       setGoogleUser(result.user);
       setNeedsAuth(false);
+      if (isLikelyNonGmailAccount(result.user.email)) {
+        const warnMsg = `연결된 계정(${result.user.email})은 Gmail 메일함이 없는 외부 이메일 계정입니다. 발송은 @gmail.com 계정으로 변경해 주세요.`;
+        setAuthError(warnMsg);
+        onNotify(warnMsg, 'error');
+        return false;
+      }
       onNotify(
         `Google 계정(${result.user.email || '연결 완료'})으로 Gmail 발송 준비가 완료되었습니다.`,
         'success'
@@ -299,7 +311,7 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
     setAuthError(null);
 
     let token = getGmailAccessToken();
-    if (!token) {
+    if (!token || isLikelyNonGmailAccount(googleUser?.email)) {
       const ok = await handleGoogleLogin();
       if (!ok) return;
       token = getGmailAccessToken();
@@ -465,31 +477,57 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
               Gmail 발송 계정 연결 상태
             </div>
             {!needsAuth && googleUser ? (
-              <div className="flex items-center gap-2 mt-1 text-xs text-emerald-400 font-bold">
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span className="truncate">
-                  연결됨: {googleUser.email || googleUser.displayName || 'Google 계정'}
-                </span>
+              <div className="space-y-1 mt-1">
+                <div
+                  className={`flex items-center gap-2 text-xs font-bold ${
+                    isNonGmailSender ? 'text-amber-300' : 'text-emerald-400'
+                  }`}
+                >
+                  {isNonGmailSender ? (
+                    <AlertTriangle className="w-4 h-4 shrink-0 text-amber-400" />
+                  ) : (
+                    <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  )}
+                  <span className="truncate">
+                    연결됨: {googleUser.email || googleUser.displayName || 'Google 계정'}
+                    {isNonGmailSender ? ' (Gmail 미지원 외부 계정)' : ''}
+                  </span>
+                </div>
+                {isNonGmailSender && (
+                  <p className="text-[11px] text-amber-200/90">
+                    받는 메일(wonjutrade@hanmail.net)은 그대로 두고, 발송 계정만 @gmail.com으로 변경해 주세요.
+                  </p>
+                )}
               </div>
             ) : (
               <p className="text-xs text-amber-300/90 mt-1">
-                이메일 전송을 위해 Google 계정으로 로그인해 주세요.
+                이메일 전송을 위해 <strong>@gmail.com</strong> Google 계정으로 로그인해 주세요.
               </p>
             )}
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            {needsAuth ? (
+            {needsAuth || isNonGmailSender ? (
               <GoogleSignInButton onClick={handleGoogleLogin} isLoading={isLoggingIn} />
             ) : (
-              <button
-                type="button"
-                onClick={handleGoogleLogout}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 cursor-pointer"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                <span>연결 해제</span>
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={handleGoogleLogin}
+                  disabled={isLoggingIn}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold border border-slate-700 cursor-pointer"
+                >
+                  <span>계정 변경</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleGoogleLogout}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 cursor-pointer"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>연결 해제</span>
+                </button>
+              </>
             )}
           </div>
         </div>
@@ -838,13 +876,39 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
               <div className="bg-amber-950/60 border border-amber-500/50 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-start gap-2 text-xs text-amber-100 font-bold">
                   <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                  <span>발송 전 Google 계정 로그인이 필요합니다.</span>
+                  <span>발송 전 <strong>@gmail.com</strong> Google 계정 로그인이 필요합니다.</span>
                 </div>
                 <GoogleSignInButton
                   onClick={handleGoogleLogin}
                   isLoading={isLoggingIn}
                   compact
                 />
+              </div>
+            ) : isNonGmailSender ? (
+              <div className="bg-amber-950/70 border border-amber-500/60 rounded-xl p-3.5 space-y-2.5 text-xs">
+                <div className="flex items-start gap-2 text-amber-100 font-bold leading-relaxed">
+                  <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  <span>
+                    현재 연결된 <strong>{googleUser?.email}</strong> 계정은 Gmail 메일함이 없는 외부 이메일 계정이라 발송이 불가합니다.
+                    <br />
+                    받는 사람(<strong>{pendingConfirm.recipient}</strong>)은 그대로 두고, <strong>발송 계정만 @gmail.com 계정으로 변경</strong>해 주세요.
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <GoogleSignInButton
+                    onClick={handleGoogleLogin}
+                    isLoading={isLoggingIn}
+                    compact
+                  />
+                  <button
+                    type="button"
+                    onClick={() => handleDownloadAndCopyFallback(pendingConfirm.mode)}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-black border border-slate-600 cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>엑셀 PC 저장 + 본문 복사</span>
+                  </button>
+                </div>
               </div>
             ) : (
               <div className="bg-emerald-950/50 border border-emerald-500/40 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs text-emerald-200 font-bold">
@@ -856,8 +920,8 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
                 </div>
                 <button
                   type="button"
-                  onClick={handleGoogleLogout}
-                  disabled={isSending}
+                  onClick={handleGoogleLogin}
+                  disabled={isSending || isLoggingIn}
                   className="text-[11px] text-slate-300 hover:text-white underline shrink-0 cursor-pointer"
                 >
                   계정 변경
@@ -865,13 +929,21 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
               </div>
             )}
 
-            {(authError || sendError) && (
+            {(authError || sendError) && !isNonGmailSender && (
               <div className="bg-rose-950/80 border border-rose-500/60 rounded-xl p-3.5 text-xs text-rose-100 space-y-2.5">
                 <div className="flex items-start gap-2 font-bold leading-relaxed">
                   <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                   <span>{sendError || authError}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={handleGoogleLogin}
+                    disabled={isLoggingIn}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-900 text-[11px] font-black cursor-pointer"
+                  >
+                    <span>다른 @gmail.com 계정으로 변경</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => handleDownloadAndCopyFallback(pendingConfirm.mode)}
@@ -913,10 +985,10 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
                     <Loader2 className="w-4 h-4 animate-spin" />
                     <span>Google 로그인 중...</span>
                   </>
-                ) : needsAuth ? (
+                ) : needsAuth || isNonGmailSender ? (
                   <>
                     <Send className="w-4 h-4" />
-                    <span>Google 로그인 후 바로 발송</span>
+                    <span>@gmail.com 계정 선택 후 발송</span>
                   </>
                 ) : (
                   <>
