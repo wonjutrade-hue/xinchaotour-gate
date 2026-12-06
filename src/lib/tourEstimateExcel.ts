@@ -189,3 +189,13 @@ export function downloadTourEstimateExcel(product: Product, breakdown: TourCostB
   const fileName = breakdown.excelFileName || `${product.id}_estimate.xlsx`;
   XLSX.writeFile(wb, fileName);
 }
+
+export function buildTourEstimateExcelBase64(
+  product: Product,
+  breakdown: TourCostBreakdown
+): { base64: string; fileName: string } {
+  const wb = buildTourEstimateWorkbook(product, breakdown);
+  const fileName = breakdown.excelFileName || `${product.id}_estimate.xlsx`;
+  const base64 = XLSX.write(wb, { type: 'base64', bookType: 'xlsx' }) as string;
+  return { base64, fileName };
+}

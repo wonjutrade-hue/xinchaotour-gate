@@ -66,11 +66,13 @@ import {
   Loader2,
   FolderOpen,
   BarChart3,
-  BookOpen
+  BookOpen,
+  FileSpreadsheet
 } from 'lucide-react';
 import { AdminVisitorAnalytics } from './AdminVisitorAnalytics';
 import { AdminProductGuide } from './AdminProductGuide';
 import { SimplePageManagerTab } from './SimplePageManagerTab';
+import { AdminCostEstimateTab } from './AdminCostEstimateTab';
 import { ALL_COMPREHENSIVE_PRODUCTS, INITIAL_PRODUCTS } from '../data/seedProducts';
 import { productService } from '../services/productService';
 
@@ -84,7 +86,7 @@ interface AdminModeProps {
   onPreviewProduct: (product: Product) => void;
   onForceSync?: () => Promise<void> | void;
   isSyncing?: boolean;
-  initialTab?: 'products' | 'inquiries' | 'analytics' | 'guide' | 'simple_page';
+  initialTab?: 'products' | 'inquiries' | 'analytics' | 'guide' | 'simple_page' | 'cost_estimates';
 }
 
 // Preset high quality Vietnam travel photos for 1-click selection
@@ -488,8 +490,8 @@ export const AdminMode: React.FC<AdminModeProps> = ({
   isSyncing = false,
   initialTab = 'products',
 }) => {
-  // Navigation & Tabs: products | inquiries | analytics | guide | simple_page
-  const [adminTab, setAdminTab] = useState<'products' | 'inquiries' | 'analytics' | 'guide' | 'simple_page'>(initialTab);
+  // Navigation & Tabs: products | inquiries | analytics | guide | simple_page | cost_estimates
+  const [adminTab, setAdminTab] = useState<'products' | 'inquiries' | 'analytics' | 'guide' | 'simple_page' | 'cost_estimates'>(initialTab);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterCategory, setFilterCategory] = useState<string>('전체');
   const [filterRegion, setFilterRegion] = useState<string>('전체');
@@ -1973,6 +1975,21 @@ export const AdminMode: React.FC<AdminModeProps> = ({
               독립보호
             </span>
           </button>
+
+          <button
+            onClick={() => setAdminTab('cost_estimates')}
+            className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-black flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition-all cursor-pointer ${
+              adminTab === 'cost_estimates'
+                ? 'bg-rose-500 text-white shadow-md ring-2 ring-rose-400/40'
+                : 'text-rose-300 hover:text-white hover:bg-slate-800'
+            }`}
+          >
+            <FileSpreadsheet className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <span>항목별 원가 · 엑셀 이메일</span>
+            <span className="bg-rose-400/20 text-rose-200 text-[10px] font-black px-1.5 py-0.2 rounded-md border border-rose-400/30">
+              대외비
+            </span>
+          </button>
         </div>
       </header>
 
@@ -2623,6 +2640,16 @@ export const AdminMode: React.FC<AdminModeProps> = ({
             masterProducts={products}
             onNotify={showNotification}
             onPreviewProduct={onPreviewProduct}
+          />
+        )}
+
+        {/* =================================================================== */}
+        {/* TAB 6: CONFIDENTIAL ITEMIZED PRICING + EXCEL + GMAIL EXPORT         */}
+        {/* =================================================================== */}
+        {adminTab === 'cost_estimates' && (
+          <AdminCostEstimateTab
+            products={products}
+            onNotify={showNotification}
           />
         )}
       </main>
