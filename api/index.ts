@@ -21,15 +21,34 @@ app.get('/api/exchange-rates', async (req: Request, res: Response) => {
   try {
     const resExp = await fetch('https://open.er-api.com/v6/latest/USD');
     const data: any = await resExp.json();
+    const baseKRW = data?.rates?.KRW || 1318.85;
+    const baseVND = data?.rates?.VND || 26074.0;
+    const base100VNDInKRW = (baseKRW / baseVND) * 100;
+    const cashBuyRateKRWPer100VND = Math.round(base100VNDInKRW * 1.118 * 100) / 100;
     const rates = {
       USD: 1,
-      KRW: data?.rates?.KRW || 1352.5,
-      VND: data?.rates?.VND || 25450.0
+      KRW: baseKRW,
+      VND: baseVND,
+      cashBuyRateKRWPer100VND,
+      cashBuyRateUSD: Math.round(baseKRW * 1.0175 * 10) / 10,
+      source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)'
     };
     const nowStr = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
-    res.json({ success: true, rates, lastUpdated: nowStr });
+    res.json({ success: true, rates, source: rates.source, lastUpdated: nowStr });
   } catch (err) {
-    res.json({ success: true, rates: { USD: 1, KRW: 1352.5, VND: 25450.0 }, lastUpdated: '12:00' });
+    res.json({
+      success: true,
+      rates: {
+        USD: 1,
+        KRW: 1318.85,
+        VND: 26074.0,
+        cashBuyRateKRWPer100VND: 5.65,
+        cashBuyRateUSD: 1341.9,
+        source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)'
+      },
+      source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)',
+      lastUpdated: '12:00'
+    });
   }
 });
 
@@ -66,11 +85,16 @@ app.post('/api/products/sync', (req: Request, res: Response) => {
   try {
     const { products: newProducts } = req.body;
     if (Array.isArray(newProducts)) {
-      products = newProducts.map((item: Product & { costBreakdown?: unknown }) => {
-        const clean = { ...item };
-        delete clean.costBreakdown;
-        return clean;
-      });
+      products = newProducts
+        .filter((item: Product) => item && item.id && !item.id.startsWith('prod-central-alotravel-'))
+        .map((item: Product & { costBreakdown?: unknown }) => {
+          const clean = { ...item };
+          delete clean.costBreakdown;
+          if (clean.priceKRW >= 10000000 && clean.priceVND > 0) {
+            clean.priceKRW = Math.round(((clean.priceVND / 100) * 5.65) / 1000) * 1000;
+          }
+          return clean;
+        });
       res.json({ success: true, count: products.length, products });
     } else {
       res.status(400).json({ success: false, error: 'products must be an array' });

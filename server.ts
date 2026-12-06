@@ -38,6 +38,7 @@ const DELETED_LEGACY_CATALOG_IDS = new Set<string>([
 function isProductAllowed(p: Product): boolean {
   if (!p || !p.id) return false;
   if (DELETED_LEGACY_CATALOG_IDS.has(p.id)) return false;
+  if (p.id.startsWith('prod-central-alotravel-')) return false;
   return true;
 }
 
@@ -118,37 +119,50 @@ function loadStoredProducts(): Product[] {
     }
   });
 
-  const finalProds: Product[] = Array.from(map.values()).map(rawP => {
-    const p = { ...rawP } as Product & { costBreakdown?: unknown };
-    delete p.costBreakdown;
-    if (p.category !== '풀빌라' && p.category !== '골프투어') {
-      return { ...p, category: '자유여행' as Category, priceKRW: p.priceKRW || 0, priceVND: p.priceVND || 0 };
-    }
-    // Fixed authoritative pricing lock for Pearl Retreat (1,247,000 KRW) & Napoli Castle (1,503,000 KRW)
-    if (p.id === 'prod-danang-villa-napoli-12bed' && (!p.priceKRW || p.priceKRW < 1400000)) {
-      return { ...p, priceKRW: 1503000, priceVND: 25303030 };
-    }
-    if (p.id === 'prod-danang-villa-pearl-10bed' && (!p.priceKRW || p.priceKRW < 1000000)) {
-      return { ...p, priceKRW: 1247000, priceVND: 20993266 };
-    }
-    return p;
-  });
+  const finalProds: Product[] = Array.from(map.values())
+    .filter(isProductAllowed)
+    .map(rawP => {
+      const p = { ...rawP } as Product & { costBreakdown?: unknown };
+      delete p.costBreakdown;
+      if (p.priceKRW >= 10000000 && p.priceVND > 0) {
+        p.priceKRW = Math.round(((p.priceVND / 100) * cachedRates.cashBuyRateKRWPer100VND) / 1000) * 1000;
+      }
+      if (p.category !== '풀빌라' && p.category !== '골프투어') {
+        return { ...p, category: '자유여행' as Category, priceKRW: p.priceKRW || 0, priceVND: p.priceVND || 0 };
+      }
+      if (p.id === 'prod-danang-villa-napoli-12bed' && (!p.priceVND || p.priceVND < 20000000)) {
+        const vnd = 25303030;
+        return { ...p, priceVND: vnd, priceKRW: Math.round(((vnd / 100) * cachedRates.cashBuyRateKRWPer100VND) / 1000) * 1000 };
+      }
+      if (p.id === 'prod-danang-villa-pearl-10bed' && (!p.priceVND || p.priceVND < 18000000)) {
+        const vnd = 20993266;
+        return { ...p, priceVND: vnd, priceKRW: Math.round(((vnd / 100) * cachedRates.cashBuyRateKRWPer100VND) / 1000) * 1000 };
+      }
+      return p;
+    });
   return finalProds;
 }
 
 function saveStoredProducts(prods: Product[]) {
   try {
-    const validatedProds = prods.map(rawP => {
-      const p = { ...rawP } as Product & { costBreakdown?: unknown };
-      delete p.costBreakdown;
-      if (p.id === 'prod-danang-villa-napoli-12bed' && (!p.priceKRW || p.priceKRW < 1400000)) {
-        return { ...p, priceKRW: 1503000, priceVND: 25303030 };
-      }
-      if (p.id === 'prod-danang-villa-pearl-10bed' && (!p.priceKRW || p.priceKRW < 1000000)) {
-        return { ...p, priceKRW: 1247000, priceVND: 20993266 };
-      }
-      return p;
-    });
+    const validatedProds = prods
+      .filter(isProductAllowed)
+      .map(rawP => {
+        const p = { ...rawP } as Product & { costBreakdown?: unknown };
+        delete p.costBreakdown;
+        if (p.priceKRW >= 10000000 && p.priceVND > 0) {
+          p.priceKRW = Math.round(((p.priceVND / 100) * cachedRates.cashBuyRateKRWPer100VND) / 1000) * 1000;
+        }
+        if (p.id === 'prod-danang-villa-napoli-12bed' && (!p.priceVND || p.priceVND < 20000000)) {
+          const vnd = 25303030;
+          return { ...p, priceVND: vnd, priceKRW: Math.round(((vnd / 100) * cachedRates.cashBuyRateKRWPer100VND) / 1000) * 1000 };
+        }
+        if (p.id === 'prod-danang-villa-pearl-10bed' && (!p.priceVND || p.priceVND < 18000000)) {
+          const vnd = 20993266;
+          return { ...p, priceVND: vnd, priceKRW: Math.round(((vnd / 100) * cachedRates.cashBuyRateKRWPer100VND) / 1000) * 1000 };
+        }
+        return p;
+      });
     const dataStr = JSON.stringify(validatedProds, null, 2);
     fs.writeFileSync(PRODUCTS_FILE_PATH, dataStr, 'utf-8');
     try {
@@ -322,10 +336,10 @@ const getGenAIClient = () => {
 // Live Exchange Rates Cache (현찰 살 때 기준)
 let cachedRates = {
   USD: 1,
-  KRW: 1352.5,
-  VND: 25450.0,
-  cashBuyRateKRWPer100VND: 5.85,
-  cashBuyRateUSD: 1376.2,
+  KRW: 1318.85,
+  VND: 26074.0,
+  cashBuyRateKRWPer100VND: 5.65,
+  cashBuyRateUSD: 1341.9,
   source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)'
 };
 let lastRateFetch = 0;

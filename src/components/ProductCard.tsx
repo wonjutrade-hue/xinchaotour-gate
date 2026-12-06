@@ -1,7 +1,7 @@
 import React from 'react';
 import { Product } from '../types';
 import { Star, MapPin, Calendar, CheckCircle2, ArrowRight, MessageCircle, Send, ShieldCheck, Users, Waves, Sparkles } from 'lucide-react';
-import { ExchangeRates, calculateKRWFromVND } from '../lib/exchangeRate';
+import { ExchangeRates, getCashBuyKRWPrice } from '../lib/exchangeRate';
 import { handleOpenKakaoTalkDirect } from '../constants';
 import { getDisplayProductImage, getProductFallbackImage } from '../lib/imageFallback';
 
@@ -24,13 +24,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const cardImageUrl = getDisplayProductImage(product);
   const fallbackUrl = getProductFallbackImage(product.category, product.city);
 
-  // Real-time calculated KRW (auto-converts from VND if only VND was entered in Admin)
-  let displayKRW = product.priceKRW || 0;
-  if (displayKRW <= 0 && product.priceVND && product.priceVND > 0) {
-    displayKRW = exchangeRates
-      ? calculateKRWFromVND(product.priceVND, exchangeRates)
-      : Math.round(product.priceVND / 18.817);
-  }
+  // Real-time calculated KRW strictly using "현찰 살 때" (Cash Buying) exchange rate from VND
+  const displayKRW = getCashBuyKRWPrice(product, exchangeRates);
 
   const hasKoreanGuide = product.included?.some(i => i.includes('한국어')) || product.tags?.some(t => t.includes('한국어'));
   const isStayAndPlay =
@@ -212,12 +207,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <div className="text-right">
               <div className="text-[10px] text-slate-500 font-medium">
                 {product.category === '풀빌라'
-                  ? '1박 기준'
+                  ? '1박 기준 · 살 때 환율'
                   : isStayAndPlay
-                    ? '스테이&플레이 1인 (VND 환산)'
+                    ? '스테이&플레이 1인 · 살 때 환율'
                     : product.category === '골프투어'
-                      ? '18홀 올인 1인 (VND 환산)'
-                      : '1인 예상 경비'}
+                      ? '18홀 올인 1인 · 살 때 환율'
+                      : '1인 예상 경비 · 살 때 환율'}
               </div>
               <div className="text-lg font-black text-slate-900 tabular-nums">
                 {displayKRW > 0 ? (

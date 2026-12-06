@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { DEFAULT_KAKAO_LINK, handleOpenKakaoTalkDirect } from '../constants';
 import type { Product } from '../types';
+import { getCashBuyKRWPrice } from '../lib/exchangeRate';
 import type { ExchangeRates } from '../lib/exchangeRate';
 
 interface AiTravelAssistantModalProps {
@@ -95,11 +96,12 @@ function findRelevantProducts(promptText: string, products: Product[]): Product[
     .map((item) => item.product);
 }
 
-function buildCatalogSummary(matched: Product[]): string {
+function buildCatalogSummary(matched: Product[], rates?: ExchangeRates): string {
   if (matched.length === 0) return '';
   return matched
     .map((p) => {
-      const priceText = p.priceKRW > 0 ? `${p.priceKRW.toLocaleString('ko-KR')}원` : '맞춤 견적';
+      const krw = getCashBuyKRWPrice(p, rates);
+      const priceText = krw > 0 ? `${krw.toLocaleString('ko-KR')}원` : '맞춤 견적';
       return `- [${p.region}/${p.city}/${p.category}] ${p.title} (${p.duration}, ${priceText})`;
     })
     .join('\n');
@@ -222,8 +224,8 @@ export const AiTravelAssistantModal: React.FC<AiTravelAssistantModalProps> = ({
     const maxAttempts = 2;
 
     const exchangeRateText = rates?.cashBuyRateKRWPer100VND
-      ? `100 VND ≈ ${rates.cashBuyRateKRWPer100VND.toFixed(2)} KRW`
-      : '100 VND ≈ 5.85 KRW';
+      ? `현찰 살 때 100 VND ≈ ${rates.cashBuyRateKRWPer100VND.toFixed(2)} KRW`
+      : '현찰 살 때 100 VND ≈ 5.65 KRW';
 
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       const controller = new AbortController();
@@ -316,7 +318,7 @@ export const AiTravelAssistantModal: React.FC<AiTravelAssistantModalProps> = ({
       }));
 
     const matchedProducts = findRelevantProducts(promptText, products);
-    const catalogSummary = buildCatalogSummary(matchedProducts);
+    const catalogSummary = buildCatalogSummary(matchedProducts, rates);
 
     if (isRetry) {
       setMessages((prev) => prev.filter((m) => !m.isError));
@@ -468,7 +470,10 @@ export const AiTravelAssistantModal: React.FC<AiTravelAssistantModalProps> = ({
                               </div>
                               <div className="text-[11px] text-slate-500 font-medium tabular-nums">
                                 {prod.region} · {prod.city} · {prod.duration}
-                                {prod.priceKRW > 0 ? ` · ${prod.priceKRW.toLocaleString('ko-KR')}원` : ' · 맞춤 견적'}
+                                {(() => {
+                                  const krw = getCashBuyKRWPrice(prod, rates);
+                                  return krw > 0 ? ` · ${krw.toLocaleString('ko-KR')}원` : ' · 맞춤 견적';
+                                })()}
                               </div>
                             </div>
                             <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-700 shrink-0" />

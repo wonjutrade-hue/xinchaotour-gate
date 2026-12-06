@@ -52,7 +52,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const cashBuyRate100 = exchangeRates.cashBuyRateKRWPer100VND || 5.85;
+  const cashBuyRate100 = exchangeRates.cashBuyRateKRWPer100VND || 5.65;
   const vndPerThousandKRW = Math.round((1000 / cashBuyRate100) * 100);
 
   const navItems: { key: NavPage; label: string; badge?: string }[] = [

@@ -39,9 +39,11 @@ import {
   sendGmailWithAttachment,
   signInWithGoogleForGmail
 } from '../services/gmailClient';
+import { ExchangeRates, getCashBuyKRWPrice } from '../lib/exchangeRate';
 
 interface AdminCostEstimateTabProps {
   products: Product[];
+  rates?: ExchangeRates;
   onNotify: (msg: string, type?: 'success' | 'error') => void;
 }
 
@@ -104,6 +106,7 @@ const GoogleSignInButton: React.FC<{
 
 export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
   products,
+  rates,
   onNotify
 }) => {
   const [recipientEmail, setRecipientEmail] = useState('wonjutrade@hanmail.net');
@@ -167,8 +170,8 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
 
   const breakdownResult = useMemo(() => {
     if (!selectedProduct) return null;
-    return getConfidentialBreakdownForProduct(selectedProduct);
-  }, [selectedProduct]);
+    return getConfidentialBreakdownForProduct(selectedProduct, rates);
+  }, [selectedProduct, rates]);
 
   const categorySummary = useMemo(() => {
     if (!breakdownResult) return [];
@@ -240,11 +243,12 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
         downloadTourEstimateExcel(selectedProduct, breakdownResult.breakdown);
         const content = buildTourEstimateEmailContent(
           selectedProduct,
-          breakdownResult.breakdown
+          breakdownResult.breakdown,
+          rates
         );
         textToCopy = `받는 사람: ${recipientEmail.trim()}\n제목: ${content.subject}\n\n${content.textBody}`;
       } else {
-        const { base64, fileName } = buildAllProductsWorkbookBase64(products);
+        const { base64, fileName } = buildAllProductsWorkbookBase64(products, rates);
         const wb = XLSX.read(base64, { type: 'base64' });
         XLSX.writeFile(wb, fileName);
         textToCopy = [
@@ -252,8 +256,9 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
           `첨부 파일: ${fileName}`,
           '',
           ...products.map((p, idx) => {
-            const { breakdown } = getConfidentialBreakdownForProduct(p);
-            return `${idx + 1}. [${p.category}/${p.city}] ${p.title} -> 홈페이지 표시가: ${p.priceKRW > 0 ? `${p.priceKRW.toLocaleString()}원` : '가격 문의'} (내부 산출: ${breakdown.totalPerPersonKRW.toLocaleString()}원)`;
+            const { breakdown } = getConfidentialBreakdownForProduct(p, rates);
+            const liveKRW = getCashBuyKRWPrice(p, rates);
+            return `${idx + 1}. [${p.category}/${p.city}] ${p.title} -> 홈페이지 표시가: ${liveKRW > 0 ? `${liveKRW.toLocaleString()}원` : '가격 문의'} (내부 산출: ${breakdown.totalPerPersonKRW.toLocaleString()}원)`;
           })
         ].join('\n');
       }
@@ -286,7 +291,8 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
       if (!selectedProduct || !breakdownResult) return;
       const emailContent = buildTourEstimateEmailContent(
         selectedProduct,
-        breakdownResult.breakdown
+        breakdownResult.breakdown,
+        rates
       );
       setPendingConfirm({
         mode: 'single',
@@ -328,7 +334,8 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
         }
         const { subject, textBody, htmlBody } = buildTourEstimateEmailContent(
           selectedProduct,
-          breakdownResult.breakdown
+          breakdownResult.breakdown,
+          rates
         );
         const { base64, fileName } = buildTourEstimateExcelBase64(
           selectedProduct,
@@ -349,16 +356,17 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
           ]
         });
       } else {
-        const { base64, fileName, summaryRowsCount } = buildAllProductsWorkbookBase64(products);
+        const { base64, fileName, summaryRowsCount } = buildAllProductsWorkbookBase64(products, rates);
         const rowsHtml = products
-          .slice(0, 60)
+          .slice(0, 65)
           .map((p) => {
-            const { breakdown } = getConfidentialBreakdownForProduct(p);
+            const { breakdown } = getConfidentialBreakdownForProduct(p, rates);
+            const liveKRW = getCashBuyKRWPrice(p, rates);
             return `<tr>
               <td style="padding:6px 8px;border:1px solid #cbd5e1;">${p.category}</td>
               <td style="padding:6px 8px;border:1px solid #cbd5e1;">${p.region} · ${p.city}</td>
               <td style="padding:6px 8px;border:1px solid #cbd5e1;font-weight:600;">${p.title}</td>
-              <td style="padding:6px 8px;border:1px solid #cbd5e1;text-align:right;font-weight:700;color:#0f766e;">${p.priceKRW > 0 ? `${p.priceKRW.toLocaleString()}원` : '가격 문의'}</td>
+              <td style="padding:6px 8px;border:1px solid #cbd5e1;text-align:right;font-weight:700;color:#0f766e;">${liveKRW > 0 ? `${liveKRW.toLocaleString()}원` : '가격 문의'}</td>
               <td style="padding:6px 8px;border:1px solid #cbd5e1;text-align:right;">${breakdown.totalPerPersonKRW.toLocaleString()}원</td>
             </tr>`;
           })
@@ -367,7 +375,7 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
         const htmlBody = `
           <div style="font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;max-width:900px;margin:0 auto;color:#0f172a;">
             <div style="background:#0f172a;color:#fff;padding:18px 22px;border-radius:10px 10px 0 0;">
-              <div style="font-size:12px;color:#fbbf24;font-weight:700;">신차오투어 관리자 대외비 (손님 비공개)</div>
+              <div style="font-size:12px;color:#fbbf24;font-weight:700;">신차오투어 관리자 대외비 (손님 비공개) · 현찰 살 때 환율 기준</div>
               <h2 style="margin:4px 0 0;font-size:18px;">전체 ${summaryRowsCount}개 여행상품 예상 가격 요약 & 항목별 산출서</h2>
             </div>
             <div style="border:1px solid #cbd5e1;border-top:none;padding:20px;border-radius:0 0 10px 10px;background:#fff;">
@@ -389,12 +397,13 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
         `;
 
         const textBody = [
-          `신차오투어 전체 ${summaryRowsCount}개 여행상품 항목별 예상가격 통합 산출서 (관리자 대외비)`,
+          `신차오투어 전체 ${summaryRowsCount}개 여행상품 항목별 예상가격 통합 산출서 (관리자 대외비 · 현찰 살 때 환율 기준)`,
           `첨부 파일: ${fileName}`,
           '',
           ...products.map((p, idx) => {
-            const { breakdown } = getConfidentialBreakdownForProduct(p);
-            return `${idx + 1}. [${p.category}/${p.city}] ${p.title} -> 홈페이지 표시가: ${p.priceKRW > 0 ? `${p.priceKRW.toLocaleString()}원` : '가격 문의'} (내부 산출: ${breakdown.totalPerPersonKRW.toLocaleString()}원)`;
+            const { breakdown } = getConfidentialBreakdownForProduct(p, rates);
+            const liveKRW = getCashBuyKRWPrice(p, rates);
+            return `${idx + 1}. [${p.category}/${p.city}] ${p.title} -> 홈페이지 표시가: ${liveKRW > 0 ? `${liveKRW.toLocaleString()}원` : '가격 문의'} (내부 산출: ${breakdown.totalPerPersonKRW.toLocaleString()}원)`;
           })
         ].join('\n');
 
@@ -571,7 +580,7 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  const saved = downloadAllProductsWorkbook(products);
+                  const saved = downloadAllProductsWorkbook(products, rates);
                   onNotify(`전체 상품 통합 엑셀 [${saved}] 파일이 PC에 저장되었습니다.`, 'success');
                 }}
                 className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-[11px] font-black flex items-center gap-1 cursor-pointer"
@@ -631,7 +640,10 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
                   </div>
                   <div className="mt-1.5 text-[11px] font-black text-amber-300">
                     홈페이지 표시가:{' '}
-                    {p.priceKRW > 0 ? `${p.priceKRW.toLocaleString()}원` : '가격 문의'}
+                    {(() => {
+                      const liveKRW = getCashBuyKRWPrice(p, rates);
+                      return liveKRW > 0 ? `${liveKRW.toLocaleString()}원` : '가격 문의';
+                    })()}
                   </div>
                 </button>
               );
@@ -691,12 +703,13 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
                   <div className="text-[11px] font-bold text-slate-400">
-                    홈페이지 고객 노출가
+                    홈페이지 고객 노출가 (살 때 기준)
                   </div>
                   <div className="text-lg font-black text-white mt-0.5">
-                    {selectedProduct.priceKRW > 0
-                      ? `${selectedProduct.priceKRW.toLocaleString()}원`
-                      : '가격 문의'}
+                    {(() => {
+                      const liveKRW = getCashBuyKRWPrice(selectedProduct, rates);
+                      return liveKRW > 0 ? `${liveKRW.toLocaleString()}원` : '가격 문의';
+                    })()}
                   </div>
                 </div>
                 <div className="bg-emerald-950/50 border border-emerald-500/30 rounded-xl p-3.5">

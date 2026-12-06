@@ -25,7 +25,7 @@ import { COMPANY_INFO, PARTNER_COMPANY_INFO } from '../data/companyInfo';
 import { BrandLogoLockup } from './BrandLogoLockup';
 import { COMPANY_PHONE, COMPANY_PHONE_TEL, DEFAULT_KAKAO_LINK, handleOpenKakaoTalkDirect } from '../constants';
 import { trackVisitorEvent } from '../lib/analytics';
-import { ExchangeRates, calculateKRWFromVND } from '../lib/exchangeRate';
+import { ExchangeRates, getCashBuyKRWPrice } from '../lib/exchangeRate';
 import { getDisplayProductImage } from '../lib/imageFallback';
 import { 
   getSimplePageProducts, 
@@ -476,12 +476,7 @@ export const SimpleLandingPage: React.FC<SimpleLandingPageProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {displayedProducts.map(prod => {
             const displayImg = getDisplayProductImage(prod);
-            let resolvedKRW = prod.priceKRW || 0;
-            if (resolvedKRW <= 0 && prod.priceVND && prod.priceVND > 0) {
-              resolvedKRW = exchangeRates
-                ? calculateKRWFromVND(prod.priceVND, exchangeRates)
-                : Math.round(prod.priceVND / 18.817);
-            }
+            const resolvedKRW = getCashBuyKRWPrice(prod, exchangeRates);
             const priceWon = resolvedKRW > 0
               ? `${resolvedKRW.toLocaleString()}원`
               : '가격 문의';

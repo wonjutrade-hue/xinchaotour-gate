@@ -3,20 +3,28 @@ import { Product } from '../types';
 import { X, Send, PhoneCall, MessageCircle, CheckCircle2, ShieldCheck, Calendar, Users, Info, HelpCircle } from 'lucide-react';
 import { handleOpenKakaoTalkDirect, COMPANY_PHONE, DEFAULT_KAKAO_LINK } from '../constants';
 import { trackVisitorEvent } from '../lib/analytics';
+import { ExchangeRates, getCashBuyKRWPrice } from '../lib/exchangeRate';
 
 interface ConsultationModalProps {
   isOpen: boolean;
   product?: Product | null;
+  targetProduct?: Product | null;
+  exchangeRates?: ExchangeRates;
   onClose: () => void;
-  onSubmitInquiry: (data: any) => Promise<boolean>;
+  onSubmitInquiry?: (data: any) => Promise<boolean>;
+  onSubmitSuccess?: () => void;
 }
 
 export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   isOpen,
-  product,
+  product: productProp,
+  targetProduct,
+  exchangeRates,
   onClose,
   onSubmitInquiry,
+  onSubmitSuccess,
 }) => {
+  const product = productProp ?? targetProduct ?? null;
   if (!isOpen) return null;
 
   const [userName, setUserName] = useState('');
@@ -156,11 +164,10 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                     {product.title}
                   </h5>
                   <p className="text-[11px] text-teal-700 font-extrabold">
-                    {product.priceKRW > 0
-                      ? `${product.priceKRW.toLocaleString()}원~`
-                      : product.priceVND > 0
-                      ? `${product.priceVND.toLocaleString()} VND`
-                      : '가격 문의'}
+                    {(() => {
+                      const krw = getCashBuyKRWPrice(product, exchangeRates);
+                      return krw > 0 ? `${krw.toLocaleString()}원~ (살 때 환율 기준)` : '가격 문의';
+                    })()}
                   </p>
                 </div>
               </div>

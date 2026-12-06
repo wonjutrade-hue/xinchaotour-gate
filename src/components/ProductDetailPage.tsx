@@ -40,7 +40,7 @@ import {
   Sun,
   Award
 } from 'lucide-react';
-import { ExchangeRates, calculateKRWFromVND } from '../lib/exchangeRate';
+import { ExchangeRates, getCashBuyKRWPrice } from '../lib/exchangeRate';
 import { handleOpenKakaoTalkDirect } from '../constants';
 import { getProductFallbackImage, getDestinationPhotoPool } from '../lib/imageFallback';
 
@@ -120,13 +120,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
   const displaySubtitle = product.subTitle || (product as any).subtitle || '';
 
-  // Real-time calculated KRW (auto-converts from VND if only VND was entered in Admin)
-  let displayKRW = product.priceKRW || 0;
-  if (displayKRW <= 0 && product.priceVND && product.priceVND > 0) {
-    displayKRW = exchangeRates
-      ? calculateKRWFromVND(product.priceVND, exchangeRates)
-      : Math.round(product.priceVND / 18.817);
-  }
+  // Real-time calculated KRW strictly using "현찰 살 때" (Cash Buying) exchange rate from VND
+  const displayKRW = getCashBuyKRWPrice(product, exchangeRates);
 
   const handleShare = () => {
     if (navigator.clipboard) {

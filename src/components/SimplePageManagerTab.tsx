@@ -28,15 +28,18 @@ import {
   Eye
 } from 'lucide-react';
 import { getDisplayProductImage } from '../lib/imageFallback';
+import { ExchangeRates, getCashBuyKRWPrice } from '../lib/exchangeRate';
 
 interface SimplePageManagerTabProps {
   masterProducts: Product[];
+  rates?: ExchangeRates;
   onNotify: (msg: string) => void;
   onPreviewProduct: (product: Product) => void;
 }
 
 export const SimplePageManagerTab: React.FC<SimplePageManagerTabProps> = ({
   masterProducts,
+  rates,
   onNotify,
   onPreviewProduct,
 }) => {
@@ -403,7 +406,10 @@ export const SimplePageManagerTab: React.FC<SimplePageManagerTabProps> = ({
                       {prod.title}
                     </h4>
                     <p className="text-slate-400 text-[11px] truncate">
-                      {prod.priceKRW !== undefined && prod.priceKRW > 0 ? `${prod.priceKRW.toLocaleString()}원` : '가격 문의'} · {prod.duration}
+                      {(() => {
+                        const liveKRW = getCashBuyKRWPrice(prod, rates);
+                        return liveKRW > 0 ? `${liveKRW.toLocaleString()}원` : '가격 문의';
+                      })()} · {prod.duration}
                     </p>
                   </div>
                 </div>

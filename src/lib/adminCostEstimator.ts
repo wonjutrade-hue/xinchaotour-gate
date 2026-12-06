@@ -6,6 +6,11 @@ import {
 } from '../data/centralGrandTourPricing';
 import { ALL_TOUR_COST_BREAKDOWNS } from '../data/allTourCostBreakdowns';
 import { buildTourEstimateWorkbook } from './tourEstimateExcel';
+import {
+  DEFAULT_CASH_BUY_KRW_PER_100_VND,
+  ExchangeRates,
+  getCashBuyKRWPrice
+} from './exchangeRate';
 
 function parseDurationDays(duration?: string): { nights: number; days: number } {
   if (!duration) return { nights: 3, days: 4 };
@@ -218,18 +223,76 @@ function buildProportionalItems(
   });
 }
 
-export function getConfidentialBreakdownForProduct(product: Product): {
+function repriceBreakdownForCashBuyRate(
+  preset: TourCostBreakdown,
+  rateBasis: number
+): TourCostBreakdown {
+  const recalculatedItems = preset.items.map((item) => {
+    const unitKRW = Math.round(((item.unitPriceVND / 100) * rateBasis) / 100) * 100;
+    const perPersonKRW = Math.round(((item.perPersonVND / 100) * rateBasis) / 100) * 100;
+    return {
+      ...item,
+      unitPriceKRW: unitKRW,
+      perPersonKRW
+    };
+  });
+
+  const totalVND =
+    preset.totalPerPersonVND > 0
+      ? preset.totalPerPersonVND
+      : recalculatedItems.reduce((sum, i) => sum + i.perPersonVND, 0);
+  const totalKRW = roundToThousand((totalVND / 100) * rateBasis);
+
+  // Align last item rounding difference so itemized sum matches totalKRW cleanly
+  if (recalculatedItems.length > 0) {
+    const itemsSum = recalculatedItems.reduce((sum, i) => sum + i.perPersonKRW, 0);
+    const diff = totalKRW - itemsSum;
+    if (diff !== 0) {
+      const last = recalculatedItems[recalculatedItems.length - 1];
+      recalculatedItems[recalculatedItems.length - 1] = {
+        ...last,
+        perPersonKRW: Math.max(0, last.perPersonKRW + diff)
+      };
+    }
+  }
+
+  const groupTiers = preset.groupTiers?.map((tier) => ({
+    ...tier,
+    perPersonKRW: roundToThousand((tier.perPersonVND / 100) * rateBasis)
+  }));
+
+  return {
+    ...preset,
+    exchangeRateBasis: rateBasis,
+    totalPerPersonVND: totalVND,
+    totalPerPersonKRW: totalKRW,
+    items: recalculatedItems,
+    groupTiers
+  };
+}
+
+export function getConfidentialBreakdownForProduct(
+  product: Product,
+  rates?: ExchangeRates
+): {
   breakdown: TourCostBreakdown;
   isExactPreset: boolean;
 } {
+  const rateBasis = rates?.cashBuyRateKRWPer100VND || DEFAULT_CASH_BUY_KRW_PER_100_VND;
+
   if (ALL_TOUR_COST_BREAKDOWNS[product.id]) {
-    return { breakdown: ALL_TOUR_COST_BREAKDOWNS[product.id], isExactPreset: true };
+    return {
+      breakdown: repriceBreakdownForCashBuyRate(ALL_TOUR_COST_BREAKDOWNS[product.id], rateBasis),
+      isExactPreset: true
+    };
   }
   if (product.id === CENTRAL_GRAND_TOUR_ID) {
-    return { breakdown: CENTRAL_GRAND_TOUR_BREAKDOWN, isExactPreset: true };
+    return {
+      breakdown: repriceBreakdownForCashBuyRate(CENTRAL_GRAND_TOUR_BREAKDOWN, rateBasis),
+      isExactPreset: true
+    };
   }
 
-  const rateBasis = 5.85;
   const fallbackKRW =
     product.category === '풀빌라'
       ? 950000
@@ -237,12 +300,8 @@ export function getConfidentialBreakdownForProduct(product: Product): {
         ? 850000
         : 650000;
 
-  const targetKRW =
-    product.priceKRW > 0
-      ? product.priceKRW
-      : product.priceVND && product.priceVND > 0
-        ? roundToThousand((product.priceVND * rateBasis) / 100)
-        : fallbackKRW;
+  const liveKRW = getCashBuyKRWPrice(product, rates);
+  const targetKRW = liveKRW > 0 ? liveKRW : fallbackKRW;
 
   const targetVND =
     product.priceVND && product.priceVND > 0
@@ -251,8 +310,8 @@ export function getConfidentialBreakdownForProduct(product: Product): {
 
   const items = buildProportionalItems(product, targetKRW, rateBasis);
   const baseCondition =
-    product.priceKRW > 0
-      ? `판매 확정가 ${targetKRW.toLocaleString()}원 기준 내부 원가/항목별 예상 산출서`
+    liveKRW > 0
+      ? `현찰 살 때 기준가 ${targetKRW.toLocaleString()}원 (${targetVND.toLocaleString()} VND) 내부 원가 산출서`
       : `가격문의 상품 기준 내부 참고용 예상 산출서 (기준가 ${targetKRW.toLocaleString()}원 추정)`;
 
   return {
@@ -272,7 +331,7 @@ export function getConfidentialBreakdownForProduct(product: Product): {
                 paxLabel: '2인 단독 출발',
                 vehicleType: '4인승 SUV/세단',
                 perPersonVND: Math.round(targetVND * 1.24),
-                perPersonKRW: roundToThousand(targetKRW * 1.24),
+                perPersonKRW: roundToThousand((Math.round(targetVND * 1.24) / 100) * rateBasis),
                 note: '차량·가이드 2인 분담 기준'
               },
               {
@@ -286,7 +345,7 @@ export function getConfidentialBreakdownForProduct(product: Product): {
                 paxLabel: '6인 이상 단체',
                 vehicleType: '16인승 전용 차량',
                 perPersonVND: Math.round(targetVND * 0.89),
-                perPersonKRW: roundToThousand(targetKRW * 0.89),
+                perPersonKRW: roundToThousand((Math.round(targetVND * 0.89) / 100) * rateBasis),
                 note: '차량·가이드비 절감 반영'
               }
             ]
@@ -304,9 +363,11 @@ function escapeHtml(text: string): string {
 
 export function buildTourEstimateEmailContent(
   product: Product,
-  breakdown: TourCostBreakdown
+  breakdown: TourCostBreakdown,
+  rates?: ExchangeRates
 ): { subject: string; textBody: string; htmlBody: string } {
   const subject = `[신차오투어 관리자 대외비] ${product.title} 항목별 예상가격표 및 엑셀 파일`;
+  const displayedKRW = getCashBuyKRWPrice(product, rates);
 
   const catTotals = new Map<string, { krw: number; vnd: number }>();
   breakdown.items.forEach((item) => {
@@ -323,8 +384,9 @@ export function buildTourEstimateEmailContent(
     `상품명: ${product.title}`,
     `상품 ID: ${product.id}`,
     `카테고리/지역: ${product.category} / ${product.region} (${product.city})`,
-    `홈페이지 표시 전체가: ${product.priceKRW > 0 ? `${product.priceKRW.toLocaleString()}원` : '가격 문의'}`,
+    `홈페이지 표시 전체가 (현찰 살 때 기준): ${displayedKRW > 0 ? `${displayedKRW.toLocaleString()}원` : '가격 문의'}`,
     `산출 기준: ${breakdown.baseCondition}`,
+    `적용 환율 (현찰 살 때): 100 VND ≈ ${breakdown.exchangeRateBasis.toFixed(2)} KRW`,
     `1인 총 예상가 합계: ${breakdown.totalPerPersonKRW.toLocaleString()}원 (${breakdown.totalPerPersonVND.toLocaleString()} VND)`,
     '',
     '[항목별 세부 내역]',
@@ -422,34 +484,39 @@ export function buildTourEstimateEmailContent(
   };
 }
 
-export function buildAllProductsWorkbookBase64(products: Product[]): {
+export function buildAllProductsWorkbookBase64(
+  products: Product[],
+  rates?: ExchangeRates
+): {
   base64: string;
   fileName: string;
   summaryRowsCount: number;
 } {
+  const rateBasis = rates?.cashBuyRateKRWPer100VND || DEFAULT_CASH_BUY_KRW_PER_100_VND;
   const wb = XLSX.utils.book_new();
   const summarySheet: Array<Array<string | number>> = [
-    ['신차오투어 전체 여행상품 항목별 예상 원가/가격 요약표 (관리자 대외비)'],
-    ['생성 일시', new Date().toLocaleString('ko-KR')],
+    ['신차오투어 전체 여행상품 항목별 예상 원가/가격 요약표 (관리자 대외비 · 현찰 살 때 환율 기준)'],
+    ['생성 일시', new Date().toLocaleString('ko-KR'), '적용 환율 (살 때)', `100 VND ≈ ${rateBasis.toFixed(2)} KRW`],
     [],
     ['상품 ID', '카테고리', '지역', '도시', '상품명', '홈페이지 표시가격 (원)', '내부 산출 기준가 (원)', '내부 산출 (VND)', '산출 근거 구분']
   ];
 
   const itemizedSheet: Array<Array<string | number>> = [
-    ['신차오투어 전체 상품 항목별 세부 내역'],
+    ['신차오투어 전체 상품 항목별 세부 내역 (현찰 살 때 환율 기준)'],
     [],
     ['상품명', '카테고리', '도시', '항목 구분', '적용 일정', '세부 항목명', '산출 근거', '예상 (VND)', '예상 (KRW)', '비고']
   ];
 
   products.forEach((product) => {
-    const { breakdown, isExactPreset } = getConfidentialBreakdownForProduct(product);
+    const { breakdown, isExactPreset } = getConfidentialBreakdownForProduct(product, rates);
+    const liveDisplayKRW = getCashBuyKRWPrice(product, rates);
     summarySheet.push([
       product.id,
       product.category,
       product.region,
       product.city,
       product.title,
-      product.priceKRW > 0 ? product.priceKRW : '가격 문의',
+      liveDisplayKRW > 0 ? liveDisplayKRW : '가격 문의',
       breakdown.totalPerPersonKRW,
       breakdown.totalPerPersonVND,
       isExactPreset ? `정밀 산출표(${breakdown.items.length}항목)` : '카테고리 표준 산출'
@@ -503,7 +570,8 @@ export function buildAllProductsWorkbookBase64(products: Product[]): {
   // Include exact Central Grand Tour sheet as Sheet 3 if present
   const centralProduct = products.find((p) => p.id === CENTRAL_GRAND_TOUR_ID);
   if (centralProduct) {
-    const centralWb = buildTourEstimateWorkbook(centralProduct, CENTRAL_GRAND_TOUR_BREAKDOWN);
+    const centralBreakdown = repriceBreakdownForCashBuyRate(CENTRAL_GRAND_TOUR_BREAKDOWN, rateBasis);
+    const centralWb = buildTourEstimateWorkbook(centralProduct, centralBreakdown);
     const firstSheetName = centralWb.SheetNames[0];
     if (firstSheetName && centralWb.Sheets[firstSheetName]) {
       XLSX.utils.book_append_sheet(
@@ -519,8 +587,8 @@ export function buildAllProductsWorkbookBase64(products: Product[]): {
   return { base64, fileName, summaryRowsCount: products.length };
 }
 
-export function downloadAllProductsWorkbook(products: Product[]): string {
-  const { base64, fileName } = buildAllProductsWorkbookBase64(products);
+export function downloadAllProductsWorkbook(products: Product[], rates?: ExchangeRates): string {
+  const { base64, fileName } = buildAllProductsWorkbookBase64(products, rates);
   const wb = XLSX.read(base64, { type: 'base64' });
   XLSX.writeFile(wb, fileName);
   return fileName;

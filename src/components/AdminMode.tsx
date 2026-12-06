@@ -10,7 +10,7 @@ import {
   GolfCourseDetail, 
   ConsultationRequest 
 } from '../types';
-import { ExchangeRates, calculateVNDFromKRW, calculateKRWFromVND, formatVND } from '../lib/exchangeRate';
+import { ExchangeRates, calculateVNDFromKRW, calculateKRWFromVND, formatVND, getCashBuyKRWPrice } from '../lib/exchangeRate';
 import { COMPANY_PHONE, COMPANY_PHONE_TEL } from '../constants';
 import { optimizeImageFile, uploadImagesToServer } from '../lib/imageUtils';
 import { getProductFallbackImage, getDisplayProductImage } from '../lib/imageFallback';
@@ -961,7 +961,7 @@ export const AdminMode: React.FC<AdminModeProps> = ({
       region: '중부',
       city: '다낭',
       priceKRW: defaultPriceKRW,
-      priceVND: Math.round(defaultPriceKRW * (rates.VND / rates.KRW)),
+      priceVND: calculateVNDFromKRW(defaultPriceKRW, rates),
       duration: defaultDuration,
       imageUrl: defaultImg,
       additionalImages: [],
@@ -1573,7 +1573,8 @@ export const AdminMode: React.FC<AdminModeProps> = ({
   // Reusable Product Row Card with Mouse Drag & Drop & Step Buttons
   const renderProductCard = (prod: Product, index: number, contextList: Product[]) => {
     const subPhotosCount = (prod.additionalImages?.length || 0) + (prod.imageUrl ? 1 : 0);
-    const liveVND = calculateVNDFromKRW(prod.priceKRW || 0, rates);
+    const liveKRW = getCashBuyKRWPrice(prod, rates);
+    const liveVND = prod.priceVND && prod.priceVND > 0 ? prod.priceVND : calculateVNDFromKRW(liveKRW, rates);
     const isDraggingThis = draggedProductId === prod.id;
     const isDragOverThis = dragOverProductId === prod.id;
 
@@ -1758,17 +1759,17 @@ export const AdminMode: React.FC<AdminModeProps> = ({
             {/* Price & Specs */}
             <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
               <span className="font-black text-amber-400 font-mono text-sm">
-                {prod.priceKRW !== undefined && prod.priceKRW > 0 ? (
-                  `₩${prod.priceKRW.toLocaleString()}원`
+                {liveKRW > 0 ? (
+                  `₩${liveKRW.toLocaleString()}원`
                 ) : (
                   <span className="text-amber-400 font-bold bg-amber-950/60 border border-amber-700/60 px-2 py-0.5 rounded text-xs">
                     가격 문의
                   </span>
                 )}
               </span>
-              {prod.priceKRW !== undefined && prod.priceKRW > 0 && (
+              {liveKRW > 0 && (
                 <span className="text-slate-400 text-[11px]">
-                  (약 {formatVND(liveVND)})
+                  ({formatVND(liveVND)} · 살 때 기준)
                 </span>
               )}
               <span className="text-amber-400 flex items-center gap-0.5 text-[11px]">
@@ -2650,6 +2651,7 @@ export const AdminMode: React.FC<AdminModeProps> = ({
         {adminTab === 'simple_page' && (
           <SimplePageManagerTab
             masterProducts={products}
+            rates={rates}
             onNotify={showNotification}
             onPreviewProduct={onPreviewProduct}
           />
@@ -2661,6 +2663,7 @@ export const AdminMode: React.FC<AdminModeProps> = ({
         {adminTab === 'cost_estimates' && (
           <AdminCostEstimateTab
             products={products}
+            rates={rates}
             onNotify={showNotification}
           />
         )}

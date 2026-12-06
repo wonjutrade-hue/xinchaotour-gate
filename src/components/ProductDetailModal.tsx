@@ -30,7 +30,7 @@ import {
   Copy,
   Link2
 } from 'lucide-react';
-import { ExchangeRates, calculateKRWFromVND } from '../lib/exchangeRate';
+import { ExchangeRates, getCashBuyKRWPrice } from '../lib/exchangeRate';
 import { COMPANY_INFO } from '../data/companyInfo';
 import { DEFAULT_KAKAO_LINK, handleOpenKakaoTalkDirect } from '../constants';
 import { getProductFallbackImage, getDestinationPhotoPool } from '../lib/imageFallback';
@@ -141,13 +141,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
   const displaySubtitle = product.subTitle || (product as any).subtitle || '';
 
-  // Real-time calculated KRW (auto-converts from VND if only VND was entered in Admin)
-  let displayKRW = product.priceKRW || 0;
-  if (displayKRW <= 0 && product.priceVND && product.priceVND > 0) {
-    displayKRW = exchangeRates
-      ? calculateKRWFromVND(product.priceVND, exchangeRates)
-      : Math.round(product.priceVND / 18.817);
-  }
+  // Real-time calculated KRW strictly using "현찰 살 때" (Cash Buying) exchange rate from VND
+  const displayKRW = getCashBuyKRWPrice(product, exchangeRates);
 
   return (
     <div 
@@ -1026,7 +1021,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     {product.category === '골프투어' ? '성인 1인 기준 (베트남동 원화 환산)' : '성인 1인 기준 견적'}
                   </span>
                   <span className="text-[10px] bg-emerald-100 text-emerald-800 font-black px-2 py-0.5 rounded-md">
-                    실시간 환율 적용
+                    현찰 살 때 환율 적용
                   </span>
                 </div>
                 <div className="text-2xl sm:text-3xl font-black text-emerald-800 flex flex-wrap items-baseline gap-2 tabular-nums">
@@ -1045,8 +1040,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   {displayKRW > 0 ? (
                     <span>
                       {product.category === '골프투어'
-                        ? '(베트남 현지 VND 공식 요금의 한국 원화 환산가 · 주말/성수기 변동 가능)'
-                        : '(원화 확정 기준 · 인원 및 옵션에 따라 맞춤 견적 가능)'}
+                        ? `(현찰 살 때 100동당 ${(exchangeRates?.cashBuyRateKRWPer100VND || 5.65).toFixed(2)}원 기준 · 주말/성수기 변동 가능)`
+                        : `(현찰 살 때 100동당 ${(exchangeRates?.cashBuyRateKRWPer100VND || 5.65).toFixed(2)}원 기준 · 인원/옵션에 따라 맞춤 견적)`}
                     </span>
                   ) : (
                     <span>(일정 및 인원에 따른 맞춤 견적 상담 가능)</span>

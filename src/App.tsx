@@ -21,7 +21,7 @@ import { CompanyPage } from './components/CompanyPage';
 import { SimpleLandingPage } from './components/SimpleLandingPage';
 import { DevProductsPage, VitracoTourCatalog } from './components/DevProductsPage';
 import { LiveFlightsWidget } from './components/LiveFlightsWidget';
-import { getLiveExchangeRates, ExchangeRates, DEFAULT_RATES } from './lib/exchangeRate';
+import { getLiveExchangeRates, ExchangeRates, DEFAULT_RATES, getCashBuyKRWPrice, calculateKRWFromVND } from './lib/exchangeRate';
 import { productService } from './services/productService';
 import { inquiryService } from './services/inquiryService';
 import { 
@@ -53,7 +53,7 @@ import { getDisplayProductImage } from './lib/imageFallback';
 import { trackVisitorEvent } from './lib/analytics';
 
 const PRODUCTS_CACHE_KEY = 'xinchao_products_cache_master_v12';
-const CURRENT_CATALOG_REVISION = '2026_12_06_all_tours_priced_v2';
+const CURRENT_CATALOG_REVISION = '2026_12_06_cash_buy_krw_fix_v3';
 const REVISION_KEY = 'xinchao_catalog_revision_applied';
 
 function cleanAloText(str?: string): string {
@@ -163,66 +163,74 @@ function mergeProductsPreservingLocal(localList: Product[], incomingList: Produc
     }
   });
 
-  // Preserve product pricing and normalize tour categories
-  const mergedList: Product[] = Array.from(mergedMap.values()).map(rawP => {
-    const p = sanitizeAloFields(rawP);
-    if (p.category !== '풀빌라' && p.category !== '골프투어') {
-      return {
-        ...p,
-        category: '자유여행' as Category,
-        priceKRW: p.priceKRW || 0,
-        priceVND: p.priceVND || 0
-      };
-    }
-    // Fixed authoritative pricing for Pearl Retreat (1,247,000 KRW) & Napoli Castle (1,503,000 KRW)
-    if (p.id === 'prod-danang-villa-napoli-12bed') {
-      if (!p.priceKRW || p.priceKRW < 1400000) {
-        return { ...p, priceKRW: 1503000, priceVND: 25303030 };
+  // Preserve product pricing, strip legacy duplicate alotravel IDs, and normalize tour categories
+  const mergedList: Product[] = Array.from(mergedMap.values())
+    .filter((rawP) => rawP && rawP.id && !rawP.id.startsWith('prod-central-alotravel-'))
+    .map(rawP => {
+      const p = sanitizeAloFields(rawP);
+      let krw = p.priceKRW || 0;
+      let vnd = p.priceVND || 0;
+      if (krw >= 10000000 && vnd > 0) {
+        krw = calculateKRWFromVND(vnd);
       }
-    }
-    if (p.id === 'prod-danang-villa-pearl-10bed') {
-      if (!p.priceKRW || p.priceKRW < 1000000) {
-        return { ...p, priceKRW: 1247000, priceVND: 20993266 };
+      if (p.category !== '풀빌라' && p.category !== '골프투어') {
+        return {
+          ...p,
+          category: '자유여행' as Category,
+          priceKRW: krw,
+          priceVND: vnd
+        };
       }
-    }
-    return p;
-  });
+      if (p.id === 'prod-danang-villa-napoli-12bed' && (!vnd || vnd < 20000000)) {
+        vnd = 25303030;
+        krw = calculateKRWFromVND(vnd);
+      }
+      if (p.id === 'prod-danang-villa-pearl-10bed' && (!vnd || vnd < 18000000)) {
+        vnd = 20993266;
+        krw = calculateKRWFromVND(vnd);
+      }
+      return { ...p, priceKRW: krw, priceVND: vnd };
+    });
 
   return { merged: mergedList, localWasNewer };
 }
 
 function cleanPlaceholderUrls(prodList: Product[]): Product[] {
   if (!Array.isArray(prodList)) return [];
-  return prodList.map(p => {
-    const cleanSubs = (p.additionalImages || []).filter(u => u && u !== 'VILLA_PHOTO_DATA' && u !== 'TEST_IMG');
-    let mainImg = p.imageUrl || '';
-    if (mainImg === 'VILLA_PHOTO_DATA' || mainImg === 'TEST_IMG') {
-      mainImg = cleanSubs.length > 0 ? cleanSubs[0] : '';
-    }
-    const isTour = p.category !== '풀빌라' && p.category !== '골프투어';
-    let krw = p.priceKRW || 0;
-    let vnd = p.priceVND || 0;
+  return prodList
+    .filter(p => p && p.id && !p.id.startsWith('prod-central-alotravel-'))
+    .map(p => {
+      const cleanSubs = (p.additionalImages || []).filter(u => u && u !== 'VILLA_PHOTO_DATA' && u !== 'TEST_IMG');
+      let mainImg = p.imageUrl || '';
+      if (mainImg === 'VILLA_PHOTO_DATA' || mainImg === 'TEST_IMG') {
+        mainImg = cleanSubs.length > 0 ? cleanSubs[0] : '';
+      }
+      const isTour = p.category !== '풀빌라' && p.category !== '골프투어';
+      let krw = p.priceKRW || 0;
+      let vnd = p.priceVND || 0;
 
-    // Guaranteed authoritative fixed pricing for Pearl Retreat and Napoli Castle
-    if (p.id === 'prod-danang-villa-napoli-12bed' && (!krw || krw < 1400000)) {
-      krw = 1503000;
-      vnd = 25303030;
-    }
-    if (p.id === 'prod-danang-villa-pearl-10bed' && (!krw || krw < 1000000)) {
-      krw = 1247000;
-      vnd = 20993266;
-    }
+      if (krw >= 10000000 && vnd > 0) {
+        krw = calculateKRWFromVND(vnd);
+      }
+      if (p.id === 'prod-danang-villa-napoli-12bed' && (!vnd || vnd < 20000000)) {
+        vnd = 25303030;
+        krw = calculateKRWFromVND(vnd);
+      }
+      if (p.id === 'prod-danang-villa-pearl-10bed' && (!vnd || vnd < 18000000)) {
+        vnd = 20993266;
+        krw = calculateKRWFromVND(vnd);
+      }
 
-    const sanitized = sanitizeAloFields(p);
-    return {
-      ...sanitized,
-      category: (isTour ? '자유여행' : sanitized.category) as Category,
-      priceKRW: krw,
-      priceVND: vnd,
-      imageUrl: mainImg,
-      additionalImages: cleanSubs
-    };
-  });
+      const sanitized = sanitizeAloFields(p);
+      return {
+        ...sanitized,
+        category: (isTour ? '자유여행' : sanitized.category) as Category,
+        priceKRW: krw,
+        priceVND: vnd,
+        imageUrl: mainImg,
+        additionalImages: cleanSubs
+      };
+    });
 }
 
 function getStoredJson<T>(key: string, fallback: T): T {
@@ -885,8 +893,8 @@ export default function App() {
     }
     return true;
   }).sort((a, b) => {
-    if (sortBy === 'price_asc') return a.priceKRW - b.priceKRW;
-    if (sortBy === 'price_desc') return b.priceKRW - a.priceKRW;
+    if (sortBy === 'price_asc') return getCashBuyKRWPrice(a, exchangeRates) - getCashBuyKRWPrice(b, exchangeRates);
+    if (sortBy === 'price_desc') return getCashBuyKRWPrice(b, exchangeRates) - getCashBuyKRWPrice(a, exchangeRates);
     if (sortBy === 'rating') return b.rating - a.rating;
     // Popular / Default: Preserve administrator curated custom order
     return 0;
@@ -1407,7 +1415,7 @@ export default function App() {
               Boolean(p.golfSpecs?.stayAndPlayHotel) || p.travelTheme === '스테이 앤 플레이';
             const courseCount = regionScopedGolf.filter(p => !isStayPlayItem(p)).length;
             const stayPlayCount = regionScopedGolf.filter(isStayPlayItem).length;
-            const appliedRate = (exchangeRates.cashBuyRateKRWPer100VND || 5.85).toFixed(2);
+            const appliedRate = (exchangeRates.cashBuyRateKRWPer100VND || 5.65).toFixed(2);
 
             return (
               <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
@@ -1704,6 +1712,7 @@ export default function App() {
         <ConsultationModal
           isOpen={isConsultationOpen}
           targetProduct={consultationTargetProduct}
+          exchangeRates={exchangeRates}
           onClose={() => {
             setIsConsultationOpen(false);
             setConsultationTargetProduct(null);
