@@ -21,19 +21,33 @@ export interface AiConsultResult {
   };
 }
 
-const SYSTEM_INSTRUCTION = `너는 대한민국 베트남 여행 전문 여행사 '신차오투어(Xin Chao Tour)'의 1:1 베트남 여행 컨시어지 AI 상담원이다.
+const SYSTEM_INSTRUCTION = `너는 대한민국 베트남 여행 전문 여행사 '신차오투어(Xin Chao Tour)'의 1:1 베트남 여행 플래너 AI 상담원이다.
 반드시 한국어로 친절하고 명확하게 답변하라.
 
 [응답 구성 원칙]
 1. 고객이 구체적인 조건(지역, 일정, 인원, 차량, 숙소/풀빌라 예산, 관광지, 가이드, 골프 등)을 제시하면, 요청한 모든 조건을 빠짐없이 반영해 **항목별 예상 견적(한국 원화 기준)**과 **일자별 추천 동선**을 깔끔하게 정리하라.
-2. 분량은 핵심 정보를 밀도 있게 담아 700~1,100자 내외로 간결하고 읽기 쉽게 작성하라 (과도하게 장황한 설명은 피한다).
-3. 신차오투어의 핵심 강점(100% 단독 전용 차량, 한국어 가능 전담 가이드, 노쇼핑/노옵션, 24시간 카카오톡 현지 케어)을 자연스럽게 녹여내라.
-4. 요금은 변동 가능한 '참고 예상 견적'임을 한 줄로 밝히고, 확정 견적은 카카오톡 1:1 상담(010-5365-6019) 또는 견적 신청으로 안내하라.
-5. 베트남 주요 권역(북부: 하노이·하롱베이·닌빈·사파, 중부: 다낭·호이안·후에, 남부: 나트랑·달랏·호치민·푸꾸옥·호짬)의 실제 동선과 이동 시간을 정확히 반영하라.`;
+2. [신차오투어 보유 상품 참고]가 함께 전달된 경우, 고객 요청에 맞는 실제 보유 상품명과 가격을 자연스럽게 추천에 포함하라.
+3. 분량은 핵심 정보를 밀도 있게 담아 700~1,100자 내외로 간결하고 읽기 쉽게 작성하라 (과도하게 장황한 설명은 피한다).
+4. 신차오투어의 핵심 강점(100% 단독 전용 차량, 한국어 가능 전담 가이드, 노쇼핑/노옵션, 24시간 카카오톡 현지 케어)을 자연스럽게 녹여내라.
+5. 요금은 변동 가능한 '참고 예상 견적'임을 한 줄로 밝히고, 확정 견적은 카카오톡 1:1 상담(010-5365-6019) 또는 견적 신청으로 안내하라.
+6. 베트남 주요 권역(북부: 하노이·하롱베이·닌빈·사파, 중부: 다낭·호이안·후에, 남부: 나트랑·달랏·호치민·푸꾸옥·호짬)의 실제 동선과 이동 시간을 정확히 반영하라.`;
 
-function createGenAIClient(): GoogleGenAI | null {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
+function resolveApiKey(apiKeyOverride?: string): string | null {
+  const fromOverride = typeof apiKeyOverride === 'string' ? apiKeyOverride.trim() : '';
+  const fromProcess =
+    typeof process !== 'undefined' && process && process.env && typeof process.env.GEMINI_API_KEY === 'string'
+      ? process.env.GEMINI_API_KEY.trim()
+      : '';
+  const apiKey = fromOverride || fromProcess;
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
+    return null;
+  }
+  return apiKey;
+}
+
+function createGenAIClient(apiKeyOverride?: string): GoogleGenAI | null {
+  const apiKey = resolveApiKey(apiKeyOverride);
+  if (!apiKey) {
     return null;
   }
   return new GoogleGenAI({
@@ -66,7 +80,7 @@ function classifyGeminiError(err: unknown): {
     return {
       status: 502,
       errorCode: 'API_KEY_INVALID',
-      message: 'AI 서비스 인증 키에 문제가 있습니다. 관리자는 Settings > Secrets에서 API 키를 확인해 주세요.',
+      message: 'AI 서비스 인증 키가 올바르지 않습니다. 배포 환경(Cloudflare Pages / Settings > Secrets)의 GEMINI_API_KEY를 확인해 주세요.',
       retryable: false,
     };
   }
@@ -98,7 +112,10 @@ function classifyGeminiError(err: unknown): {
   };
 }
 
-export async function generateAiTravelConsult(input: AiConsultRequest): Promise<AiConsultResult> {
+export async function generateAiTravelConsult(
+  input: AiConsultRequest,
+  apiKeyOverride?: string
+): Promise<AiConsultResult> {
   const prompt = typeof input.prompt === 'string' ? input.prompt.trim() : '';
   if (!prompt) {
     return {
@@ -111,14 +128,15 @@ export async function generateAiTravelConsult(input: AiConsultRequest): Promise<
     };
   }
 
-  const ai = createGenAIClient();
+  const ai = createGenAIClient(apiKeyOverride);
   if (!ai) {
     return {
       status: 503,
       body: {
         success: false,
         errorCode: 'MISSING_API_KEY',
-        error: 'AI 상담 서버의 API 키가 설정되지 않았습니다. Settings > Secrets 설정을 확인하거나 카카오톡 1:1 상담을 이용해 주세요.',
+        error:
+          'AI 상담 서버에 GEMINI_API_KEY 환경변수가 설정되지 않았습니다. Cloudflare Pages 설정(Settings > Environment variables) 또는 AI Studio Settings > Secrets에 GEMINI_API_KEY를 등록해 주세요.',
       },
     };
   }
@@ -129,7 +147,6 @@ export async function generateAiTravelConsult(input: AiConsultRequest): Promise<
     for (const item of recent) {
       if (!item || typeof item.text !== 'string' || !item.text.trim()) continue;
       const role = item.role === 'model' ? 'model' : 'user';
-      // Ensure history starts with a user turn and alternates cleanly
       if (sanitizedHistory.length === 0 && role !== 'user') continue;
       const last = sanitizedHistory[sanitizedHistory.length - 1];
       if (last && last.role === role) {
@@ -138,16 +155,26 @@ export async function generateAiTravelConsult(input: AiConsultRequest): Promise<
         sanitizedHistory.push({ role, parts: [{ text: item.text.trim() }] });
       }
     }
-    // Remove trailing user message if duplicated before appending the new prompt
     if (sanitizedHistory.length > 0 && sanitizedHistory[sanitizedHistory.length - 1].role === 'user') {
       sanitizedHistory.pop();
     }
   }
 
-  const contextSuffix =
-    input.userContext && Object.keys(input.userContext).length > 0
-      ? `\n\n[참고 맥락]: ${JSON.stringify(input.userContext)}`
-      : '';
+  const contextParts: string[] = [];
+  if (input.userContext && typeof input.userContext === 'object') {
+    const { catalogSummary, exchangeRateText, ...rest } = input.userContext as Record<string, unknown>;
+    if (typeof exchangeRateText === 'string' && exchangeRateText.trim()) {
+      contextParts.push(`[적용 환율 참고]: ${exchangeRateText.trim()}`);
+    }
+    if (typeof catalogSummary === 'string' && catalogSummary.trim()) {
+      contextParts.push(`[신차오투어 보유 상품 참고]\n${catalogSummary.trim()}`);
+    }
+    if (Object.keys(rest).length > 0) {
+      contextParts.push(`[참고 맥락]: ${JSON.stringify(rest)}`);
+    }
+  }
+
+  const contextSuffix = contextParts.length > 0 ? `\n\n${contextParts.join('\n\n')}` : '';
 
   const contents = [
     ...sanitizedHistory,

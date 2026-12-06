@@ -1701,7 +1701,14 @@ export default function App() {
         <AiTravelAssistantModal
           isOpen={isAiAssistantOpen}
           onClose={() => setIsAiAssistantOpen(false)}
-          onSelectProduct={handleSelectProduct}
+          onOpenConsultation={() => {
+            setConsultationTargetProduct(null);
+            setIsConsultationOpen(true);
+          }}
+          onSelectProduct={(prod) => {
+            setIsAiAssistantOpen(false);
+            handleSelectProduct(prod);
+          }}
           products={products}
           rates={exchangeRates}
         />

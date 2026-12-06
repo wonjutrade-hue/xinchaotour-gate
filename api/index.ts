@@ -165,7 +165,15 @@ app.post('/api/inquiries', (req: Request, res: Response) => {
   }
 });
 
+app.options('/api/ai-consult', (_req: Request, res: Response) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
+  res.sendStatus(204);
+});
+
 app.post('/api/ai-consult', async (req: Request, res: Response) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
   const { prompt, history, userContext } = req.body || {};
   const result = await generateAiTravelConsult({ prompt, history, userContext });
   res.status(result.status).json(result.body);
