@@ -53,7 +53,7 @@ import { getDisplayProductImage } from './lib/imageFallback';
 import { trackVisitorEvent } from './lib/analytics';
 
 const PRODUCTS_CACHE_KEY = 'xinchao_products_cache_master_v12';
-const CURRENT_CATALOG_REVISION = '2026_12_06_total_price_only_v1';
+const CURRENT_CATALOG_REVISION = '2026_12_06_all_tours_priced_v2';
 const REVISION_KEY = 'xinchao_catalog_revision_applied';
 
 function cleanAloText(str?: string): string {
@@ -126,12 +126,27 @@ function mergeProductsPreservingLocal(localList: Product[], incomingList: Produc
       mergedMap.set(localProd.id, localProd);
       localWasNewer = true;
     } else {
-      // Server is newer; but preserve user uploaded image if server somehow lacks it or has dummy
-      if (isServerDummy && !isLocalDummy) {
+      // Server is newer; but preserve user uploaded image if server somehow lacks it or has dummy,
+      // and never let stale server priceKRW === 0 overwrite authoritative catalog pricing
+      const needsPriceRestore = (!serverProd.priceKRW || serverProd.priceKRW <= 0) && localProd.priceKRW > 0;
+      if ((isServerDummy && !isLocalDummy) || needsPriceRestore) {
         mergedMap.set(serverProd.id, {
           ...serverProd,
-          imageUrl: localProd.imageUrl,
-          additionalImages: localProd.additionalImages && localProd.additionalImages.length > 0 ? localProd.additionalImages : serverProd.additionalImages
+          ...(isServerDummy && !isLocalDummy
+            ? {
+                imageUrl: localProd.imageUrl,
+                additionalImages:
+                  localProd.additionalImages && localProd.additionalImages.length > 0
+                    ? localProd.additionalImages
+                    : serverProd.additionalImages
+              }
+            : {}),
+          ...(needsPriceRestore
+            ? {
+                priceKRW: localProd.priceKRW,
+                priceVND: localProd.priceVND || 0
+              }
+            : {})
         });
         localWasNewer = true;
       } else {

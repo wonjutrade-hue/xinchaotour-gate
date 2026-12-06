@@ -18,6 +18,7 @@ import {
 import * as XLSX from 'xlsx';
 import type { Product } from '../types';
 import { CENTRAL_GRAND_TOUR_ID } from '../data/centralGrandTourPricing';
+import { ALL_TOUR_COST_BREAKDOWNS } from '../data/allTourCostBreakdowns';
 import {
   buildTourEstimateExcelBase64,
   downloadTourEstimateExcel
@@ -25,6 +26,7 @@ import {
 import {
   buildAllProductsWorkbookBase64,
   buildTourEstimateEmailContent,
+  downloadAllProductsWorkbook,
   getConfidentialBreakdownForProduct
 } from '../lib/adminCostEstimator';
 import {
@@ -561,18 +563,31 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Left: Product Picker */}
         <div className="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col gap-3 max-h-[680px]">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
             <h3 className="text-sm font-black text-white">
               상품 선택 ({filteredProducts.length})
             </h3>
-            <button
-              type="button"
-              onClick={() => requestConfirmSend('all')}
-              className="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-black flex items-center gap-1 cursor-pointer"
-            >
-              <Send className="w-3 h-3" />
-              <span>전체 일괄 발송</span>
-            </button>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  const saved = downloadAllProductsWorkbook(products);
+                  onNotify(`전체 상품 통합 엑셀 [${saved}] 파일이 PC에 저장되었습니다.`, 'success');
+                }}
+                className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-[11px] font-black flex items-center gap-1 cursor-pointer"
+              >
+                <Download className="w-3 h-3" />
+                <span>전체 엑셀</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => requestConfirmSend('all')}
+                className="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-black flex items-center gap-1 cursor-pointer"
+              >
+                <Send className="w-3 h-3" />
+                <span>전체 일괄 발송</span>
+              </button>
+            </div>
           </div>
 
           <div className="relative">
@@ -589,7 +604,7 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
           <div className="overflow-y-auto space-y-2 pr-1 flex-1">
             {filteredProducts.map((p) => {
               const isSelected = selectedProduct?.id === p.id;
-              const isCentral = p.id === CENTRAL_GRAND_TOUR_ID;
+              const exactPreset = ALL_TOUR_COST_BREAKDOWNS[p.id];
               return (
                 <button
                   key={p.id}
@@ -605,9 +620,9 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
                     <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">
                       {p.category} · {p.city}
                     </span>
-                    {isCentral && (
+                    {exactPreset && (
                       <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                        정밀산출 19항목
+                        정밀산출 {exactPreset.items.length}항목
                       </span>
                     )}
                   </div>
@@ -637,7 +652,7 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
                     </span>
                     <span className="text-[11px] font-black px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">
                       {breakdownResult.isExactPreset
-                        ? '정밀 19개 항목 산출서'
+                        ? `정밀 ${breakdownResult.breakdown.items.length}개 항목 산출서`
                         : '카테고리 표준 항목 산출서'}
                     </span>
                   </div>

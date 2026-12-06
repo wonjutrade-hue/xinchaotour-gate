@@ -4,6 +4,7 @@ import {
   CENTRAL_GRAND_TOUR_BREAKDOWN,
   CENTRAL_GRAND_TOUR_ID
 } from '../data/centralGrandTourPricing';
+import { ALL_TOUR_COST_BREAKDOWNS } from '../data/allTourCostBreakdowns';
 import { buildTourEstimateWorkbook } from './tourEstimateExcel';
 
 function parseDurationDays(duration?: string): { nights: number; days: number } {
@@ -221,6 +222,9 @@ export function getConfidentialBreakdownForProduct(product: Product): {
   breakdown: TourCostBreakdown;
   isExactPreset: boolean;
 } {
+  if (ALL_TOUR_COST_BREAKDOWNS[product.id]) {
+    return { breakdown: ALL_TOUR_COST_BREAKDOWNS[product.id], isExactPreset: true };
+  }
   if (product.id === CENTRAL_GRAND_TOUR_ID) {
     return { breakdown: CENTRAL_GRAND_TOUR_BREAKDOWN, isExactPreset: true };
   }
@@ -448,7 +452,7 @@ export function buildAllProductsWorkbookBase64(products: Product[]): {
       product.priceKRW > 0 ? product.priceKRW : '가격 문의',
       breakdown.totalPerPersonKRW,
       breakdown.totalPerPersonVND,
-      isExactPreset ? '정밀 산출표(19항목)' : '카테고리 표준 추정치'
+      isExactPreset ? `정밀 산출표(${breakdown.items.length}항목)` : '카테고리 표준 산출'
     ]);
 
     breakdown.items.forEach((item) => {
@@ -513,4 +517,11 @@ export function buildAllProductsWorkbookBase64(products: Product[]): {
   const fileName = `신차오투어_전상품_항목별_예상가격표_${new Date().toISOString().slice(0, 10)}.xlsx`;
   const base64 = XLSX.write(wb, { type: 'base64', bookType: 'xlsx' }) as string;
   return { base64, fileName, summaryRowsCount: products.length };
+}
+
+export function downloadAllProductsWorkbook(products: Product[]): string {
+  const { base64, fileName } = buildAllProductsWorkbookBase64(products);
+  const wb = XLSX.read(base64, { type: 'base64' });
+  XLSX.writeFile(wb, fileName);
+  return fileName;
 }
