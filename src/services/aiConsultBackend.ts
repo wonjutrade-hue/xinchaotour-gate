@@ -25,7 +25,7 @@ const SYSTEM_INSTRUCTION = `너는 대한민국 베트남 여행 전문 여행�
 반드시 한국어로 친절하고 명확하게 답변하라.
 
 [응답 구성 원칙]
-1. 고객이 구체적인 조건(지역, 일정, 인원, 차량, 숙소/풀빌라 예산, 관광지, 가이드, 골프 등)을 제시하면, 요청한 모든 조건을 빠짐없이 반영해 **항목별 예상 견적(한국 원화 기준)**과 **일자별 추천 동선**을 깔끔하게 정리하라.
+1. 고객이 구체적인 조건(지역, 일정, 인원, 차량, 숙소/풀빌라 예산, 관광지, 가이드, 골프 등)을 제시하면, 요청한 모든 조건을 빠짐없이 반영해 **항목별 예상 견적(한국 원화·현찰 살 때 환율 기준)**과 **일자별 추천 동선**을 깔끔하게 정리하라.
 2. [신차오투어 보유 상품 참고]가 함께 전달된 경우, 고객 요청에 맞는 실제 보유 상품명과 가격을 자연스럽게 추천에 포함하라.
 3. 분량은 핵심 정보를 밀도 있게 담아 700~1,100자 내외로 간결하고 읽기 쉽게 작성하라 (과도하게 장황한 설명은 피한다).
 4. 신차오투어의 핵심 강점(100% 단독 전용 차량, 한국어 가능 전담 가이드, 노쇼핑/노옵션, 24시간 카카오톡 현지 케어)을 자연스럽게 녹여내라.
@@ -33,16 +33,19 @@ const SYSTEM_INSTRUCTION = `너는 대한민국 베트남 여행 전문 여행�
 6. 베트남 주요 권역(북부: 하노이·하롱베이·닌빈·사파, 중부: 다낭·호이안·후에, 남부: 나트랑·달랏·호치민·푸꾸옥·호짬)의 실제 동선과 이동 시간을 정확히 반영하라.`;
 
 function resolveApiKey(apiKeyOverride?: string): string | null {
-  const fromOverride = typeof apiKeyOverride === 'string' ? apiKeyOverride.trim() : '';
-  const fromProcess =
-    typeof process !== 'undefined' && process && process.env && typeof process.env.GEMINI_API_KEY === 'string'
-      ? process.env.GEMINI_API_KEY.trim()
-      : '';
-  const apiKey = fromOverride || fromProcess;
-  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
-    return null;
+  const candidates: Array<string | undefined> = [
+    apiKeyOverride,
+    typeof process !== 'undefined' && process?.env ? process.env.GEMINI_API_KEY : undefined,
+    typeof process !== 'undefined' && process?.env ? process.env.GOOGLE_API_KEY : undefined,
+    typeof process !== 'undefined' && process?.env ? process.env.API_KEY : undefined,
+  ];
+  for (const raw of candidates) {
+    const val = typeof raw === 'string' ? raw.trim() : '';
+    if (val && val !== 'MY_GEMINI_API_KEY') {
+      return val;
+    }
   }
-  return apiKey;
+  return null;
 }
 
 function createGenAIClient(apiKeyOverride?: string): GoogleGenAI | null {

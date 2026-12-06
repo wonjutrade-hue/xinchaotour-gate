@@ -2,6 +2,8 @@ import { generateAiTravelConsult } from '../../src/services/aiConsultBackend';
 
 interface PagesFunctionEnv {
   GEMINI_API_KEY?: string;
+  GOOGLE_API_KEY?: string;
+  API_KEY?: string;
 }
 
 interface PagesFunctionContext {
@@ -11,16 +13,38 @@ interface PagesFunctionContext {
 
 const CORS_HEADERS: Record<string, string> = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type, Accept',
   'Content-Type': 'application/json; charset=utf-8',
 };
+
+function resolveEnvApiKey(env?: PagesFunctionEnv): string | undefined {
+  const candidates = [env?.GEMINI_API_KEY, env?.GOOGLE_API_KEY, env?.API_KEY];
+  for (const key of candidates) {
+    if (typeof key === 'string' && key.trim() && key.trim() !== 'MY_GEMINI_API_KEY') {
+      return key.trim();
+    }
+  }
+  return undefined;
+}
 
 export async function onRequestOptions(): Promise<Response> {
   return new Response(null, {
     status: 204,
     headers: CORS_HEADERS,
   });
+}
+
+export async function onRequestGet(context: PagesFunctionContext): Promise<Response> {
+  const apiKey = resolveEnvApiKey(context.env);
+  return new Response(
+    JSON.stringify({
+      success: true,
+      status: 'ok',
+      configured: Boolean(apiKey),
+    }),
+    { status: 200, headers: CORS_HEADERS }
+  );
 }
 
 export async function onRequestPost(context: PagesFunctionContext): Promise<Response> {
@@ -48,7 +72,7 @@ export async function onRequestPost(context: PagesFunctionContext): Promise<Resp
             ? (payload.userContext as Record<string, unknown>)
             : undefined,
       },
-      context.env?.GEMINI_API_KEY
+      resolveEnvApiKey(context.env)
     );
 
     return new Response(JSON.stringify(result.body), {

@@ -970,6 +970,9 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');
+    app.use(['/_worker.js', '/_routes.json', '/server.cjs', '/server.cjs.map'], (_req: Request, res: Response) => {
+      res.status(404).end();
+    });
     app.use(express.static(distPath));
     app.get('*', (req: Request, res: Response) => {
       res.sendFile(path.join(distPath, 'index.html'));
