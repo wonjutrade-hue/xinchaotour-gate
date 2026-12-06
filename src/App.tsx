@@ -53,7 +53,7 @@ import { getDisplayProductImage } from './lib/imageFallback';
 import { trackVisitorEvent } from './lib/analytics';
 
 const PRODUCTS_CACHE_KEY = 'xinchao_products_cache_master_v12';
-const CURRENT_CATALOG_REVISION = '2026_12_05_vietnam_golf_24_v1';
+const CURRENT_CATALOG_REVISION = '2026_12_06_central_grand_tour_price_v1';
 const REVISION_KEY = 'xinchao_catalog_revision_applied';
 
 function cleanAloText(str?: string): string {
@@ -146,15 +146,15 @@ function mergeProductsPreservingLocal(localList: Product[], incomingList: Produc
     }
   });
 
-  // Unconditionally ensure all travel / package tours across Vietnam are 0 KRW as requested
+  // Preserve product pricing and normalize tour categories
   const mergedList: Product[] = Array.from(mergedMap.values()).map(rawP => {
     const p = sanitizeAloFields(rawP);
     if (p.category !== '풀빌라' && p.category !== '골프투어') {
       return {
         ...p,
         category: '자유여행' as Category,
-        priceKRW: 0,
-        priceVND: 0
+        priceKRW: p.priceKRW || 0,
+        priceVND: p.priceVND || 0
       };
     }
     // Fixed authoritative pricing for Pearl Retreat (1,247,000 KRW) & Napoli Castle (1,503,000 KRW)
@@ -183,8 +183,8 @@ function cleanPlaceholderUrls(prodList: Product[]): Product[] {
       mainImg = cleanSubs.length > 0 ? cleanSubs[0] : '';
     }
     const isTour = p.category !== '풀빌라' && p.category !== '골프투어';
-    let krw = isTour ? 0 : (p.priceKRW || 0);
-    let vnd = isTour ? 0 : (p.priceVND || 0);
+    let krw = p.priceKRW || 0;
+    let vnd = p.priceVND || 0;
 
     // Guaranteed authoritative fixed pricing for Pearl Retreat and Napoli Castle
     if (p.id === 'prod-danang-villa-napoli-12bed' && (!krw || krw < 1400000)) {
@@ -275,7 +275,7 @@ export default function App() {
     if (cached && cached.length > 0) {
       return cached.map(p => {
         if (p.category !== '풀빌라' && p.category !== '골프투어') {
-          return { ...p, category: '자유여행', priceKRW: 0, priceVND: 0 };
+          return { ...p, category: '자유여행', priceKRW: p.priceKRW || 0, priceVND: p.priceVND || 0 };
         }
         return p;
       });

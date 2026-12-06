@@ -153,6 +153,7 @@ export function mapDbProductToProduct(row: DbProductRow, galleryImages: string[]
     itinerary: Array.isArray(row.schedule) ? row.schedule : [],
     villaSpecs: row.villa_specs && Object.keys(row.villa_specs).length > 0 ? row.villa_specs : undefined,
     golfSpecs: row.golf_specs && Object.keys(row.golf_specs).length > 0 ? row.golf_specs : undefined,
+    costBreakdown: row.room_info?.costBreakdown || undefined,
     highlights: highlights.length > 0 ? highlights : undefined,
     vehicleInfo: row.vehicle_info || row.room_info?.vehicleInfo || undefined,
     guideInfo: row.guide_info || row.room_info?.guideInfo || undefined,
@@ -173,7 +174,8 @@ export function mapProductToDbRow(p: Product, sortOrder: number = 0, status: 'pu
     highlights: p.highlights || [],
     vehicleInfo: p.vehicleInfo || '',
     guideInfo: p.guideInfo || '',
-    travelTheme: p.travelTheme || ''
+    travelTheme: p.travelTheme || '',
+    ...(p.costBreakdown ? { costBreakdown: p.costBreakdown } : {})
   };
 
   return {

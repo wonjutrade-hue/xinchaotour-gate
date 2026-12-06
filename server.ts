@@ -102,7 +102,17 @@ function loadStoredProducts(): Product[] {
             additionalImages: (p.additionalImages && p.additionalImages.length > 0) ? p.additionalImages : existing.additionalImages
           });
         } else {
-          map.set(p.id, { ...existing, ...p });
+          const mergedProd: Product = { ...existing, ...p };
+          // If seed gained curated pricing & costBreakdown while stored file had legacy 0 KRW, adopt seed pricing
+          if (existing.costBreakdown && !p.costBreakdown) {
+            mergedProd.costBreakdown = existing.costBreakdown;
+          }
+          if ((!p.priceKRW || p.priceKRW <= 0) && existing.priceKRW > 0) {
+            mergedProd.priceKRW = existing.priceKRW;
+            mergedProd.priceVND = existing.priceVND || existing.costBreakdown?.totalPerPersonVND || 0;
+            mergedProd.subTitle = existing.subTitle || p.subTitle;
+          }
+          map.set(p.id, mergedProd);
         }
       } else {
         map.set(p.id, p);
@@ -112,7 +122,7 @@ function loadStoredProducts(): Product[] {
 
   const finalProds: Product[] = Array.from(map.values()).map(p => {
     if (p.category !== '풀빌라' && p.category !== '골프투어') {
-      return { ...p, category: '자유여행' as Category, priceKRW: 0, priceVND: 0 };
+      return { ...p, category: '자유여행' as Category, priceKRW: p.priceKRW || 0, priceVND: p.priceVND || 0 };
     }
     // Fixed authoritative pricing lock for Pearl Retreat (1,247,000 KRW) & Napoli Castle (1,503,000 KRW)
     if (p.id === 'prod-danang-villa-napoli-12bed' && (!p.priceKRW || p.priceKRW < 1400000)) {
@@ -578,8 +588,8 @@ async function startServer() {
               : (existing.additionalImages || []);
 
             const isTour = incoming.category !== '풀빌라' && incoming.category !== '골프투어';
-            const finalPriceKRW = isTour ? 0 : (incoming.priceKRW !== undefined ? incoming.priceKRW : existing.priceKRW);
-            const finalPriceVND = isTour ? 0 : (incoming.priceVND !== undefined ? incoming.priceVND : existing.priceVND);
+            const finalPriceKRW = incoming.priceKRW !== undefined ? incoming.priceKRW : existing.priceKRW;
+            const finalPriceVND = incoming.priceVND !== undefined ? incoming.priceVND : existing.priceVND;
             const finalCategory: Category = isTour ? '자유여행' : ((incoming.category || existing.category) as Category);
 
             mergedList.push({
@@ -598,8 +608,8 @@ async function startServer() {
             mergedList.push({
               ...incoming,
               category: (isTour ? '자유여행' : incoming.category) as Category,
-              priceKRW: isTour ? 0 : (incoming.priceKRW || 0),
-              priceVND: isTour ? 0 : (incoming.priceVND || 0)
+              priceKRW: incoming.priceKRW || 0,
+              priceVND: incoming.priceVND || 0
             });
           }
         });

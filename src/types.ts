@@ -87,6 +87,38 @@ export interface GolfSpecs {
   courseDetails?: GolfCourseDetail[];
 }
 
+export interface CostBreakdownItem {
+  category: string;
+  dayOrScope: string;
+  itemName: string;
+  basis: string;
+  unitPriceVND: number;
+  unitPriceKRW: number;
+  quantityOrShare: string;
+  perPersonVND: number;
+  perPersonKRW: number;
+  note?: string;
+}
+
+export interface CostBreakdownGroupTier {
+  paxLabel: string;
+  vehicleType: string;
+  perPersonVND: number;
+  perPersonKRW: number;
+  note: string;
+}
+
+export interface TourCostBreakdown {
+  baseCondition: string;
+  exchangeRateBasis: number; // KRW per 100 VND (e.g. 5.85)
+  totalPerPersonVND: number;
+  totalPerPersonKRW: number;
+  excelFileName: string;
+  staticExcelUrl?: string;
+  items: CostBreakdownItem[];
+  groupTiers?: CostBreakdownGroupTier[];
+}
+
 export interface Product {
   id: string;
   title: string;
@@ -113,6 +145,7 @@ export interface Product {
   itinerary?: ItineraryDay[];
   villaSpecs?: VillaSpecs;
   golfSpecs?: GolfSpecs;
+  costBreakdown?: TourCostBreakdown;
   highlights?: string[];
   vehicleInfo?: string;
   guideInfo?: string;
