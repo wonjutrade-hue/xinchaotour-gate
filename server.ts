@@ -8,6 +8,7 @@ import { Product, Category, ConsultationRequest, VisitorLog, DailyVisitorStat, A
 import { COMPANY_INFO } from './src/data/companyInfo.js';
 import { INITIAL_REVIEWS } from './src/data/reviews.js';
 import { fetchLiveFlightData } from './src/services/flightBackend.js';
+import { generateAiTravelConsult } from './src/services/aiConsultBackend.js';
 
 // Persisted stores
 const PRODUCTS_FILE_PATH = path.join(process.cwd(), 'stored_products.json');
@@ -718,42 +719,9 @@ async function startServer() {
 
   // 12. AI Travel Assistant (Gemini)
   app.post('/api/ai-consult', async (req: Request, res: Response) => {
-    const { prompt, userContext } = req.body;
-    if (!prompt) {
-      return res.status(400).json({ success: false, error: 'Prompt is required' });
-    }
-
-    try {
-      const ai = getGenAIClient();
-      if (!ai) {
-        return res.json({
-          success: true,
-          reply: `안녕하세요! 신차오투어 베트남 맞춤 여행 AI 상담원입니다. 😊\n\n문의하신 내용: "${prompt}"\n\n[추천 베트남 여행 정보]\n• **북부 (하노이/하롱베이/사파)**:웅장한 자연 경관, 5성급 럭셔리 크루즈, 사파 산악 트레킹 추천!\n• **중부 (다낭/호이안/나트랑)**: 가족 휴양, 미케비치, 호이안 등불 야경, 명문 BRG 54홀 골프투어 최고 인기!\n• **남부 (푸꾸옥/달랏/호치민)**: 에메랄드 빛 독채 풀빌라 휴양, 6성급 리젠트 리조트, 시원한 달랏 고원 골프!\n\n저희 신차오투어 실시간 상담원(010-5365-6019 또는 카카오톡 '신차오투어')을 통해 1:1 맞춤 견적 및 단독 전용 차량 예약을 바로 받아보실 수 있습니다!`
-        });
-      }
-
-      const systemInstruction = `너는 대한민국 최고의 베트남 여행 전문 여행사 '신차오투어(Xin Chao Tour)'의 1:1 베트남 여행 컨시어지 AI 에이전트이다.
-고객의 여행 목적(가족, 연인, 골프, 자유여행, 풀빌라 휴양), 지역(북부: 하노이/하롱베이/사파, 중부: 다낭/호이안/나트랑, 남부: 푸꾸옥/달랏/호치민), 기간, 예산에 맞춰 최고로 친절하고 상세하게 한국어로 안내하라.
-답변할 때 신차오투어만의 강점(100% 한국어 가이드, 단독 차량, 거품 없는 최저가, 24시간 현지 긴급 지원)을 매력적으로 어필하고, 추천 패키지나 풀빌라/골프 상품을 구체적으로 권유하라.`;
-
-      const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
-        contents: [
-          { role: 'user', parts: [{ text: `${systemInstruction}\n\n[사용자 질문]\n${prompt}\n\n[사용자 맥락]: ${JSON.stringify(userContext || {})}` }] }
-        ]
-      });
-
-      res.json({
-        success: true,
-        reply: response.text || '죄송합니다. 잠시 후 다시 문의해주시거나 실시간 카카오톡 상담을 이용해 주세요.'
-      });
-    } catch (err: any) {
-      console.error('Gemini API Error:', err);
-      res.status(500).json({
-        success: false,
-        reply: '안녕하세요! 신차오투어 베트남 전담 상담원입니다. 문의사항을 카카오톡 실시간 상담 또는 상담 신청 폼으로 남겨주시면 즉시 1:1 맞춤 견적을 도와드리겠습니다!'
-      });
-    }
+    const { prompt, history, userContext } = req.body || {};
+    const result = await generateAiTravelConsult({ prompt, history, userContext });
+    res.status(result.status).json(result.body);
   });
 
   // 13. Visitor Analytics - Record Hit

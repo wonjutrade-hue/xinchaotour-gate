@@ -1,8 +1,8 @@
 import express, { Request, Response } from 'express';
-import { GoogleGenAI } from '@google/genai';
 import { INITIAL_PRODUCTS } from '../src/data/seedProducts.js';
 import { Product, ConsultationRequest, VisitorLog, DailyVisitorStat, AnalyticsSummary } from '../src/types.js';
 import { fetchLiveFlightData } from '../src/services/flightBackend.js';
+import { generateAiTravelConsult } from '../src/services/aiConsultBackend.js';
 
 let products: Product[] = [];
 let inquiries: ConsultationRequest[] = [];
@@ -166,36 +166,9 @@ app.post('/api/inquiries', (req: Request, res: Response) => {
 });
 
 app.post('/api/ai-consult', async (req: Request, res: Response) => {
-  const { prompt, userContext } = req.body;
-  if (!prompt) return res.status(400).json({ success: false, error: 'Prompt required' });
-
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
-    return res.json({
-      success: true,
-      reply: `안녕하세요! 신차오투어 베트남 맞춤 여행 AI 상담원입니다. 😊\n\n문의하신 내용: "${prompt}"\n\n저희 신차오투어 실시간 상담원(010-5365-6019 또는 카카오톡 '신차오투어')을 통해 1:1 맞춤 견적 및 예약을 받아보실 수 있습니다!`
-    });
-  }
-
-  try {
-    const ai = new GoogleGenAI({
-      apiKey,
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build'
-        }
-      }
-    });
-    const response = await ai.models.generateContent({
-      model: 'gemini-4-hydrogen',
-      contents: [
-        { role: 'user', parts: [{ text: `너는 신차오투어 여행사의 1:1 베트남 여행 AI 상담원이다.\n\n사용자 질문:\n${prompt}\n\n사용자 맥락:\n${JSON.stringify(userContext || {})}` }] }
-      ]
-    });
-    res.json({ success: true, reply: response.text });
-  } catch (err) {
-    res.json({ success: true, reply: '신차오투어 실시간 카카오톡 상담을 이용해 주세요.' });
-  }
+  const { prompt, history, userContext } = req.body || {};
+  const result = await generateAiTravelConsult({ prompt, history, userContext });
+  res.status(result.status).json(result.body);
 });
 
 app.post('/api/analytics/record', (req: Request, res: Response) => {
