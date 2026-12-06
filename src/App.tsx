@@ -53,7 +53,7 @@ import { getDisplayProductImage } from './lib/imageFallback';
 import { trackVisitorEvent } from './lib/analytics';
 
 const PRODUCTS_CACHE_KEY = 'xinchao_products_cache_master_v12';
-const CURRENT_CATALOG_REVISION = '2026_12_06_central_grand_tour_price_v1';
+const CURRENT_CATALOG_REVISION = '2026_12_06_total_price_only_v1';
 const REVISION_KEY = 'xinchao_catalog_revision_applied';
 
 function cleanAloText(str?: string): string {
@@ -67,7 +67,7 @@ function cleanAloText(str?: string): string {
 }
 
 function sanitizeAloFields(p: Product): Product {
-  return {
+  const cleaned: Product & { costBreakdown?: unknown } = {
     ...p,
     title: cleanAloText(p.title),
     subTitle: p.subTitle ? cleanAloText(p.subTitle) : p.subTitle,
@@ -76,6 +76,8 @@ function sanitizeAloFields(p: Product): Product {
     tags: Array.isArray(p.tags) ? p.tags.map(t => cleanAloText(t)) : p.tags,
     highlights: Array.isArray(p.highlights) ? p.highlights.map(h => cleanAloText(h)) : p.highlights
   };
+  delete cleaned.costBreakdown;
+  return cleaned;
 }
 
 function mergeProductsPreservingLocal(localList: Product[], incomingList: Product[]): { merged: Product[]; localWasNewer: boolean } {

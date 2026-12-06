@@ -28,15 +28,12 @@ import {
   Award,
   ThumbsUp,
   Copy,
-  Link2,
-  FileSpreadsheet,
-  Download
+  Link2
 } from 'lucide-react';
 import { ExchangeRates, calculateKRWFromVND } from '../lib/exchangeRate';
 import { COMPANY_INFO } from '../data/companyInfo';
 import { DEFAULT_KAKAO_LINK, handleOpenKakaoTalkDirect } from '../constants';
 import { getProductFallbackImage, getDestinationPhotoPool } from '../lib/imageFallback';
-import { downloadTourEstimateExcel } from '../lib/tourEstimateExcel';
 
 interface ProductDetailModalProps {
   product: Product | null;
@@ -739,126 +736,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               </div>
             )}
 
-            {/* 4. Itemized Expected Cost Breakdown & Excel Estimate Download */}
-            {product.costBreakdown && (
-              <section className="bg-white border-2 border-emerald-200 p-6 sm:p-8 rounded-3xl space-y-5 shadow-xs">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <FileSpreadsheet className="w-5 h-5 text-emerald-700" />
-                      <h3 className="font-black text-slate-900 text-base sm:text-lg">
-                        항목별 예상 가격 산출 내역 (엑셀 견적서)
-                      </h3>
-                    </div>
-                    <p className="text-xs font-semibold text-slate-500">
-                      {product.costBreakdown.baseCondition} · 환산 기준: 100 VND ≈ {product.costBreakdown.exchangeRateBasis.toFixed(2)}원
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => downloadTourEstimateExcel(product, product.costBreakdown!)}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-black shadow-xs transition-all cursor-pointer shrink-0 active:scale-95"
-                  >
-                    <Download className="w-4 h-4" />
-                    <span>엑셀(.xlsx) 견적서 다운로드</span>
-                  </button>
-                </div>
-
-                {/* Category Summary Cards */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-                  {Array.from(new Set(product.costBreakdown.items.map(i => i.category))).map((cat) => {
-                    const catKrw = product.costBreakdown!.items
-                      .filter(i => i.category === cat)
-                      .reduce((sum, i) => sum + i.perPersonKRW, 0);
-                    return (
-                      <div key={cat} className="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-3">
-                        <div className="text-[11px] font-bold text-emerald-800">{cat}</div>
-                        <div className="text-sm font-black text-slate-900 tabular-nums mt-0.5">
-                          {catKrw.toLocaleString('ko-KR')}원
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {/* Itemized Table */}
-                <div className="overflow-x-auto rounded-2xl border border-slate-200">
-                  <table className="w-full text-xs text-left border-collapse">
-                    <thead>
-                      <tr className="bg-slate-900 text-white font-bold">
-                        <th className="py-2.5 px-3 whitespace-nowrap">구분</th>
-                        <th className="py-2.5 px-3 whitespace-nowrap">일정</th>
-                        <th className="py-2.5 px-3">세부 항목 및 산출 근거</th>
-                        <th className="py-2.5 px-3 whitespace-nowrap">적용</th>
-                        <th className="py-2.5 px-3 text-right whitespace-nowrap">1인(VND)</th>
-                        <th className="py-2.5 px-3 text-right whitespace-nowrap">1인 예상가(KRW)</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {product.costBreakdown.items.map((item, idx) => (
-                        <tr key={idx} className="hover:bg-slate-50/80">
-                          <td className="py-2.5 px-3 font-bold text-emerald-800 whitespace-nowrap">{item.category}</td>
-                          <td className="py-2.5 px-3 text-slate-500 font-medium whitespace-nowrap">{item.dayOrScope}</td>
-                          <td className="py-2.5 px-3">
-                            <div className="font-bold text-slate-900">{item.itemName}</div>
-                            <div className="text-[11px] text-slate-500">{item.basis}</div>
-                          </td>
-                          <td className="py-2.5 px-3 text-slate-600 font-medium whitespace-nowrap">{item.quantityOrShare}</td>
-                          <td className="py-2.5 px-3 text-right text-slate-500 tabular-nums whitespace-nowrap">
-                            {item.perPersonVND.toLocaleString('ko-KR')}₫
-                          </td>
-                          <td className="py-2.5 px-3 text-right font-black text-slate-900 tabular-nums whitespace-nowrap">
-                            {item.perPersonKRW.toLocaleString('ko-KR')}원
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                    <tfoot>
-                      <tr className="bg-emerald-50 border-t-2 border-emerald-200 font-black text-slate-900">
-                        <td colSpan={4} className="py-3 px-3 text-sm">
-                          성인 1인 총 예상 합계 (4인 출발 · 2인 1실 기준)
-                        </td>
-                        <td className="py-3 px-3 text-right text-emerald-900 tabular-nums whitespace-nowrap">
-                          {product.costBreakdown.totalPerPersonVND.toLocaleString('ko-KR')}₫
-                        </td>
-                        <td className="py-3 px-3 text-right text-base text-emerald-800 tabular-nums whitespace-nowrap">
-                          {product.costBreakdown.totalPerPersonKRW.toLocaleString('ko-KR')}원
-                        </td>
-                      </tr>
-                    </tfoot>
-                  </table>
-                </div>
-
-                {/* Group Tier Comparison */}
-                {product.costBreakdown.groupTiers && product.costBreakdown.groupTiers.length > 0 && (
-                  <div className="space-y-2">
-                    <h4 className="text-xs font-black text-slate-800">
-                      출발 인원별 1인 예상 가격 비교 (단독 차량·가이드·보트 분담 반영)
-                    </h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-                      {product.costBreakdown.groupTiers.map((tier, idx) => (
-                        <div
-                          key={idx}
-                          className={`p-3.5 rounded-2xl border ${
-                            tier.perPersonKRW === product.costBreakdown!.totalPerPersonKRW
-                              ? 'bg-emerald-50 border-emerald-400'
-                              : 'bg-slate-50 border-slate-200'
-                          }`}
-                        >
-                          <div className="text-[11px] font-bold text-slate-600">{tier.paxLabel}</div>
-                          <div className="text-base font-black text-slate-900 tabular-nums mt-0.5">
-                            {tier.perPersonKRW.toLocaleString('ko-KR')}원
-                          </div>
-                          <div className="text-[11px] font-semibold text-emerald-800 mt-0.5">{tier.vehicleType}</div>
-                          <div className="text-[10px] text-slate-500 mt-1">{tier.note}</div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </section>
-            )}
-
             {/* Detailed Description Section (상세 소개문) */}
             {product.description && (
               <div className="bg-white border border-slate-200 p-6 sm:p-8 rounded-3xl space-y-4 shadow-xs">
@@ -1169,26 +1046,13 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     <span>
                       {product.category === '골프투어'
                         ? '(베트남 현지 VND 공식 요금의 한국 원화 환산가 · 주말/성수기 변동 가능)'
-                        : product.costBreakdown
-                          ? `(${product.costBreakdown.baseCondition})`
-                          : '(원화 확정 기준 · 인원 및 옵션에 따라 맞춤 견적 가능)'}
+                        : '(원화 확정 기준 · 인원 및 옵션에 따라 맞춤 견적 가능)'}
                     </span>
                   ) : (
                     <span>(일정 및 인원에 따른 맞춤 견적 상담 가능)</span>
                   )}
                 </p>
               </div>
-
-              {product.costBreakdown && (
-                <button
-                  type="button"
-                  onClick={() => downloadTourEstimateExcel(product, product.costBreakdown!)}
-                  className="w-full py-2.5 px-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-black text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                >
-                  <FileSpreadsheet className="w-4 h-4 text-emerald-700" />
-                  <span>항목별 예상가격 엑셀(.xlsx) 받기</span>
-                </button>
-              )}
 
               {/* Trip Specs Summary */}
               <div className="space-y-2 text-xs text-slate-600 bg-slate-50 p-4 rounded-2xl border border-slate-100">

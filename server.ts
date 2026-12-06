@@ -102,25 +102,25 @@ function loadStoredProducts(): Product[] {
             additionalImages: (p.additionalImages && p.additionalImages.length > 0) ? p.additionalImages : existing.additionalImages
           });
         } else {
-          const mergedProd: Product = { ...existing, ...p };
-          // If seed gained curated pricing & costBreakdown while stored file had legacy 0 KRW, adopt seed pricing
-          if (existing.costBreakdown && !p.costBreakdown) {
-            mergedProd.costBreakdown = existing.costBreakdown;
-          }
+          const mergedProd = { ...existing, ...p } as Product & { costBreakdown?: unknown };
+          delete mergedProd.costBreakdown;
           if ((!p.priceKRW || p.priceKRW <= 0) && existing.priceKRW > 0) {
             mergedProd.priceKRW = existing.priceKRW;
-            mergedProd.priceVND = existing.priceVND || existing.costBreakdown?.totalPerPersonVND || 0;
-            mergedProd.subTitle = existing.subTitle || p.subTitle;
+            mergedProd.priceVND = existing.priceVND || 0;
           }
           map.set(p.id, mergedProd);
         }
       } else {
-        map.set(p.id, p);
+        const cleanProd = { ...p } as Product & { costBreakdown?: unknown };
+        delete cleanProd.costBreakdown;
+        map.set(p.id, cleanProd);
       }
     }
   });
 
-  const finalProds: Product[] = Array.from(map.values()).map(p => {
+  const finalProds: Product[] = Array.from(map.values()).map(rawP => {
+    const p = { ...rawP } as Product & { costBreakdown?: unknown };
+    delete p.costBreakdown;
     if (p.category !== '풀빌라' && p.category !== '골프투어') {
       return { ...p, category: '자유여행' as Category, priceKRW: p.priceKRW || 0, priceVND: p.priceVND || 0 };
     }
@@ -138,7 +138,9 @@ function loadStoredProducts(): Product[] {
 
 function saveStoredProducts(prods: Product[]) {
   try {
-    const validatedProds = prods.map(p => {
+    const validatedProds = prods.map(rawP => {
+      const p = { ...rawP } as Product & { costBreakdown?: unknown };
+      delete p.costBreakdown;
       if (p.id === 'prod-danang-villa-napoli-12bed' && (!p.priceKRW || p.priceKRW < 1400000)) {
         return { ...p, priceKRW: 1503000, priceVND: 25303030 };
       }

@@ -1,7 +1,6 @@
 // Auto-generated seed products cache with zero price for all free travel
 import type { Product } from '../types';
 import { GOLF_PRODUCTS } from './golfProducts.js';
-import { CENTRAL_GRAND_TOUR_BREAKDOWN } from './centralGrandTourPricing.js';
 
 export const INITIAL_PRODUCTS: Product[] = [
   {
@@ -1574,13 +1573,12 @@ export const INITIAL_PRODUCTS: Product[] = [
   {
     "id": "prod-central-vntravel-central-grand-tour-5d4n",
     "title": "[중부그랜드완전정복 5일] 다낭 · 손짜반도 · 오행산 · 바나힐 · 호이안 · 후에 황궁 · 퐁냐케방 5일 (4박 5일)",
-    "subTitle": "베트남 중부 3대 유네스코 세계유산 완전정복! 전 일정 4성급 호텔·식사·입장료·전용차량 올인 예상가 750,000원 (4인 출발 기준)",
+    "subTitle": "베트남 중부 3대 유네스코 세계유산 완전정복! 문화·역사·대자연의 완벽한 하모니 · 전 일정 특식 & 4성급 호텔",
     "category": "자유여행",
     "region": "중부",
     "city": "다낭",
-    "priceKRW": CENTRAL_GRAND_TOUR_BREAKDOWN.totalPerPersonKRW,
-    "priceVND": CENTRAL_GRAND_TOUR_BREAKDOWN.totalPerPersonVND,
-    "costBreakdown": CENTRAL_GRAND_TOUR_BREAKDOWN,
+    "priceKRW": 750000,
+    "priceVND": 12780000,
     "duration": "4박 5일",
     "imageUrl": "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80",
     "additionalImages": [

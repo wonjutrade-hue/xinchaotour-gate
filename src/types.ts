@@ -114,7 +114,6 @@ export interface TourCostBreakdown {
   totalPerPersonVND: number;
   totalPerPersonKRW: number;
   excelFileName: string;
-  staticExcelUrl?: string;
   items: CostBreakdownItem[];
   groupTiers?: CostBreakdownGroupTier[];
 }
@@ -145,7 +144,6 @@ export interface Product {
   itinerary?: ItineraryDay[];
   villaSpecs?: VillaSpecs;
   golfSpecs?: GolfSpecs;
-  costBreakdown?: TourCostBreakdown;
   highlights?: string[];
   vehicleInfo?: string;
   guideInfo?: string;

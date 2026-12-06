@@ -217,9 +217,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     ? '스테이&플레이 1인 (VND 환산)'
                     : product.category === '골프투어'
                       ? '18홀 올인 1인 (VND 환산)'
-                      : product.costBreakdown
-                        ? '1인 예상가 (4인 기준)'
-                        : '1인 예상 경비'}
+                      : '1인 예상 경비'}
               </div>
               <div className="text-lg font-black text-slate-900 tabular-nums">
                 {displayKRW > 0 ? (

@@ -2,7 +2,6 @@ import type { TourCostBreakdown } from '../types';
 
 export const CENTRAL_GRAND_TOUR_ID = 'prod-central-vntravel-central-grand-tour-5d4n';
 export const CENTRAL_GRAND_TOUR_EXCEL_FILENAME = '신차오투어_중부그랜드5일_항목별_예상가격표.xlsx';
-export const CENTRAL_GRAND_TOUR_EXCEL_PUBLIC_URL = '/downloads/central_grand_tour_5d4n_estimate.xlsx';
 
 export const CENTRAL_GRAND_TOUR_BREAKDOWN: TourCostBreakdown = {
   baseCondition: '성인 1인 기준 (4인 단독 출발 · 2인 1실 · 7~9인승 전용 리무진)',
@@ -10,7 +9,6 @@ export const CENTRAL_GRAND_TOUR_BREAKDOWN: TourCostBreakdown = {
   totalPerPersonVND: 12780000,
   totalPerPersonKRW: 750000,
   excelFileName: CENTRAL_GRAND_TOUR_EXCEL_FILENAME,
-  staticExcelUrl: CENTRAL_GRAND_TOUR_EXCEL_PUBLIC_URL,
   items: [
     {
       category: '숙박비',

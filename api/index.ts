@@ -66,7 +66,11 @@ app.post('/api/products/sync', (req: Request, res: Response) => {
   try {
     const { products: newProducts } = req.body;
     if (Array.isArray(newProducts)) {
-      products = newProducts;
+      products = newProducts.map((item: Product & { costBreakdown?: unknown }) => {
+        const clean = { ...item };
+        delete clean.costBreakdown;
+        return clean;
+      });
       res.json({ success: true, count: products.length, products });
     } else {
       res.status(400).json({ success: false, error: 'products must be an array' });
