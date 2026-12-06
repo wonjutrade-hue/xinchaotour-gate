@@ -69,6 +69,32 @@ export const logoutGmailAuth = async (): Promise<void> => {
   await auth.signOut();
 };
 
+export function formatGmailAuthError(error: any): string {
+  const code = error?.code || '';
+  const msg = String(error?.message || '');
+
+  if (code === 'auth/popup-blocked') {
+    return '브라우저에서 Google 로그인 팝업이 차단되었습니다. 주소창 오른쪽의 팝업 차단 해제 후 다시 시도해 주세요.';
+  }
+  if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+    return 'Google 로그인 창이 완료 전에 닫혔습니다. 다시 버튼을 눌러 계정 선택 및 권한 허용을 완료해 주세요.';
+  }
+  if (code === 'auth/unauthorized-domain') {
+    const host = typeof window !== 'undefined' ? window.location.hostname : '';
+    return `현재 도메인(${host})이 Firebase 승인 도메인에 등록되어 있지 않아 Gmail 팝업 로그인이 차단되었습니다. Firebase Console(Authentication > Settings > Authorized domains)에 도메인을 추가하시거나, 아래 [엑셀 저장 + 본문 복사] 기능을 이용해 주세요.`;
+  }
+  if (code === 'auth/operation-not-allowed') {
+    return 'Firebase 인증 설정에서 Google 로그인이 활성화되어 있지 않습니다.';
+  }
+  if (code === 'auth/network-request-failed') {
+    return '네트워크 연결이 불안정합니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.';
+  }
+  if (msg === 'AUTH_REQUIRED' || msg === 'AUTH_EXPIRED') {
+    return 'Gmail 발송 인증이 만료되었습니다. Google 계정으로 다시 로그인해 주세요.';
+  }
+  return msg || 'Google 로그인 또는 Gmail 발송 중 오류가 발생했습니다.';
+}
+
 function bytesToBase64(bytes: Uint8Array): string {
   const chunkSize = 0x8000;
   let binary = '';
@@ -84,8 +110,30 @@ function utf8ToBase64(text: string): string {
   return bytesToBase64(bytes);
 }
 
-function encodeMimeWord(text: string): string {
-  return `=?UTF-8?B?${utf8ToBase64(text)}?=`;
+// RFC 2047 chunked encoded-word (keeps each word <= 75 chars for Daum/Hanmail compatibility)
+function encodeMimeHeaderChunks(text: string): string {
+  const chunks: string[] = [];
+  let current = '';
+  for (const ch of text) {
+    const candidate = current + ch;
+    if (new TextEncoder().encode(candidate).length > 36) {
+      chunks.push(`=?UTF-8?B?${utf8ToBase64(current)}?=`);
+      current = ch;
+    } else {
+      current = candidate;
+    }
+  }
+  if (current) {
+    chunks.push(`=?UTF-8?B?${utf8ToBase64(current)}?=`);
+  }
+  return chunks.join('\r\n ');
+}
+
+function encodeRfc2231Filename(filename: string): string {
+  return encodeURIComponent(filename).replace(
+    /[!'()*]/g,
+    (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`
+  );
 }
 
 function wrapBase64Lines(base64: string, lineLength = 76): string {
@@ -136,7 +184,7 @@ export async function sendGmailWithAttachment(
 
   const parts: string[] = [
     `To: ${trimmedTo}`,
-    `Subject: ${encodeMimeWord(input.subject)}`,
+    `Subject: ${encodeMimeHeaderChunks(input.subject)}`,
     'MIME-Version: 1.0',
     `Content-Type: multipart/mixed; boundary="${mixedBoundary}"`,
     '',
@@ -159,13 +207,17 @@ export async function sendGmailWithAttachment(
   ];
 
   for (const att of input.attachments || []) {
-    const encodedName = encodeMimeWord(att.filename);
+    const rfc2231Name = encodeRfc2231Filename(att.filename);
+    const asciiFallback = att.filename.replace(/[^\x20-\x7E]/g, '') || 'tour_estimate.xlsx';
+    const safeFallback = asciiFallback.endsWith('.xlsx')
+      ? asciiFallback
+      : 'xinchao_tour_estimate.xlsx';
     parts.push(
       '',
       `--${mixedBoundary}`,
-      `Content-Type: ${att.mimeType}; name="${encodedName}"`,
+      `Content-Type: ${att.mimeType}; name="${safeFallback}"; name*=UTF-8''${rfc2231Name}`,
       'Content-Transfer-Encoding: base64',
-      `Content-Disposition: attachment; filename="${encodedName}"`,
+      `Content-Disposition: attachment; filename="${safeFallback}"; filename*=UTF-8''${rfc2231Name}`,
       '',
       wrapBase64Lines(att.base64Data)
     );

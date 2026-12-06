@@ -518,12 +518,14 @@ export const AdminMode: React.FC<AdminModeProps> = ({
 
   // Status Notification
   const [saveSuccessMsg, setSaveSuccessMsg] = useState<string | null>(null);
+  const [saveNotificationType, setSaveNotificationType] = useState<'success' | 'error'>('success');
 
-  const showNotification = (msg: string) => {
+  const showNotification = (msg: string, type: 'success' | 'error' = 'success') => {
+    setSaveNotificationType(type);
     setSaveSuccessMsg(msg);
     setTimeout(() => {
       setSaveSuccessMsg(null);
-    }, 3500);
+    }, type === 'error' ? 5500 : 3500);
   };
 
   // Quick Main Photo Changer Modal State (1-Click Change from Product List)
@@ -1849,9 +1851,19 @@ export const AdminMode: React.FC<AdminModeProps> = ({
     <div className="min-h-screen bg-slate-900 text-slate-100 pb-24">
       {/* Toast Notification */}
       {saveSuccessMsg && (
-        <div className="fixed bottom-6 right-6 z-50 bg-emerald-600 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border border-emerald-400/50 animate-bounce">
-          <CheckCircle2 className="w-5 h-5 text-white" />
-          <span className="text-sm font-black">{saveSuccessMsg}</span>
+        <div
+          className={`fixed bottom-6 right-6 z-[100] text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border max-w-md ${
+            saveNotificationType === 'error'
+              ? 'bg-rose-600 border-rose-400/60'
+              : 'bg-emerald-600 border-emerald-400/50 animate-bounce'
+          }`}
+        >
+          {saveNotificationType === 'error' ? (
+            <AlertTriangle className="w-5 h-5 text-white shrink-0" />
+          ) : (
+            <CheckCircle2 className="w-5 h-5 text-white shrink-0" />
+          )}
+          <span className="text-sm font-black leading-snug">{saveSuccessMsg}</span>
         </div>
       )}
 

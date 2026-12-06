@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import type { User } from 'firebase/auth';
 import {
   CheckCircle2,
+  Copy,
   Download,
   FileSpreadsheet,
   Lock,
@@ -14,6 +15,7 @@ import {
   X,
   AlertTriangle
 } from 'lucide-react';
+import * as XLSX from 'xlsx';
 import type { Product } from '../types';
 import { CENTRAL_GRAND_TOUR_ID } from '../data/centralGrandTourPricing';
 import {
@@ -26,6 +28,8 @@ import {
   getConfidentialBreakdownForProduct
 } from '../lib/adminCostEstimator';
 import {
+  formatGmailAuthError,
+  getCurrentGoogleUser,
   getGmailAccessToken,
   initGmailAuth,
   logoutGmailAuth,
@@ -48,6 +52,53 @@ interface PendingEmailConfirmation {
   summaryText: string;
 }
 
+const GoogleSignInButton: React.FC<{
+  onClick: () => void;
+  disabled?: boolean;
+  isLoading?: boolean;
+  compact?: boolean;
+}> = ({ onClick, disabled, isLoading, compact = false }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    disabled={disabled || isLoading}
+    className={`inline-flex items-center justify-center gap-2.5 bg-white hover:bg-slate-100 active:bg-slate-200 text-slate-900 border border-slate-300 rounded-lg font-bold shadow-md transition-colors cursor-pointer disabled:opacity-60 shrink-0 ${
+      compact ? 'px-3.5 py-2 text-xs' : 'px-4 py-2.5 text-sm'
+    }`}
+  >
+    <span className="w-[18px] h-[18px] shrink-0 block">
+      <svg
+        version="1.1"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 48 48"
+        className="w-full h-full block"
+        aria-hidden="true"
+      >
+        <path
+          fill="#EA4335"
+          d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+        />
+        <path
+          fill="#4285F4"
+          d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
+        />
+        <path
+          fill="#FBBC05"
+          d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
+        />
+        <path
+          fill="#34A853"
+          d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+        />
+        <path fill="none" d="M0 0h48v48H0z" />
+      </svg>
+    </span>
+    <span className="text-slate-900 font-bold tracking-tight whitespace-nowrap">
+      {isLoading ? 'Google 로그인 중...' : 'Sign in with Google'}
+    </span>
+  </button>
+);
+
 export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
   products,
   onNotify
@@ -61,12 +112,14 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
 
   // Google Gmail Auth State
   const [needsAuth, setNeedsAuth] = useState<boolean>(() => !getGmailAccessToken());
-  const [googleUser, setGoogleUser] = useState<User | null>(null);
+  const [googleUser, setGoogleUser] = useState<User | null>(() => getCurrentGoogleUser());
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
 
   // Email sending + Confirmation modal state
   const [pendingConfirm, setPendingConfirm] = useState<PendingEmailConfirmation | null>(null);
   const [isSending, setIsSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
   const [lastSentMessage, setLastSentMessage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -74,6 +127,7 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
       (user) => {
         setGoogleUser(user);
         setNeedsAuth(false);
+        setAuthError(null);
       },
       () => {
         setNeedsAuth(true);
@@ -133,16 +187,25 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
     }));
   }, [breakdownResult]);
 
-  const handleGoogleLogin = async () => {
+  const handleGoogleLogin = async (): Promise<boolean> => {
     setIsLoggingIn(true);
+    setAuthError(null);
+    setSendError(null);
     try {
       const result = await signInWithGoogleForGmail();
       setGoogleUser(result.user);
       setNeedsAuth(false);
-      onNotify(`Google 계정(${result.user.email || '연결 완료'})으로 Gmail 발송 준비가 완료되었습니다.`, 'success');
+      onNotify(
+        `Google 계정(${result.user.email || '연결 완료'})으로 Gmail 발송 준비가 완료되었습니다.`,
+        'success'
+      );
+      return true;
     } catch (err: any) {
       console.error('Google Sign-In failed:', err);
-      onNotify(err?.message || 'Google 로그인 중 오류가 발생했습니다.', 'error');
+      const friendly = formatGmailAuthError(err);
+      setAuthError(friendly);
+      onNotify(friendly, 'error');
+      return false;
     } finally {
       setIsLoggingIn(false);
     }
@@ -152,7 +215,47 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
     await logoutGmailAuth();
     setGoogleUser(null);
     setNeedsAuth(true);
+    setAuthError(null);
     onNotify('Gmail 발송 계정 연결을 해제했습니다.', 'success');
+  };
+
+  const handleDownloadAndCopyFallback = async (mode: EmailMode) => {
+    try {
+      let textToCopy = '';
+      if (mode === 'single' && selectedProduct && breakdownResult) {
+        downloadTourEstimateExcel(selectedProduct, breakdownResult.breakdown);
+        const content = buildTourEstimateEmailContent(
+          selectedProduct,
+          breakdownResult.breakdown
+        );
+        textToCopy = `받는 사람: ${recipientEmail.trim()}\n제목: ${content.subject}\n\n${content.textBody}`;
+      } else {
+        const { base64, fileName } = buildAllProductsWorkbookBase64(products);
+        const wb = XLSX.read(base64, { type: 'base64' });
+        XLSX.writeFile(wb, fileName);
+        textToCopy = [
+          `받는 사람: ${recipientEmail.trim()}`,
+          `첨부 파일: ${fileName}`,
+          '',
+          ...products.map((p, idx) => {
+            const { breakdown } = getConfidentialBreakdownForProduct(p);
+            return `${idx + 1}. [${p.category}/${p.city}] ${p.title} -> 홈페이지 표시가: ${p.priceKRW > 0 ? `${p.priceKRW.toLocaleString()}원` : '가격 문의'} (내부 산출: ${breakdown.totalPerPersonKRW.toLocaleString()}원)`;
+          })
+        ].join('\n');
+      }
+
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(textToCopy);
+        onNotify(
+          '엑셀 파일을 PC에 저장하고, 이메일 본문 내용을 클립보드에 복사했습니다.',
+          'success'
+        );
+      } else {
+        onNotify('엑셀 파일을 PC에 저장했습니다.', 'success');
+      }
+    } catch (err: any) {
+      onNotify(err?.message || '엑셀 저장 중 오류가 발생했습니다.', 'error');
+    }
   };
 
   const requestConfirmSend = (mode: EmailMode) => {
@@ -161,6 +264,9 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
       onNotify('받는 분 이메일 주소를 정확히 입력해 주세요.', 'error');
       return;
     }
+
+    setAuthError(null);
+    setSendError(null);
 
     if (mode === 'single') {
       if (!selectedProduct || !breakdownResult) return;
@@ -189,11 +295,15 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
 
   const handleExecuteSendEmail = async () => {
     if (!pendingConfirm) return;
-    const token = getGmailAccessToken();
+    setSendError(null);
+    setAuthError(null);
+
+    let token = getGmailAccessToken();
     if (!token) {
-      setNeedsAuth(true);
-      onNotify('먼저 아래 Google 로그인 버튼을 눌러 Gmail 발송 권한을 연결해 주세요.', 'error');
-      return;
+      const ok = await handleGoogleLogin();
+      if (!ok) return;
+      token = getGmailAccessToken();
+      if (!token) return;
     }
 
     setIsSending(true);
@@ -295,12 +405,12 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
       onNotify(doneMsg, 'success');
     } catch (err: any) {
       console.error('Send Gmail error:', err);
+      const friendly = formatGmailAuthError(err);
       if (err?.message === 'AUTH_REQUIRED' || err?.message === 'AUTH_EXPIRED') {
         setNeedsAuth(true);
-        onNotify('Gmail 인증 세션이 만료되었습니다. Google 로그인을 다시 진행해 주세요.', 'error');
-      } else {
-        onNotify(err?.message || '이메일 발송 중 오류가 발생했습니다.', 'error');
       }
+      setSendError(friendly);
+      onNotify(friendly, 'error');
     } finally {
       setIsSending(false);
     }
@@ -370,40 +480,7 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
 
           <div className="flex items-center gap-2 shrink-0">
             {needsAuth ? (
-              <button
-                type="button"
-                onClick={handleGoogleLogin}
-                disabled={isLoggingIn}
-                className="inline-flex items-center gap-2.5 bg-white hover:bg-slate-100 text-[#1f1f1f] border border-[#747775] rounded-md px-3.5 py-2 text-sm font-medium shadow-sm transition-colors cursor-pointer disabled:opacity-60"
-              >
-                <span className="w-[18px] h-[18px] shrink-0 block">
-                  <svg
-                    version="1.1"
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 48 48"
-                    className="w-full h-full block"
-                  >
-                    <path
-                      fill="#EA4335"
-                      d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
-                    />
-                    <path
-                      fill="#4285F4"
-                      d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
-                    />
-                    <path
-                      fill="#FBBC05"
-                      d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
-                    />
-                    <path
-                      fill="#34A853"
-                      d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
-                    />
-                    <path fill="none" d="M0 0h48v48H0z" />
-                  </svg>
-                </span>
-                <span>{isLoggingIn ? '로그인 중...' : 'Sign in with Google'}</span>
-              </button>
+              <GoogleSignInButton onClick={handleGoogleLogin} isLoading={isLoggingIn} />
             ) : (
               <button
                 type="button"
@@ -417,6 +494,23 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
           </div>
         </div>
       </div>
+
+      {authError && !pendingConfirm && (
+        <div className="bg-rose-950/70 border border-rose-500/50 rounded-xl px-4 py-3 text-xs sm:text-sm text-rose-200 font-bold flex items-start gap-2.5">
+          <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+          <div className="space-y-2 flex-1">
+            <div>{authError}</div>
+            <button
+              type="button"
+              onClick={() => handleDownloadAndCopyFallback('single')}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-600 cursor-pointer"
+            >
+              <Copy className="w-3.5 h-3.5 text-amber-300" />
+              <span>엑셀 PC 저장 + 메일 본문 복사</span>
+            </button>
+          </div>
+        </div>
+      )}
 
       {lastSentMessage && (
         <div className="bg-emerald-950/60 border border-emerald-500/40 rounded-xl px-4 py-3 text-xs sm:text-sm text-emerald-200 font-bold flex items-center gap-2">
@@ -707,7 +801,11 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
               </div>
               <button
                 type="button"
-                onClick={() => setPendingConfirm(null)}
+                onClick={() => {
+                  setPendingConfirm(null);
+                  setAuthError(null);
+                  setSendError(null);
+                }}
                 disabled={isSending}
                 className="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer"
               >
@@ -736,27 +834,64 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
               </div>
             </div>
 
-            {needsAuth && (
-              <div className="bg-amber-950/50 border border-amber-500/40 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-xs text-amber-200 font-bold">
-                  <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+            {needsAuth ? (
+              <div className="bg-amber-950/60 border border-amber-500/50 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-start gap-2 text-xs text-amber-100 font-bold">
+                  <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                   <span>발송 전 Google 계정 로그인이 필요합니다.</span>
+                </div>
+                <GoogleSignInButton
+                  onClick={handleGoogleLogin}
+                  isLoading={isLoggingIn}
+                  compact
+                />
+              </div>
+            ) : (
+              <div className="bg-emerald-950/50 border border-emerald-500/40 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs text-emerald-200 font-bold">
+                <div className="flex items-center gap-2 min-w-0">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span className="truncate">
+                    발송 계정 연결됨: {googleUser?.email || 'Google 계정'}
+                  </span>
                 </div>
                 <button
                   type="button"
-                  onClick={handleGoogleLogin}
-                  disabled={isLoggingIn}
-                  className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-[#1f1f1f] border border-[#747775] rounded-md px-3 py-1.5 text-xs font-medium shadow-sm cursor-pointer shrink-0"
+                  onClick={handleGoogleLogout}
+                  disabled={isSending}
+                  className="text-[11px] text-slate-300 hover:text-white underline shrink-0 cursor-pointer"
                 >
-                  <span>{isLoggingIn ? '로그인 중...' : 'Sign in with Google'}</span>
+                  계정 변경
                 </button>
+              </div>
+            )}
+
+            {(authError || sendError) && (
+              <div className="bg-rose-950/80 border border-rose-500/60 rounded-xl p-3.5 text-xs text-rose-100 space-y-2.5">
+                <div className="flex items-start gap-2 font-bold leading-relaxed">
+                  <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                  <span>{sendError || authError}</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => handleDownloadAndCopyFallback(pendingConfirm.mode)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-black border border-slate-600 cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>엑셀 PC 저장 + 본문 복사</span>
+                  </button>
+                </div>
               </div>
             )}
 
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 type="button"
-                onClick={() => setPendingConfirm(null)}
+                onClick={() => {
+                  setPendingConfirm(null);
+                  setAuthError(null);
+                  setSendError(null);
+                }}
                 disabled={isSending}
                 className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-black cursor-pointer"
               >
@@ -765,13 +900,23 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
               <button
                 type="button"
                 onClick={handleExecuteSendEmail}
-                disabled={isSending || needsAuth}
-                className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer"
+                disabled={isSending || isLoggingIn}
+                className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-lg"
               >
                 {isSending ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
                     <span>전송 중...</span>
+                  </>
+                ) : isLoggingIn ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Google 로그인 중...</span>
+                  </>
+                ) : needsAuth ? (
+                  <>
+                    <Send className="w-4 h-4" />
+                    <span>Google 로그인 후 바로 발송</span>
                   </>
                 ) : (
                   <>
