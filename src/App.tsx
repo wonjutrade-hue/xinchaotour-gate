@@ -53,7 +53,7 @@ import { getDisplayProductImage } from './lib/imageFallback';
 import { trackVisitorEvent } from './lib/analytics';
 
 const PRODUCTS_CACHE_KEY = 'xinchao_products_cache_master_v12';
-const CURRENT_CATALOG_REVISION = '2026_11_13_remove_alo_text_v1';
+const CURRENT_CATALOG_REVISION = '2026_12_05_vietnam_golf_24_v1';
 const REVISION_KEY = 'xinchao_catalog_revision_applied';
 
 function cleanAloText(str?: string): string {
@@ -343,6 +343,7 @@ export default function App() {
   const [activeRegion, setActiveRegion] = useState<Region>('전체');
   const [activeCity, setActiveCity] = useState<City>('전체');
   const [subFilter, setSubFilter] = useState<string>('전체');
+  const [golfSubFilter, setGolfSubFilter] = useState<'all' | 'course' | 'stay_play'>('all');
   const [searchTerm, setSearchTerm] = useState('');
   const [sortBy, setSortBy] = useState<'popular' | 'price_asc' | 'price_desc' | 'rating'>('popular');
 
@@ -771,6 +772,12 @@ export default function App() {
     }
   }, [activeRegion, activeCity]);
 
+  useEffect(() => {
+    if (activeCategory !== '골프투어') {
+      setGolfSubFilter('all');
+    }
+  }, [activeCategory]);
+
   const handleSubmitInquiry = async (payload: any): Promise<boolean> => {
     try {
       const created = await inquiryService.createInquiry(payload);
@@ -794,6 +801,13 @@ export default function App() {
       } else if (p.category !== activeCategory) {
         return false;
       }
+    }
+
+    // 1-2. Golf Sub-type Filter (명문 골프장 vs 스테이 앤 플레이)
+    if (activeCategory === '골프투어' && golfSubFilter !== 'all') {
+      const isStayPlay = Boolean(p.golfSpecs?.stayAndPlayHotel) || p.travelTheme === '스테이 앤 플레이';
+      if (golfSubFilter === 'stay_play' && !isStayPlay) return false;
+      if (golfSubFilter === 'course' && isStayPlay) return false;
     }
 
     // 2. City Filter (Direct Match - cross-cutting for multi-city combo tours)
@@ -837,7 +851,7 @@ export default function App() {
         regionCities.includes(p.city as City) ||
         (activeRegion === '북부' && (p.city === '하노이' || p.city === '하롱베이' || p.city === '닌빈' || p.city === '사파' || p.city === '하장' || p.title.includes('하노이') || p.title.includes('하롱베이') || p.title.includes('닌빈') || p.title.includes('사파') || p.title.includes('하장'))) ||
         (activeRegion === '중부' && (p.city === '다낭' || p.city === '호이안' || p.city === '후에' || p.title.includes('다낭') || p.title.includes('호이안') || p.title.includes('후에'))) ||
-        (activeRegion === '남부' && (p.city === '나트랑' || p.city === '달랏' || p.city === '푸꾸옥' || p.city === '호치민' || p.city === '무이네' || p.title.includes('달랏') || p.title.includes('푸꾸옥') || p.title.includes('나트랑') || p.title.includes('나짱') || p.title.includes('호치민') || p.title.includes('무이네')));
+        (activeRegion === '남부' && (p.city === '나트랑' || p.city === '달랏' || p.city === '푸꾸옥' || p.city === '호치민' || p.city === '무이네' || p.city === '붕따우' || p.title.includes('달랏') || p.title.includes('푸꾸옥') || p.title.includes('나트랑') || p.title.includes('나짱') || p.title.includes('호치민') || p.title.includes('무이네') || p.title.includes('붕따우') || p.title.includes('호짬')));
       if (!regionMatches) return false;
     }
 
@@ -1062,7 +1076,7 @@ export default function App() {
                   챔피언십 골프투어
                 </h4>
                 <p className="text-[11px] text-amber-100 mt-1 line-clamp-1 font-medium">
-                  바나힐 · BRG · 호이아나 라운딩
+                  북부·중부·남부 명문CC 15곳 &amp; 스테이&amp;플레이
                 </p>
               </button>
 
@@ -1261,10 +1275,10 @@ export default function App() {
                     },
                     {
                       name: '명문 골프 (Golf)',
-                      spot: '챔피언십 90홀 라운딩',
+                      spot: '북부·중부·남부 15대 CC & 스테이&플레이',
                       zone: '골프',
                       zoneBg: 'bg-amber-500/30 text-amber-200 border-amber-400/40',
-                      desc: '바나힐CC · 호이아나 · BRG 명문 코스',
+                      desc: '스카이레이크·호이아나·더블러프스 원화 환산가',
                       tag: '⛳ 1인1캐디',
                       filterRegion: '전체' as Region,
                       filterCategory: '골프투어' as Category
@@ -1344,16 +1358,19 @@ export default function App() {
                 </span>
               </h2>
               <p className="text-xs font-bold text-teal-800 mt-0.5">
-                엄선된 베트남 단독 전용 차량 및 100% 한국어 전문 가이드 결합 상품
+                {activeCategory === '골프투어'
+                  ? '베트남 북부·중부·남부 핵심 명문 골프장 15곳 & 리조트 스테이 앤 플레이 패키지 (현지 VND 요금 원화 환산)'
+                  : '엄선된 베트남 단독 전용 차량 및 100% 한국어 전문 가이드 결합 상품'}
               </p>
             </div>
 
-            {(activeCategory !== '전체' || activeRegion !== '전체' || activeCity !== '전체' || searchTerm) && (
+            {(activeCategory !== '전체' || activeRegion !== '전체' || activeCity !== '전체' || searchTerm || golfSubFilter !== 'all') && (
               <button
                 onClick={() => {
                   setActiveCategory('전체');
                   setActiveRegion('전체');
                   setActiveCity('전체');
+                  setGolfSubFilter('all');
                   setSearchTerm('');
                 }}
                 className="text-xs font-black text-teal-800 hover:text-teal-950 bg-teal-50 hover:bg-teal-100 border border-teal-200 px-3.5 py-1.5 rounded-xl self-start sm:self-auto transition-all cursor-pointer shadow-2xs"
@@ -1362,6 +1379,86 @@ export default function App() {
               </button>
             )}
           </div>
+
+          {/* Dedicated Golf Tour Regional & Stay & Play Filter Bar */}
+          {activeCategory === '골프투어' && (() => {
+            const allGolf = products.filter(p => p.category === '골프투어');
+            const regionScopedGolf = activeRegion === '전체'
+              ? allGolf
+              : allGolf.filter(p => p.region === activeRegion);
+            const isStayPlayItem = (p: Product) =>
+              Boolean(p.golfSpecs?.stayAndPlayHotel) || p.travelTheme === '스테이 앤 플레이';
+            const courseCount = regionScopedGolf.filter(p => !isStayPlayItem(p)).length;
+            const stayPlayCount = regionScopedGolf.filter(isStayPlayItem).length;
+            const appliedRate = (exchangeRates.cashBuyRateKRWPer100VND || 5.85).toFixed(2);
+
+            return (
+              <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                  {/* Region Segmented Controls */}
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="text-xs font-bold text-slate-500 mr-1 shrink-0">권역별 골프:</span>
+                    {(['전체', '북부', '중부', '남부'] as const).map((reg) => {
+                      const count = reg === '전체'
+                        ? allGolf.length
+                        : allGolf.filter(p => p.region === reg).length;
+                      const isActive = activeRegion === reg;
+                      return (
+                        <button
+                          key={reg}
+                          type="button"
+                          onClick={() => {
+                            setActiveRegion(reg);
+                            setActiveCity('전체');
+                          }}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                            isActive
+                              ? 'bg-emerald-700 text-white'
+                              : 'bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800'
+                          }`}
+                        >
+                          {reg === '전체' ? '전역' : reg} ({count})
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Product Type Segmented Controls */}
+                  <div className="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80 self-start lg:self-auto flex-wrap gap-1">
+                    {(
+                      [
+                        { key: 'all', label: `전체 (${regionScopedGolf.length})` },
+                        { key: 'course', label: `핵심 명문 골프장 (${courseCount})` },
+                        { key: 'stay_play', label: `스테이 앤 플레이 (${stayPlayCount})` },
+                      ] as const
+                    ).map((tab) => (
+                      <button
+                        key={tab.key}
+                        type="button"
+                        onClick={() => setGolfSubFilter(tab.key)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                          golfSubFilter === tab.key
+                            ? 'bg-white text-emerald-800 shadow-xs border border-slate-200/80'
+                            : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+                  <p className="font-medium">
+                    베트남 현지 공식 VND 요금(18홀 그린피 · 1인 1캐디피 · 2인 1카트 포함 기준)을 한국 원(KRW)으로 환산해 표시합니다.
+                  </p>
+                  <span className="font-bold text-emerald-800 whitespace-nowrap shrink-0 tabular-nums">
+                    환산 기준: 100 VND ≈ {appliedRate}원
+                  </span>
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Loading Indicator */}
           {isLoadingProducts && products.length === 0 ? (

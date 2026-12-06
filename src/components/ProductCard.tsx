@@ -33,6 +33,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   }
 
   const hasKoreanGuide = product.included?.some(i => i.includes('한국어')) || product.tags?.some(t => t.includes('한국어'));
+  const isStayAndPlay =
+    product.category === '골프투어' &&
+    (Boolean(product.golfSpecs?.stayAndPlayHotel) || product.travelTheme === '스테이 앤 플레이');
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
@@ -46,6 +49,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           alt={product.title}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
+          referrerPolicy="no-referrer"
           onError={(e) => {
             const target = e.target as HTMLImageElement;
             if (target.src !== fallbackUrl) {
@@ -78,6 +82,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {product.isPopular && (
             <span className="bg-amber-400 text-slate-950 font-black text-[10px] px-2 py-0.5 rounded shadow-sm">
               👑 베스트
+            </span>
+          )}
+          {isStayAndPlay && (
+            <span className="bg-slate-950/90 backdrop-blur-md text-amber-300 font-extrabold text-[10px] px-2 py-0.5 rounded border border-amber-300/40">
+              Stay &amp; Play
             </span>
           )}
           <span className="bg-emerald-700/90 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded">
@@ -156,12 +165,27 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             </div>
           )}
 
-          {/* Golf Specific Spec Badges */}
+          {/* Golf Specific Spec Summary */}
           {product.golfSpecs && (
-            <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-amber-900 font-semibold bg-amber-50 p-2 rounded-xl border border-amber-200/70">
-              <span>⛳ 총 {product.golfSpecs.holes}홀 라운딩</span>
-              <span>•</span>
-              <span className="text-emerald-700">1인1캐디 + 2인1카트</span>
+            <div className="space-y-1 pt-1 text-[11px] font-semibold bg-emerald-50/70 text-emerald-950 p-2.5 rounded-xl border border-emerald-200/70">
+              {isStayAndPlay && product.golfSpecs.stayAndPlayHotel ? (
+                <>
+                  <div className="truncate font-bold text-slate-900">
+                    🏨 {product.golfSpecs.stayAndPlayHotel}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5 text-emerald-800">
+                    <span>⛳ {product.golfSpecs.holes}홀 라운딩</span>
+                    <span className="text-emerald-300">•</span>
+                    <span>그린피·캐디·카트 포함</span>
+                  </div>
+                </>
+              ) : (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="font-bold text-slate-900">⛳ {product.golfSpecs.holes}홀 올인</span>
+                  <span className="text-emerald-300">•</span>
+                  <span className="text-emerald-800">1인1캐디 + 2인1카트</span>
+                </div>
+              )}
             </div>
           )}
 
@@ -186,10 +210,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               <span>{product.duration}</span>
             </div>
             <div className="text-right">
-              <div className="text-[10px] text-slate-400">
-                {product.category === '풀빌라' ? '1박 기준' : '1인 예상 경비'}
+              <div className="text-[10px] text-slate-500 font-medium">
+                {product.category === '풀빌라'
+                  ? '1박 기준'
+                  : isStayAndPlay
+                    ? '스테이&플레이 1인 (VND 환산)'
+                    : product.category === '골프투어'
+                      ? '18홀 올인 1인 (VND 환산)'
+                      : '1인 예상 경비'}
               </div>
-              <div className="text-lg font-black text-slate-900">
+              <div className="text-lg font-black text-slate-900 tabular-nums">
                 {displayKRW > 0 ? (
                   <>
                     <span className="text-emerald-700">{displayKRW.toLocaleString()}</span>

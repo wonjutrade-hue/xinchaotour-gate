@@ -1,5 +1,6 @@
 // Auto-generated seed products cache with zero price for all free travel
-import { Product } from '../types';
+import type { Product } from '../types';
+import { GOLF_PRODUCTS } from './golfProducts.js';
 
 export const INITIAL_PRODUCTS: Product[] = [
   {
@@ -4238,7 +4239,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     ],
     "itinerary": [],
     "updatedAt": "2026-11-09T11:39:08.436Z"
-  }
+  },
+  ...GOLF_PRODUCTS
 ];
 
 export const SAMPLE_PRODUCTS: Product[] = INITIAL_PRODUCTS;

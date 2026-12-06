@@ -608,7 +608,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 <div className="flex items-center justify-between border-b border-emerald-200/60 pb-3">
                   <h3 className="font-black text-emerald-950 text-base sm:text-lg flex items-center gap-2">
                     <span className="text-xl">⛳</span>
-                    <span>3박 4일 Stay & Play 골프 패키지 구성 ({product.golfSpecs.holes}홀)</span>
+                    <span>
+                      {product.golfSpecs.stayAndPlayHotel
+                        ? `${product.duration || 'Stay & Play'} 골프 패키지 구성 (${product.golfSpecs.holes}홀)`
+                        : `명문 골프장 라운딩 구성 (${product.golfSpecs.holes}홀)`}
+                    </span>
                   </h3>
                   <span className="bg-emerald-700 text-white font-black text-xs px-3 py-1 rounded-xl shadow-xs">
                     총 {product.golfSpecs.totalRounds || Math.round(product.golfSpecs.holes / 18)}회 라운딩
@@ -1018,12 +1022,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               {/* Header Price Info */}
               <div className="border-b border-slate-100 pb-4 space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-slate-500 font-bold">성인 1인 기준 견적</span>
+                  <span className="text-xs text-slate-500 font-bold">
+                    {product.category === '골프투어' ? '성인 1인 기준 (베트남동 원화 환산)' : '성인 1인 기준 견적'}
+                  </span>
                   <span className="text-[10px] bg-emerald-100 text-emerald-800 font-black px-2 py-0.5 rounded-md">
                     실시간 환율 적용
                   </span>
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-emerald-800 flex flex-wrap items-baseline gap-2">
+                <div className="text-2xl sm:text-3xl font-black text-emerald-800 flex flex-wrap items-baseline gap-2 tabular-nums">
                   {displayKRW > 0 ? (
                     <span>{displayKRW.toLocaleString('ko-KR')} <span className="text-lg font-bold">원~</span></span>
                   ) : (
@@ -1037,7 +1043,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 </div>
                 <p className="text-xs font-bold text-slate-600">
                   {displayKRW > 0 ? (
-                    <span>(원화 확정 기준 · 인원 및 옵션에 따라 맞춤 견적 가능)</span>
+                    <span>
+                      {product.category === '골프투어'
+                        ? '(베트남 현지 VND 공식 요금의 한국 원화 환산가 · 주말/성수기 변동 가능)'
+                        : '(원화 확정 기준 · 인원 및 옵션에 따라 맞춤 견적 가능)'}
+                    </span>
                   ) : (
                     <span>(일정 및 인원에 따른 맞춤 견적 상담 가능)</span>
                   )}
