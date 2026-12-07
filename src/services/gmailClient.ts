@@ -9,6 +9,8 @@ import {
 import firebaseConfig from '../../firebase-applet-config.json';
 
 export const SCOPES = ['https://www.googleapis.com/auth/gmail.send'];
+export const FIREBASE_PROJECT_ID = firebaseConfig.projectId || 'gen-lang-client-0164421062';
+export const FIREBASE_AUTHORIZED_DOMAINS_URL = `https://console.firebase.google.com/project/${FIREBASE_PROJECT_ID}/authentication/settings`;
 
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -88,6 +90,31 @@ export function isLikelyNonGmailAccount(email?: string | null): boolean {
   return NON_GMAIL_CONSUMER_DOMAINS.includes(domain);
 }
 
+export function isUnauthorizedDomainError(error: any): boolean {
+  const code = error?.code || '';
+  const msg = String(error?.message || '');
+  return code === 'auth/unauthorized-domain' || msg.includes('auth/unauthorized-domain');
+}
+
+export function buildGmailWebComposeUrl(params: {
+  to: string;
+  subject: string;
+  body: string;
+}): string {
+  const truncatedBody =
+    params.body.length > 1500
+      ? `${params.body.slice(0, 1500)}\n\n... (전체 내역은 PC에 저장된 엑셀 파일을 첨부해 주세요)`
+      : params.body;
+  const query = new URLSearchParams({
+    view: 'cm',
+    fs: '1',
+    to: params.to.trim(),
+    su: params.subject,
+    body: truncatedBody
+  });
+  return `https://mail.google.com/mail/?${query.toString()}`;
+}
+
 export function formatGmailAuthError(error: any): string {
   const code = error?.code || '';
   const msg = String(error?.message || '');
@@ -101,9 +128,9 @@ export function formatGmailAuthError(error: any): string {
   if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
     return 'Google 로그인 창이 완료 전에 닫혔습니다. 다시 버튼을 눌러 계정 선택 및 권한 허용을 완료해 주세요.';
   }
-  if (code === 'auth/unauthorized-domain') {
+  if (isUnauthorizedDomainError(error)) {
     const host = typeof window !== 'undefined' ? window.location.hostname : '';
-    return `현재 도메인(${host})이 Firebase 승인 도메인에 등록되어 있지 않아 Gmail 팝업 로그인이 차단되었습니다. Firebase Console(Authentication > Settings > Authorized domains)에 도메인을 추가하시거나, 아래 [엑셀 저장 + 본문 복사] 기능을 이용해 주세요.`;
+    return `현재 도메인(${host})이 Firebase 승인 도메인에 아직 등록되지 않아 팝업 로그인이 차단되었습니다. 아래 [Firebase 승인 도메인 설정 열기]에서 '${host}'를 추가하면 재배포 없이 바로 발송됩니다.`;
   }
   if (code === 'auth/operation-not-allowed') {
     return 'Firebase 인증 설정에서 Google 로그인이 활성화되어 있지 않습니다.';

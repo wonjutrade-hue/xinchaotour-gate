@@ -19,7 +19,7 @@ import { TravelInfoPage } from './components/TravelInfoPage';
 import { ReviewsPage } from './components/ReviewsPage';
 import { CompanyPage } from './components/CompanyPage';
 import { SimpleLandingPage } from './components/SimpleLandingPage';
-import { DevProductsPage, VitracoTourCatalog } from './components/DevProductsPage';
+import { DevProductsPage } from './components/DevProductsPage';
 import { LiveFlightsWidget } from './components/LiveFlightsWidget';
 import { getLiveExchangeRates, ExchangeRates, DEFAULT_RATES, getCashBuyKRWPrice, calculateKRWFromVND } from './lib/exchangeRate';
 import { productService } from './services/productService';
@@ -1005,18 +1005,6 @@ export default function App() {
             onOpenQuiz={() => setIsQuizOpen(true)}
             onOpenAiAssistant={() => setIsAiAssistantOpen(true)}
             onOpenTravelInfo={handleOpenTravelInfo}
-          />
-        )}
-
-        {/* Vitraco Tour Official Vietnam Tours Showcase (첫 페이지 복사본) */}
-        {currentPage === 'home' && (
-          <VitracoTourCatalog
-            onOpenConsultation={(targetProd) => {
-              setConsultationTargetProduct(targetProd || null);
-              setIsConsultationOpen(true);
-            }}
-            exchangeRates={exchangeRates}
-            isHomeSection={true}
           />
         )}
 

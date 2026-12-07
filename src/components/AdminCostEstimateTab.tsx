@@ -13,7 +13,8 @@ import {
   Search,
   Loader2,
   X,
-  AlertTriangle
+  AlertTriangle,
+  ExternalLink
 } from 'lucide-react';
 import * as XLSX from 'xlsx';
 import type { Product } from '../types';
@@ -30,11 +31,14 @@ import {
   getConfidentialBreakdownForProduct
 } from '../lib/adminCostEstimator';
 import {
+  FIREBASE_AUTHORIZED_DOMAINS_URL,
+  buildGmailWebComposeUrl,
   formatGmailAuthError,
   getCurrentGoogleUser,
   getGmailAccessToken,
   initGmailAuth,
   isLikelyNonGmailAccount,
+  isUnauthorizedDomainError,
   logoutGmailAuth,
   sendGmailWithAttachment,
   signInWithGoogleForGmail
@@ -121,12 +125,16 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
   const [googleUser, setGoogleUser] = useState<User | null>(() => getCurrentGoogleUser());
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [isDomainBlocked, setIsDomainBlocked] = useState(false);
+  const [domainCopied, setDomainCopied] = useState(false);
 
   // Email sending + Confirmation modal state
   const [pendingConfirm, setPendingConfirm] = useState<PendingEmailConfirmation | null>(null);
   const [isSending, setIsSending] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
   const [lastSentMessage, setLastSentMessage] = useState<string | null>(null);
+
+  const currentHostname = typeof window !== 'undefined' ? window.location.hostname : 'xinchaotour.com';
 
   useEffect(() => {
     const unsubscribe = initGmailAuth(
@@ -198,10 +206,23 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
     [needsAuth, googleUser]
   );
 
+  const handleCopyHostname = async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(currentHostname);
+        setDomainCopied(true);
+        setTimeout(() => setDomainCopied(false), 2500);
+      }
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
   const handleGoogleLogin = async (): Promise<boolean> => {
     setIsLoggingIn(true);
     setAuthError(null);
     setSendError(null);
+    setIsDomainBlocked(false);
     try {
       const result = await signInWithGoogleForGmail();
       setGoogleUser(result.user);
@@ -209,7 +230,9 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
       if (isLikelyNonGmailAccount(result.user.email)) {
         const warnMsg = `연결된 계정(${result.user.email})은 Gmail 메일함이 없는 외부 이메일 계정입니다. 발송은 @gmail.com 계정으로 변경해 주세요.`;
         setAuthError(warnMsg);
-        onNotify(warnMsg, 'error');
+        if (!pendingConfirm) {
+          onNotify(warnMsg, 'error');
+        }
         return false;
       }
       onNotify(
@@ -219,9 +242,13 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
       return true;
     } catch (err: any) {
       console.error('Google Sign-In failed:', err);
+      const domainBlocked = isUnauthorizedDomainError(err);
+      setIsDomainBlocked(domainBlocked);
       const friendly = formatGmailAuthError(err);
       setAuthError(friendly);
-      onNotify(friendly, 'error');
+      if (!pendingConfirm) {
+        onNotify(friendly, 'error');
+      }
       return false;
     } finally {
       setIsLoggingIn(false);
@@ -549,14 +576,37 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
           <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
           <div className="space-y-2 flex-1">
             <div>{authError}</div>
-            <button
-              type="button"
-              onClick={() => handleDownloadAndCopyFallback('single')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-600 cursor-pointer"
-            >
-              <Copy className="w-3.5 h-3.5 text-amber-300" />
-              <span>엑셀 PC 저장 + 메일 본문 복사</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              {isDomainBlocked && (
+                <>
+                  <a
+                    href={FIREBASE_AUTHORIZED_DOMAINS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition-colors"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Firebase 승인 도메인 설정 열기</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyHostname}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-600 cursor-pointer"
+                  >
+                    <Copy className="w-3.5 h-3.5 text-amber-300" />
+                    <span>{domainCopied ? '도메인 복사됨!' : `${currentHostname} 복사`}</span>
+                  </button>
+                </>
+              )}
+              <button
+                type="button"
+                onClick={() => handleDownloadAndCopyFallback('single')}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-600 cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5 text-emerald-400" />
+                <span>엑셀 PC 저장 + 메일 본문 복사</span>
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -958,20 +1008,61 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
             )}
 
             {(authError || sendError) && !isNonGmailSender && (
-              <div className="bg-rose-950/80 border border-rose-500/60 rounded-xl p-3.5 text-xs text-rose-100 space-y-2.5">
+              <div className="bg-rose-950/85 border border-rose-500/60 rounded-xl p-3.5 text-xs text-rose-100 space-y-2.5">
                 <div className="flex items-start gap-2 font-bold leading-relaxed">
                   <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                   <span>{sendError || authError}</span>
                 </div>
+
+                {isDomainBlocked && (
+                  <div className="bg-slate-950/80 border border-rose-400/30 rounded-lg p-3 space-y-2 text-[11px] text-slate-200">
+                    <div className="font-black text-amber-300">
+                      1회 설정으로 영구 해결 (재배포 불필요):
+                    </div>
+                    <ol className="list-decimal list-inside space-y-1 text-slate-300">
+                      <li>아래 <strong>[Firebase 승인 도메인 설정 열기]</strong> 클릭</li>
+                      <li>
+                        <strong>승인된 도메인(Authorized domains)</strong> → <strong>도메인 추가</strong>에{' '}
+                        <code className="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-mono font-bold">
+                          {currentHostname}
+                        </code>{' '}
+                        입력 후 저장
+                      </li>
+                      <li>이 창으로 돌아와 다시 발송 버튼 클릭</li>
+                    </ol>
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      <a
+                        href={FIREBASE_AUTHORIZED_DOMAINS_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-black transition-colors"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>Firebase 승인 도메인 설정 열기</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopyHostname}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-bold border border-slate-600 cursor-pointer"
+                      >
+                        <Copy className="w-3 h-3 text-amber-300" />
+                        <span>{domainCopied ? '도메인 복사됨!' : `${currentHostname} 복사`}</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+
                 <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <button
-                    type="button"
-                    onClick={handleGoogleLogin}
-                    disabled={isLoggingIn}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-900 text-[11px] font-black cursor-pointer"
-                  >
-                    <span>다른 @gmail.com 계정으로 변경</span>
-                  </button>
+                  {!isDomainBlocked && (
+                    <button
+                      type="button"
+                      onClick={handleGoogleLogin}
+                      disabled={isLoggingIn}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-900 text-[11px] font-black cursor-pointer"
+                    >
+                      <span>다른 @gmail.com 계정으로 변경</span>
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => handleDownloadAndCopyFallback(pendingConfirm.mode)}
@@ -980,6 +1071,20 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
                     <Download className="w-3.5 h-3.5 text-emerald-400" />
                     <span>엑셀 PC 저장 + 본문 복사</span>
                   </button>
+                  <a
+                    href={buildGmailWebComposeUrl({
+                      to: pendingConfirm.recipient,
+                      subject: pendingConfirm.subject,
+                      body: `${pendingConfirm.summaryText}\n첨부할 엑셀 파일: ${pendingConfirm.attachmentFilename}\n\n(방금 PC에 저장된 엑셀 파일을 이 메일에 첨부해 발송해 주세요.)`
+                    })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => handleDownloadAndCopyFallback(pendingConfirm.mode)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] font-black transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5" />
+                    <span>엑셀 저장 후 Gmail 웹 열기</span>
+                  </a>
                 </div>
               </div>
             )}
