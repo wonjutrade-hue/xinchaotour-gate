@@ -110,18 +110,22 @@ const HIGH_RES_VIETNAM_PRESETS = [
 ];
 
 const PRESET_PHOTOS = [
-  { label: '다낭 미케비치 & 풀빌라', url: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80', category: '풀빌라' },
-  { label: '럭셔리 오션뷰 인피니티풀', url: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80', category: '풀빌라' },
-  { label: '모던 프라이빗 풀빌라 야경', url: 'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1200&q=80', category: '풀빌라' },
-  { label: '하롱베이 5성 럭셔리 크루즈', url: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80', category: '추천패키지' },
-  { label: '하노이 올드쿼터 & 호안끼엠', url: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80', category: '추천패키지' },
-  { label: '호이안 올드타운 유등 야경', url: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80', category: '추천패키지' },
-  { label: '다낭 바나힐 골든브릿지 손동상', url: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1200&q=80', category: '추천패키지' },
-  { label: '다낭 BRG / 바나힐 명문 골프코스', url: 'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=1200&q=80', category: '골프투어' },
-  { label: '푸꾸옥 빈펄 골프 리조트', url: 'https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=1200&q=80', category: '골프투어' },
-  { label: '나트랑 다이아몬드베이 골프클럽', url: 'https://images.unsplash.com/photo-1592919505780-303950717480?auto=format&fit=crop&w=1200&q=80', category: '골프투어' },
-  { label: '푸꾸옥 에메랄드 해변 휴양', url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80', category: '자유여행' },
-  { label: '달랏 고원 낭만 커피농장', url: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80', category: '자유여행' },
+  { label: '다낭 미케비치 독채 풀빌라', url: '/images/villa_danang_mykhe_6bed.jpg', category: '풀빌라' },
+  { label: '럭셔리 오션비치 풀빌라', url: '/images/vietnam_beach_villa.jpg', category: '풀빌라' },
+  { label: '모던 프라이빗 시티 대저택', url: '/images/vietnam_city_villa.jpg', category: '풀빌라' },
+  { label: '하롱베이 5성 럭셔리 크루즈', url: '/images/halong_cruise.jpg', category: '추천패키지' },
+  { label: '하노이 호안끼엠 & 응옥선 사당', url: '/images/hanoi_lake_view.jpg', category: '추천패키지' },
+  { label: '호이안 올드타운 유등 야경', url: '/images/hoian_lantern_night_1787097792559.jpg', category: '추천패키지' },
+  { label: '다낭 바나힐 골든브릿지 & 구름마을', url: '/images/banahills_clouds.jpg', category: '추천패키지' },
+  { label: '다낭 BRG / 몽고메리 명문 골프', url: '/images/golf_central_danang_links.jpg', category: '골프투어' },
+  { label: '호이아나 쇼어스 명문 골프', url: '/images/golf_hoiana_shores.jpg', category: '골프투어' },
+  { label: '달랏 팰리스 고원 소나무 골프', url: '/images/golf_dalat_palace_real.jpg', category: '골프투어' },
+  { label: '푸꾸옥 그랜드월드 & 혼텀 케이블카', url: '/images/phuquoc_grand_world.jpg', category: '자유여행' },
+  { label: '참섬 청정 산호초 스노클링', url: '/images/coral_reef_fish.jpg', category: '자유여행' },
+  { label: '꾸이년 에오조 절벽 & 푸옌 주상절리', url: '/images/quynhon_eogio.jpg', category: '자유여행' },
+  { label: '퐁냐케방 국립공원 천연동굴', url: '/images/phong_nha_cave.jpg', category: '자유여행' },
+  { label: '사파 판시판 정상 구름바다', url: '/images/sapa_fansipan_clouds.jpg', category: '자유여행' },
+  { label: '호치민 중앙우체국 & 사이공 도심', url: '/images/saigon_post_office.jpg', category: '자유여행' },
 ];
 
 const POPULAR_TAGS = [

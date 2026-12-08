@@ -49,12 +49,13 @@ import {
   loadInquiriesFromIndexedDB
 } from './lib/indexedDb';
 import { INITIAL_PRODUCTS } from './data/seedProducts';
-import { getDisplayProductImage } from './lib/imageFallback';
+import { getDisplayProductImage, isLegacyOrMismatchedUrl } from './lib/imageFallback';
 import { trackVisitorEvent } from './lib/analytics';
 
 const PRODUCTS_CACHE_KEY = 'xinchao_products_cache_master_v12';
-const CURRENT_CATALOG_REVISION = '2026_12_06_cash_buy_krw_fix_v3';
+const CURRENT_CATALOG_REVISION = '2026_12_08_authentic_vietnam_photos_v4';
 const REVISION_KEY = 'xinchao_catalog_revision_applied';
+const INITIAL_PRODUCTS_BY_ID = new Map<string, Product>(INITIAL_PRODUCTS.map(p => [p.id, p]));
 
 function cleanAloText(str?: string): string {
   if (!str || typeof str !== 'string') return str || '';
@@ -108,9 +109,12 @@ function mergeProductsPreservingLocal(localList: Product[], incomingList: Produc
 
     const isLocalDummy = isDummyImage(localProd.imageUrl);
     const isServerDummy = isDummyImage(serverProd.imageUrl);
+    const seedProd = INITIAL_PRODUCTS_BY_ID.get(serverProd.id);
+    const serverHasStalePhoto = isLegacyOrMismatchedUrl(serverProd.imageUrl, serverProd.category);
+    const localHasStalePhoto = isLegacyOrMismatchedUrl(localProd.imageUrl, localProd.category);
 
     // Detect true user customizations
-    const localHasDifferentImage = Boolean(localProd.imageUrl && localProd.imageUrl !== serverProd.imageUrl && !isLocalDummy);
+    const localHasDifferentImage = Boolean(localProd.imageUrl && localProd.imageUrl !== serverProd.imageUrl && !isLocalDummy && !localHasStalePhoto);
     const localHasCustomSubs = JSON.stringify(localProd.additionalImages || []) !== JSON.stringify(serverProd.additionalImages || []);
     const localHasCustomDesc = Boolean(localProd.description && localProd.description !== serverProd.description);
     const localHasCustomTitle = Boolean(localProd.title && localProd.title !== serverProd.title);
@@ -121,24 +125,36 @@ function mergeProductsPreservingLocal(localList: Product[], incomingList: Produc
 
     const hasLocalCustomizations = localHasDifferentImage || localHasCustomSubs || localHasCustomDesc || localHasCustomTitle || localHasCustomPrice || localHasCustomItinerary || localHasCustomIncluded || localHasCustomHighlights;
 
+    const preferredSeedOrLocalImg = !localHasStalePhoto ? localProd.imageUrl : (seedProd?.imageUrl || localProd.imageUrl);
+    const preferredSeedOrLocalSubs = !localHasStalePhoto && localProd.additionalImages && localProd.additionalImages.length > 0
+      ? localProd.additionalImages
+      : (seedProd?.additionalImages || localProd.additionalImages);
+
     // If local was modified by user (newer timestamp or active customizations), local user edits win!
     if (localTime > serverTime || (localTime === serverTime && hasLocalCustomizations) || (!isLocalDummy && hasLocalCustomizations && localTime >= serverTime - 60000)) {
-      mergedMap.set(localProd.id, localProd);
+      if (localHasStalePhoto && seedProd?.imageUrl) {
+        mergedMap.set(localProd.id, {
+          ...localProd,
+          imageUrl: seedProd.imageUrl,
+          additionalImages: seedProd.additionalImages || localProd.additionalImages,
+          galleryImages: seedProd.galleryImages || seedProd.additionalImages || localProd.galleryImages
+        });
+      } else {
+        mergedMap.set(localProd.id, localProd);
+      }
       localWasNewer = true;
     } else {
-      // Server is newer; but preserve user uploaded image if server somehow lacks it or has dummy,
-      // and never let stale server priceKRW === 0 overwrite authoritative catalog pricing
+      // Server is newer; upgrade stale Unsplash / mismatched golf photos or missing price from authoritative seed/local
       const needsPriceRestore = (!serverProd.priceKRW || serverProd.priceKRW <= 0) && localProd.priceKRW > 0;
-      if ((isServerDummy && !isLocalDummy) || needsPriceRestore) {
+      const needsPhotoUpgrade = (isServerDummy || serverHasStalePhoto) && Boolean(preferredSeedOrLocalImg && !isLegacyOrMismatchedUrl(preferredSeedOrLocalImg, serverProd.category));
+      if (needsPhotoUpgrade || needsPriceRestore) {
         mergedMap.set(serverProd.id, {
           ...serverProd,
-          ...(isServerDummy && !isLocalDummy
+          ...(needsPhotoUpgrade
             ? {
-                imageUrl: localProd.imageUrl,
-                additionalImages:
-                  localProd.additionalImages && localProd.additionalImages.length > 0
-                    ? localProd.additionalImages
-                    : serverProd.additionalImages
+                imageUrl: preferredSeedOrLocalImg,
+                additionalImages: preferredSeedOrLocalSubs,
+                galleryImages: preferredSeedOrLocalSubs
               }
             : {}),
           ...(needsPriceRestore
@@ -200,11 +216,13 @@ function cleanPlaceholderUrls(prodList: Product[]): Product[] {
   return prodList
     .filter(p => p && p.id && !p.id.startsWith('prod-central-alotravel-'))
     .map(p => {
-      const cleanSubs = (p.additionalImages || []).filter(u => u && u !== 'VILLA_PHOTO_DATA' && u !== 'TEST_IMG');
+      const cleanSubs = (p.additionalImages || []).filter(u => !isLegacyOrMismatchedUrl(u, p.category));
+      const seedProd = INITIAL_PRODUCTS_BY_ID.get(p.id);
       let mainImg = p.imageUrl || '';
-      if (mainImg === 'VILLA_PHOTO_DATA' || mainImg === 'TEST_IMG') {
-        mainImg = cleanSubs.length > 0 ? cleanSubs[0] : '';
+      if (isLegacyOrMismatchedUrl(mainImg, p.category)) {
+        mainImg = seedProd?.imageUrl || (cleanSubs.length > 0 ? cleanSubs[0] : getDisplayProductImage({ ...p, imageUrl: '' }));
       }
+      const finalSubs = cleanSubs.length > 0 ? cleanSubs : (seedProd?.additionalImages || []);
       const isTour = p.category !== '풀빌라' && p.category !== '골프투어';
       let krw = p.priceKRW || 0;
       let vnd = p.priceVND || 0;
@@ -228,7 +246,7 @@ function cleanPlaceholderUrls(prodList: Product[]): Product[] {
         priceKRW: krw,
         priceVND: vnd,
         imageUrl: mainImg,
-        additionalImages: cleanSubs
+        additionalImages: finalSubs
       };
     });
 }
@@ -402,7 +420,7 @@ export default function App() {
       priceKRW: 0,
       priceVND: 0,
       departureCities: ['인천', '부산', '대구', '청주', '현지'],
-      imageUrl: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=1200&q=80',
+      imageUrl: '/images/danang_city_dragon.jpg',
       tags: ['공항픽업', 'VIP리무진', flight.flightNumber, '단독배차'],
       included: ['전용 단독 VIP 리무진', '한국어 가능 현지 기사', '유류비 및 고속도로 톨게이트', '항공편 지연 시 네임피켓 자동 대기'],
       excluded: ['기사 개인 매너팁'],

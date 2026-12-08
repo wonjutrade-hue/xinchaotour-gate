@@ -390,14 +390,14 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 347000,
     "priceVND": 5929185,
     "duration": "",
-    "imageUrl": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/villa_danang_mykhe_6bed.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80"
+      "/images/villa_danang_mykhe_6bed.jpg",
+      "/images/vietnam_beach_villa.jpg",
+      "/images/vietnam_city_villa.jpg",
+      "/images/mykhe_beach.jpg",
+      "/images/golf_stay_play_resort.jpg",
+      "/images/danang_city_dragon.jpg"
     ],
     "rating": 5,
     "reviewCount": 94,
@@ -471,12 +471,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     "address": "",
     "updatedAt": "2026-09-03T01:59:45.021Z",
     "galleryImages": [
-      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80"
+      "/images/villa_danang_mykhe_6bed.jpg",
+      "/images/vietnam_beach_villa.jpg",
+      "/images/vietnam_city_villa.jpg",
+      "/images/mykhe_beach.jpg",
+      "/images/golf_stay_play_resort.jpg",
+      "/images/danang_city_dragon.jpg"
     ]
   },
   {
@@ -489,22 +489,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 871000,
     "priceVND": 14910000,
     "duration": "4박 5일",
-    "imageUrl": "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/bangioc.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80"
+      "/images/bangioc.jpg",
+      "/images/hagiang.jpg",
+      "/images/cao_bang_bangioc_1787098400108.jpg",
+      "/images/ha_giang_mapileng_1787098378307.jpg",
+      "/images/hanoi_lake_view.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80"
+      "/images/bangioc.jpg",
+      "/images/hagiang.jpg",
+      "/images/cao_bang_bangioc_1787098400108.jpg",
+      "/images/ha_giang_mapileng_1787098378307.jpg",
+      "/images/hanoi_lake_view.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 38,
@@ -604,22 +602,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 665000,
     "priceVND": 11370000,
     "duration": "3박 4일",
-    "imageUrl": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/ha_giang_mapileng_1787098378307.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80"
+      "/images/ha_giang_mapileng_1787098378307.jpg",
+      "/images/hagiang.jpg",
+      "/images/bangioc.jpg",
+      "/images/sapa_fansipan.jpg",
+      "/images/hanoi_the_huc.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80"
+      "/images/ha_giang_mapileng_1787098378307.jpg",
+      "/images/hagiang.jpg",
+      "/images/bangioc.jpg",
+      "/images/sapa_fansipan.jpg",
+      "/images/hanoi_the_huc.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 42,
@@ -711,22 +707,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 723000,
     "priceVND": 12350000,
     "duration": "3박 4일",
-    "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/halong_cruise.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80"
+      "/images/halong_cruise.jpg",
+      "/images/halong_emerald_cruise_1787097807698.jpg",
+      "/images/hanoi_lake_view.jpg",
+      "/images/hanoi_the_huc.jpg",
+      "/images/ninhbinh_hangmua.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80"
+      "/images/halong_cruise.jpg",
+      "/images/halong_emerald_cruise_1787097807698.jpg",
+      "/images/hanoi_lake_view.jpg",
+      "/images/hanoi_the_huc.jpg",
+      "/images/ninhbinh_hangmua.jpg"
     ],
     "rating": 5,
     "reviewCount": 56,
@@ -819,22 +813,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 498000,
     "priceVND": 8520000,
     "duration": "2박 3일",
-    "imageUrl": "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/ninhbinh_trangan.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1200&q=80"
+      "/images/ninhbinh_trangan.jpg",
+      "/images/ninhbinh_hangmua.jpg",
+      "/images/halong_cruise.jpg",
+      "/images/ninh_binh_trangan_1787098412494.jpg",
+      "/images/hanoi_lake_view.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1200&q=80"
+      "/images/ninhbinh_trangan.jpg",
+      "/images/ninhbinh_hangmua.jpg",
+      "/images/halong_cruise.jpg",
+      "/images/ninh_binh_trangan_1787098412494.jpg",
+      "/images/hanoi_lake_view.jpg"
     ],
     "rating": 4.8,
     "reviewCount": 29,
@@ -918,22 +910,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 676000,
     "priceVND": 11545000,
     "duration": "3박 4일",
-    "imageUrl": "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/ninhbinh_hangmua.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1200&q=80"
+      "/images/ninhbinh_hangmua.jpg",
+      "/images/ninhbinh_panorama.jpg",
+      "/images/halong_emerald_cruise_1787097807698.jpg",
+      "/images/ninhbinh_trangan.jpg",
+      "/images/hanoi_the_huc.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1200&q=80"
+      "/images/ninhbinh_hangmua.jpg",
+      "/images/ninhbinh_panorama.jpg",
+      "/images/halong_emerald_cruise_1787097807698.jpg",
+      "/images/ninhbinh_trangan.jpg",
+      "/images/hanoi_the_huc.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 34,
@@ -1027,22 +1017,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 1080000,
     "priceVND": 18475000,
     "duration": "5박 6일",
-    "imageUrl": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/sapa_fansipan.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80"
+      "/images/sapa_fansipan.jpg",
+      "/images/sapa_fansipan_clouds.jpg",
+      "/images/sapa_fansipan_terraces_1786458401102.jpg",
+      "/images/halong_cruise.jpg",
+      "/images/ninhbinh_hangmua.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80"
+      "/images/sapa_fansipan.jpg",
+      "/images/sapa_fansipan_clouds.jpg",
+      "/images/sapa_fansipan_terraces_1786458401102.jpg",
+      "/images/halong_cruise.jpg",
+      "/images/ninhbinh_hangmua.jpg"
     ],
     "rating": 5,
     "reviewCount": 48,
@@ -1152,22 +1140,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 901000,
     "priceVND": 15392500,
     "duration": "4박 5일",
-    "imageUrl": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/sapa_fansipan_clouds.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80"
+      "/images/sapa_fansipan_clouds.jpg",
+      "/images/sapa_fansipan_terraces_1786458401102.jpg",
+      "/images/sapa_fansipan.jpg",
+      "/images/halong_emerald_cruise_1787097807698.jpg",
+      "/images/ninhbinh_trangan.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80"
+      "/images/sapa_fansipan_clouds.jpg",
+      "/images/sapa_fansipan_terraces_1786458401102.jpg",
+      "/images/sapa_fansipan.jpg",
+      "/images/halong_emerald_cruise_1787097807698.jpg",
+      "/images/ninhbinh_trangan.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 51,
@@ -1267,22 +1253,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 644000,
     "priceVND": 11010000,
     "duration": "3박 4일",
-    "imageUrl": "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/danang_golden_bridge.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/danang_golden_bridge.jpg",
+      "/images/banahills_clouds.jpg",
+      "/images/hoian_lantern.jpg",
+      "/images/danang_city_dragon.jpg",
+      "/images/mykhe_beach.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/danang_golden_bridge.jpg",
+      "/images/banahills_clouds.jpg",
+      "/images/hoian_lantern.jpg",
+      "/images/danang_city_dragon.jpg",
+      "/images/mykhe_beach.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 48,
@@ -1374,22 +1358,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 697000,
     "priceVND": 11910000,
     "duration": "3박 4일",
-    "imageUrl": "https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/phong_nha_river.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
+      "/images/phong_nha_river.jpg",
+      "/images/phong_nha_cave.jpg",
+      "/images/hue_imperial_citadel.jpg",
+      "/images/banahills_clouds.jpg",
+      "/images/danang_golden_bridge.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
+      "/images/phong_nha_river.jpg",
+      "/images/phong_nha_cave.jpg",
+      "/images/hue_imperial_citadel.jpg",
+      "/images/banahills_clouds.jpg",
+      "/images/danang_golden_bridge.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 39,
@@ -1478,22 +1460,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 718000,
     "priceVND": 12270000,
     "duration": "3박 4일",
-    "imageUrl": "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/danang_marble_mountains.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/danang_marble_mountains.jpg",
+      "/images/danang_golden_bridge.jpg",
+      "/images/hoian_lantern_night_1787097792559.jpg",
+      "/images/phong_nha_cave.jpg",
+      "/images/hue_imperial_citadel.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/danang_marble_mountains.jpg",
+      "/images/danang_golden_bridge.jpg",
+      "/images/hoian_lantern_night_1787097792559.jpg",
+      "/images/phong_nha_cave.jpg",
+      "/images/hue_imperial_citadel.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 35,
@@ -1580,22 +1560,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 750000,
     "priceVND": 12780000,
     "duration": "4박 5일",
-    "imageUrl": "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/banahills_clouds.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/banahills_clouds.jpg",
+      "/images/danang_golden_bridge.jpg",
+      "/images/danang_marble_mountains.jpg",
+      "/images/hoian_lantern.jpg",
+      "/images/hue_imperial_citadel_1788400737935.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/banahills_clouds.jpg",
+      "/images/danang_golden_bridge.jpg",
+      "/images/danang_marble_mountains.jpg",
+      "/images/hoian_lantern.jpg",
+      "/images/hue_imperial_citadel_1788400737935.jpg"
     ],
     "rating": 5,
     "reviewCount": 52,
@@ -1679,7 +1657,7 @@ export const INITIAL_PRODUCTS: Product[] = [
         "hotel": "투어 종료 (공항 샌딩)"
       }
     ],
-    "updatedAt": "2026-11-09T11:39:08.436Z"
+    "updatedAt": "2026-12-06T17:51:49.194Z"
   },
   {
     "id": "prod-central-vntravel-quynhon-phuyen-4d3n",
@@ -1691,22 +1669,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 649000,
     "priceVND": 11085000,
     "duration": "3박 4일",
-    "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/quynhon_eogio.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80"
+      "/images/quynhon_eogio.jpg",
+      "/images/phuyen_ganhdadia.jpg",
+      "/images/quynhon_beach.jpg",
+      "/images/coral_reef_fish.jpg",
+      "/images/mykhe_beach.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80"
+      "/images/quynhon_eogio.jpg",
+      "/images/phuyen_ganhdadia.jpg",
+      "/images/quynhon_beach.jpg",
+      "/images/coral_reef_fish.jpg",
+      "/images/mykhe_beach.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 29,
@@ -1796,22 +1772,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 442000,
     "priceVND": 7560000,
     "duration": "2박 3일",
-    "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/quynhon_beach.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80"
+      "/images/quynhon_beach.jpg",
+      "/images/quynhon_eogio.jpg",
+      "/images/phuyen_ganhdadia.jpg",
+      "/images/hue_imperial_citadel.jpg",
+      "/images/coral_reef_fish.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80"
+      "/images/quynhon_beach.jpg",
+      "/images/quynhon_eogio.jpg",
+      "/images/phuyen_ganhdadia.jpg",
+      "/images/hue_imperial_citadel.jpg",
+      "/images/coral_reef_fish.jpg"
     ],
     "rating": 4.8,
     "reviewCount": 26,
@@ -1889,22 +1863,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 468000,
     "priceVND": 8020000,
     "duration": "2박 3일",
-    "imageUrl": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/coral_reef_fish.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/coral_reef_fish.jpg",
+      "/images/mykhe_beach.jpg",
+      "/images/hoian_lantern_night_1787097792559.jpg",
+      "/images/danang_city_dragon.jpg",
+      "/images/quynhon_beach.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/coral_reef_fish.jpg",
+      "/images/mykhe_beach.jpg",
+      "/images/hoian_lantern_night_1787097792559.jpg",
+      "/images/danang_city_dragon.jpg",
+      "/images/quynhon_beach.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 38,
@@ -1986,22 +1958,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 444000,
     "priceVND": 7600000,
     "duration": "2박 3일",
-    "imageUrl": "https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/hue_imperial_citadel.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
+      "/images/hue_imperial_citadel.jpg",
+      "/images/hue_imperial_citadel_1788400737935.jpg",
+      "/images/phong_nha_river.jpg",
+      "/images/danang_marble_mountains.jpg",
+      "/images/hoian_lantern.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
+      "/images/hue_imperial_citadel.jpg",
+      "/images/hue_imperial_citadel_1788400737935.jpg",
+      "/images/phong_nha_river.jpg",
+      "/images/danang_marble_mountains.jpg",
+      "/images/hoian_lantern.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 31,
@@ -2082,22 +2052,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 479000,
     "priceVND": 8185000,
     "duration": "2박 3일",
-    "imageUrl": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/phuquoc_grand_world.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/phuquoc_grand_world.jpg",
+      "/images/phuquoc_grand_world_night.jpg",
+      "/images/phuquoc_kem_beach.jpg",
+      "/images/coral_reef_fish.jpg",
+      "/images/phuquoc_sunset.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/phuquoc_grand_world.jpg",
+      "/images/phuquoc_grand_world_night.jpg",
+      "/images/phuquoc_kem_beach.jpg",
+      "/images/coral_reef_fish.jpg",
+      "/images/phuquoc_sunset.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 42,
@@ -2187,22 +2155,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 747000,
     "priceVND": 12775000,
     "duration": "3박 4일",
-    "imageUrl": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/hon_thom_aerial.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/hon_thom_aerial.jpg",
+      "/images/phuquoc_sunset_cablecar_1787098424693.jpg",
+      "/images/phuquoc_grand_world_night.jpg",
+      "/images/phuquoc_kem_beach.jpg",
+      "/images/phuquoc_sunset_beach.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/hon_thom_aerial.jpg",
+      "/images/phuquoc_sunset_cablecar_1787098424693.jpg",
+      "/images/phuquoc_grand_world_night.jpg",
+      "/images/phuquoc_kem_beach.jpg",
+      "/images/phuquoc_sunset_beach.jpg"
     ],
     "rating": 5,
     "reviewCount": 36,
@@ -2294,22 +2260,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 469000,
     "priceVND": 8015000,
     "duration": "2박 3일",
-    "imageUrl": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/phuquoc_sunset.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/phuquoc_sunset.jpg",
+      "/images/phuquoc_sunset_beach.jpg",
+      "/images/phuquoc_kem_beach.jpg",
+      "/images/coral_reef_fish.jpg",
+      "/images/phuquoc_grand_world.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/phuquoc_sunset.jpg",
+      "/images/phuquoc_sunset_beach.jpg",
+      "/images/phuquoc_kem_beach.jpg",
+      "/images/coral_reef_fish.jpg",
+      "/images/phuquoc_grand_world.jpg"
     ],
     "rating": 4.8,
     "reviewCount": 28,
@@ -2388,22 +2352,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 679000,
     "priceVND": 11590000,
     "duration": "3박 5일 (기내 1박)",
-    "imageUrl": "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?q=80&w=1200&auto=format&fit=crop",
+    "imageUrl": "/images/danang_golden_bridge_1786255489649.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1200&auto=format&fit=crop"
+      "/images/danang_golden_bridge_1786255489649.jpg",
+      "/images/hoian_lantern.jpg",
+      "/images/my_khe_beach_1786255505556.jpg",
+      "/images/banahills_clouds.jpg",
+      "/images/danang_city_dragon.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1200&auto=format&fit=crop"
+      "/images/danang_golden_bridge_1786255489649.jpg",
+      "/images/hoian_lantern.jpg",
+      "/images/my_khe_beach_1786255505556.jpg",
+      "/images/banahills_clouds.jpg",
+      "/images/danang_city_dragon.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 54,
@@ -2503,22 +2465,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 723000,
     "priceVND": 12350000,
     "duration": "3박 5일 (기내 1박)",
-    "imageUrl": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=1200&auto=format&fit=crop",
+    "imageUrl": "/images/my_khe_beach_1786255505556.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop"
+      "/images/my_khe_beach_1786255505556.jpg",
+      "/images/coral_reef_fish.jpg",
+      "/images/danang_golden_bridge.jpg",
+      "/images/hoian_lantern_night_1787097792559.jpg",
+      "/images/danang_city_dragon_1788400718422.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop"
+      "/images/my_khe_beach_1786255505556.jpg",
+      "/images/coral_reef_fish.jpg",
+      "/images/danang_golden_bridge.jpg",
+      "/images/hoian_lantern_night_1787097792559.jpg",
+      "/images/danang_city_dragon_1788400718422.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 46,
@@ -2616,22 +2576,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 704000,
     "priceVND": 12025000,
     "duration": "3박 5일 (기내 1박)",
-    "imageUrl": "https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?q=80&w=1200&auto=format&fit=crop",
+    "imageUrl": "/images/hue_imperial_citadel_1788400737935.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop"
+      "/images/hue_imperial_citadel_1788400737935.jpg",
+      "/images/hoian_lantern.jpg",
+      "/images/banahills_clouds.jpg",
+      "/images/danang_marble_mountains.jpg",
+      "/images/hue_imperial_citadel.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop"
+      "/images/hue_imperial_citadel_1788400737935.jpg",
+      "/images/hoian_lantern.jpg",
+      "/images/banahills_clouds.jpg",
+      "/images/danang_marble_mountains.jpg",
+      "/images/hue_imperial_citadel.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 41,
@@ -2728,22 +2686,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 713000,
     "priceVND": 12180000,
     "duration": "3박 5일 (기내 1박)",
-    "imageUrl": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=1200&auto=format&fit=crop",
+    "imageUrl": "/images/nui_than_tai_park.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop"
+      "/images/nui_than_tai_park.jpg",
+      "/images/banahills_clouds.jpg",
+      "/images/hoian_lantern_night_1787097792559.jpg",
+      "/images/danang_golden_bridge.jpg",
+      "/images/mykhe_beach.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop"
+      "/images/nui_than_tai_park.jpg",
+      "/images/banahills_clouds.jpg",
+      "/images/hoian_lantern_night_1787097792559.jpg",
+      "/images/danang_golden_bridge.jpg",
+      "/images/mykhe_beach.jpg"
     ],
     "rating": 4.8,
     "reviewCount": 38,
@@ -2841,22 +2797,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 855000,
     "priceVND": 14617500,
     "duration": "4박 6일 (기내 1박)",
-    "imageUrl": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=1200&auto=format&fit=crop",
+    "imageUrl": "/images/hoian_lantern_night_1787097792559.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop"
+      "/images/hoian_lantern_night_1787097792559.jpg",
+      "/images/coral_reef_fish.jpg",
+      "/images/danang_golden_bridge.jpg",
+      "/images/mykhe_beach.jpg",
+      "/images/danang_marble_mountains.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop"
+      "/images/hoian_lantern_night_1787097792559.jpg",
+      "/images/coral_reef_fish.jpg",
+      "/images/danang_golden_bridge.jpg",
+      "/images/mykhe_beach.jpg",
+      "/images/danang_marble_mountains.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 49,
@@ -2961,22 +2915,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 832000,
     "priceVND": 14217500,
     "duration": "4박 6일 (기내 1박)",
-    "imageUrl": "https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?q=80&w=1200&auto=format&fit=crop",
+    "imageUrl": "/images/danang_city_dragon_1788400718422.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop"
+      "/images/danang_city_dragon_1788400718422.jpg",
+      "/images/hue_imperial_citadel.jpg",
+      "/images/hoian_lantern.jpg",
+      "/images/danang_golden_bridge.jpg",
+      "/images/danang_marble_mountains.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop"
+      "/images/danang_city_dragon_1788400718422.jpg",
+      "/images/hue_imperial_citadel.jpg",
+      "/images/hoian_lantern.jpg",
+      "/images/danang_golden_bridge.jpg",
+      "/images/danang_marble_mountains.jpg"
     ],
     "rating": 5,
     "reviewCount": 52,
@@ -3080,22 +3032,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 843000,
     "priceVND": 14417500,
     "duration": "4박 6일 (기내 1박)",
-    "imageUrl": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=1200&auto=format&fit=crop",
+    "imageUrl": "/images/mykhe_beach.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?q=80&w=1200&auto=format&fit=crop"
+      "/images/mykhe_beach.jpg",
+      "/images/nui_than_tai_park.jpg",
+      "/images/danang_golden_bridge_1786255489649.jpg",
+      "/images/hoian_lantern.jpg",
+      "/images/danang_city_dragon.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?q=80&w=1200&auto=format&fit=crop"
+      "/images/mykhe_beach.jpg",
+      "/images/nui_than_tai_park.jpg",
+      "/images/danang_golden_bridge_1786255489649.jpg",
+      "/images/hoian_lantern.jpg",
+      "/images/danang_city_dragon.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 36,
@@ -3200,22 +3150,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 912000,
     "priceVND": 15580000,
     "duration": "4박 6일 (기내 1박)",
-    "imageUrl": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop",
+    "imageUrl": "/images/phong_nha_cave.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop"
+      "/images/phong_nha_cave.jpg",
+      "/images/phong_nha_river.jpg",
+      "/images/hue_imperial_citadel_1788400737935.jpg",
+      "/images/danang_golden_bridge.jpg",
+      "/images/danang_marble_mountains.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop"
+      "/images/phong_nha_cave.jpg",
+      "/images/phong_nha_river.jpg",
+      "/images/hue_imperial_citadel_1788400737935.jpg",
+      "/images/danang_golden_bridge.jpg",
+      "/images/danang_marble_mountains.jpg"
     ],
     "rating": 5,
     "reviewCount": 44,
@@ -3322,22 +3270,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 758000,
     "priceVND": 12965000,
     "duration": "3박 5일 (기내 1박)",
-    "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/halong_emerald_cruise_1787097807698.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80"
+      "/images/halong_emerald_cruise_1787097807698.jpg",
+      "/images/ninhbinh_hangmua.jpg",
+      "/images/ninhbinh_panorama.jpg",
+      "/images/hanoi_lake_view.jpg",
+      "/images/ninhbinh_trangan.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80"
+      "/images/halong_emerald_cruise_1787097807698.jpg",
+      "/images/ninhbinh_hangmua.jpg",
+      "/images/ninhbinh_panorama.jpg",
+      "/images/hanoi_lake_view.jpg",
+      "/images/ninhbinh_trangan.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 142,
@@ -3435,22 +3381,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 484000,
     "priceVND": 8260000,
     "duration": "3박 5일 (기내 1박)",
-    "imageUrl": "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/hoian_lantern.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/hoian_lantern.jpg",
+      "/images/danang_city_dragon.jpg",
+      "/images/danang_golden_bridge.jpg",
+      "/images/mykhe_beach.jpg",
+      "/images/danang_marble_mountains.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/hoian_lantern.jpg",
+      "/images/danang_city_dragon.jpg",
+      "/images/danang_golden_bridge.jpg",
+      "/images/mykhe_beach.jpg",
+      "/images/danang_marble_mountains.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 278,
@@ -3546,22 +3490,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 625000,
     "priceVND": 10677500,
     "duration": "4박 6일 (기내 1박)",
-    "imageUrl": "https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/danang_city_dragon.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/danang_city_dragon.jpg",
+      "/images/hue_imperial_citadel.jpg",
+      "/images/hoian_lantern_night_1787097792559.jpg",
+      "/images/banahills_clouds.jpg",
+      "/images/my_khe_beach_1786255505556.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/danang_city_dragon.jpg",
+      "/images/hue_imperial_citadel.jpg",
+      "/images/hoian_lantern_night_1787097792559.jpg",
+      "/images/banahills_clouds.jpg",
+      "/images/my_khe_beach_1786255505556.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 184,
@@ -3655,22 +3597,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 503000,
     "priceVND": 8595000,
     "duration": "3박 5일 (기내 1박)",
-    "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/nhatrang_bay.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/nhatrang_bay.jpg",
+      "/images/dalat.jpg",
+      "/images/dalat_flower_garden.jpg",
+      "/images/nhatrang_ocean_bay_1787097818318.jpg",
+      "/images/dalat_spring_lake_1787099173538.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/nhatrang_bay.jpg",
+      "/images/dalat.jpg",
+      "/images/dalat_flower_garden.jpg",
+      "/images/nhatrang_ocean_bay_1787097818318.jpg",
+      "/images/dalat_spring_lake_1787099173538.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 165,
@@ -3754,22 +3694,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 631000,
     "priceVND": 10772500,
     "duration": "4박 6일 (기내 1박)",
-    "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/phanrang_desert_jeep.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/phanrang_desert_jeep.jpg",
+      "/images/phanrang_desert_jeep_1788400701381.jpg",
+      "/images/nhatrang_ocean_bay_1787097818318.jpg",
+      "/images/dalat_flower_garden_1788400752600.jpg",
+      "/images/dalat.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/phanrang_desert_jeep.jpg",
+      "/images/phanrang_desert_jeep_1788400701381.jpg",
+      "/images/nhatrang_ocean_bay_1787097818318.jpg",
+      "/images/dalat_flower_garden_1788400752600.jpg",
+      "/images/dalat.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 142,
@@ -3860,22 +3798,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 558000,
     "priceVND": 9545000,
     "duration": "3박 5일 (기내 1박)",
-    "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/hanoi_lake_view.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1200&q=80"
+      "/images/hanoi_lake_view.jpg",
+      "/images/hanoi_the_huc.jpg",
+      "/images/ninhbinh_panorama.jpg",
+      "/images/halong_cruise.jpg",
+      "/images/ninh_binh_trangan_1787098412494.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1200&q=80"
+      "/images/hanoi_lake_view.jpg",
+      "/images/hanoi_the_huc.jpg",
+      "/images/ninhbinh_panorama.jpg",
+      "/images/halong_cruise.jpg",
+      "/images/ninh_binh_trangan_1787098412494.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 231,
@@ -3960,22 +3896,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 491000,
     "priceVND": 8405000,
     "duration": "3박 5일 (기내 1박)",
-    "imageUrl": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/muine_sand.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/muine_sand.jpg",
+      "/images/saigon_post_office.jpg",
+      "/images/saigon_skyline_day.jpg",
+      "/images/muine_sand_dunes_1787098437757.jpg",
+      "/images/mekong_river_boat.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/muine_sand.jpg",
+      "/images/saigon_post_office.jpg",
+      "/images/saigon_skyline_day.jpg",
+      "/images/muine_sand_dunes_1787098437757.jpg",
+      "/images/mekong_river_boat.jpg"
     ],
     "rating": 4.8,
     "reviewCount": 154,
@@ -4059,22 +3993,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 506000,
     "priceVND": 8645000,
     "duration": "3박 5일 (기내 1박)",
-    "imageUrl": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/phuquoc_kem_beach.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/phuquoc_kem_beach.jpg",
+      "/images/phuquoc_sunset_cablecar_1787098424693.jpg",
+      "/images/hon_thom_aerial.jpg",
+      "/images/phuquoc_grand_world_night.jpg",
+      "/images/phuquoc_sunset_beach.jpg"
     ],
     "galleryImages": [
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+      "/images/phuquoc_kem_beach.jpg",
+      "/images/phuquoc_sunset_cablecar_1787098424693.jpg",
+      "/images/hon_thom_aerial.jpg",
+      "/images/phuquoc_grand_world_night.jpg",
+      "/images/phuquoc_sunset_beach.jpg"
     ],
     "rating": 4.9,
     "reviewCount": 198,
@@ -4159,10 +4091,13 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 954000,
     "priceVND": 16310000,
     "duration": "3박 5일",
-    "imageUrl": "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/hanoi_the_huc.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80"
+      "/images/hanoi_the_huc.jpg",
+      "/images/halong_cruise.jpg",
+      "/images/halong_emerald_cruise_1787097807698.jpg",
+      "/images/hanoi_lake_view.jpg",
+      "/images/ninhbinh_hangmua.jpg"
     ],
     "rating": 5,
     "reviewCount": 38,
@@ -4193,7 +4128,14 @@ export const INITIAL_PRODUCTS: Product[] = [
       "개인 매너팁 및 자유경비"
     ],
     "itinerary": [],
-    "updatedAt": "2026-11-09T11:39:08.436Z"
+    "updatedAt": "2026-11-09T11:39:08.436Z",
+    "galleryImages": [
+      "/images/hanoi_the_huc.jpg",
+      "/images/halong_cruise.jpg",
+      "/images/halong_emerald_cruise_1787097807698.jpg",
+      "/images/hanoi_lake_view.jpg",
+      "/images/ninhbinh_hangmua.jpg"
+    ]
   },
   {
     "id": "prod-nhatrang-dalat-vip-3n5d",
@@ -4205,10 +4147,13 @@ export const INITIAL_PRODUCTS: Product[] = [
     "priceKRW": 785000,
     "priceVND": 13425000,
     "duration": "3박 5일",
-    "imageUrl": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
+    "imageUrl": "/images/dalat.jpg",
     "additionalImages": [
-      "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
+      "/images/dalat.jpg",
+      "/images/nhatrang_ocean_bay_1787097818318.jpg",
+      "/images/dalat_flower_garden_1788400752600.jpg",
+      "/images/dalat_spring_lake_1787099173538.jpg",
+      "/images/nhatrang_bay.jpg"
     ],
     "rating": 5,
     "reviewCount": 42,
@@ -4238,8 +4183,16 @@ export const INITIAL_PRODUCTS: Product[] = [
       "개인 자유경비"
     ],
     "itinerary": [],
-    "updatedAt": "2026-11-09T11:39:08.436Z"
-  },
+    "updatedAt": "2026-11-09T11:39:08.436Z",
+    "galleryImages": [
+      "/images/dalat.jpg",
+      "/images/nhatrang_ocean_bay_1787097818318.jpg",
+      "/images/dalat_flower_garden_1788400752600.jpg",
+      "/images/dalat_spring_lake_1787099173538.jpg",
+      "/images/nhatrang_bay.jpg"
+    ]
+  }
+,
   ...GOLF_PRODUCTS
 ];
 

@@ -36,91 +36,91 @@ interface AdminProductGuideProps {
   onClose?: () => void;
 }
 
-// Curated copyright-free high quality Unsplash photos by city & theme
+// Curated verified high-resolution Vietnam travel photos by city & theme
 export const COPYRIGHT_FREE_PHOTO_LIBRARY = [
   {
     city: '다낭',
     theme: '풀빌라 & 5성급 리조트',
-    title: '미케비치 럭셔리 인피니티 풀빌라',
-    url: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80',
+    title: '미케비치 럭셔리 독채 풀빌라',
+    url: '/images/villa_danang_mykhe_6bed.jpg',
     tags: ['#다낭풀빌라', '#인피니티풀', '#오션뷰']
   },
   {
     city: '다낭',
     theme: '랜드마크 & 명소',
-    title: '바나힐 골든브릿지 손동상',
-    url: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80',
+    title: '바나힐 골든브릿지 & 구름 위 프랑스 마을',
+    url: '/images/banahills_clouds.jpg',
     tags: ['#바나힐', '#골든브릿지', '#다낭패키지']
   },
   {
     city: '호이안',
     theme: '야경 & 고도 문화',
     title: '호이안 올드타운 투본강 소원배 유등',
-    url: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80',
+    url: '/images/hoian_lantern_night_1787097792559.jpg',
     tags: ['#호이안야경', '#소원배', '#올드타운']
   },
   {
     city: '다낭',
     theme: '골프투어',
-    title: '다낭 BRG & 바나힐스 명문 골프코스',
-    url: 'https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=1200&q=80',
+    title: '다낭 BRG & 호이아나 쇼어스 명문 골프',
+    url: '/images/golf_central_danang_links.jpg',
     tags: ['#다낭골프', '#54홀', '#명문골프장']
   },
   {
     city: '나트랑',
-    theme: '에메랄드 해변 & 빈원더스',
-    title: '나트랑 베이 청정 에메랄드 해변',
-    url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
-    tags: ['#나트랑휴양', '#빈원더스', '#에메랄드비치']
+    theme: '에메랄드 해변 & 사막',
+    title: '나트랑 베이 해변 & 판랑 사막 지프 투어',
+    url: '/images/nhatrang_bay.jpg',
+    tags: ['#나트랑휴양', '#판랑사막', '#에메랄드비치']
   },
   {
-    city: '나트랑',
-    theme: '사막 액티비티',
-    title: '판랑 붉은 사막 샌듄 지프 투어',
-    url: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80',
-    tags: ['#판랑사막', '#사막지프', '#인생샷']
+    city: '꾸이년/푸옌',
+    theme: '에메랄드 절벽 & 주상절리',
+    title: '꾸이년 에오조 해안절벽 & 간다디아',
+    url: '/images/quynhon_eogio.jpg',
+    tags: ['#꾸이년', '#에오조', '#간다디아']
   },
   {
     city: '푸꾸옥',
-    theme: '남태평양 감성 & 선셋',
-    title: '푸꾸옥 롱비치 선셋 & 야자수 해변',
-    url: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80',
-    tags: ['#푸꾸옥', '#선셋타운', '#롱비치']
+    theme: '그랜드월드 & 케이블카',
+    title: '푸꾸옥 그랜드월드 & 혼텀 해상 케이블카',
+    url: '/images/phuquoc_grand_world.jpg',
+    tags: ['#푸꾸옥', '#그랜드월드', '#혼텀케이블카']
   },
   {
-    city: '하노이',
+    city: '하노이/하롱베이',
     theme: '유네스코 세계자연유산',
-    title: '하롱베이 기암괴석 & 6성급 럭셔리 크루즈',
-    url: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80',
+    title: '하롱베이 럭셔리 크루즈 & 호안끼엠 호수',
+    url: '/images/halong_cruise.jpg',
     tags: ['#하롱베이크루즈', '#하노이', '#유네스코']
   },
   {
-    city: '하노이',
-    theme: '역사 & 문화',
-    title: '하노이 올드쿼터 호안끼엠 호수',
-    url: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80',
-    tags: ['#하노이시내', '#호안끼엠', '#미식투어']
+    city: '닌빈',
+    theme: '유네스코 자연유산',
+    title: '닌빈 항무아 파노라마 & 짱안 보트',
+    url: '/images/ninhbinh_hangmua.jpg',
+    tags: ['#닌빈짱안', '#항무아', '#북부투어']
   },
   {
     city: '달랏',
     theme: '영원한 봄의 고원',
-    title: '달랏 소나무 숲속 감성 힐링 빌라',
-    url: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1200&q=80',
-    tags: ['#달랏', '#온수풀빌라', '#다딴라루지']
+    title: '달랏 고원 호수 & 100년 달랏팰리스 골프',
+    url: '/images/golf_dalat_palace_real.jpg',
+    tags: ['#달랏', '#고원골프', '#힐링여행']
   },
   {
     city: '사파',
     theme: '인도차이나 최고봉',
-    title: '사파 3,143m 판시판 & 황금빛 계단식 논',
-    url: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1200&q=80',
-    tags: ['#사파', '#판시판', '#토파스에코롯지']
+    title: '사파 3,143m 판시판 구름바다 & 계단식 논',
+    url: '/images/sapa_fansipan_clouds.jpg',
+    tags: ['#사파', '#판시판', '#계단식논']
   },
   {
-    city: '호치민',
-    theme: '골프투어 & 도시',
-    title: '호치민 탄손넛 & 투득 명문 챔피언십 CC',
-    url: 'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=1200&q=80',
-    tags: ['#호치민골프', '#탄손넛CC', '#무이네']
+    city: '호치민/무이네',
+    theme: '도시 & 사막 지프',
+    title: '호치민 중앙우체국 & 무이네 화이트샌듄',
+    url: '/images/saigon_post_office.jpg',
+    tags: ['#호치민', '#무이네사막', '#사이공']
   }
 ];
 

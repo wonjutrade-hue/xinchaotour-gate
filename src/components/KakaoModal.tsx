@@ -68,7 +68,7 @@ export const KakaoModal: React.FC<KakaoModalProps> = ({ isOpen, onClose }) => {
           {/* Main Open Chat Card (Matching uploaded photo) */}
           <div className="relative rounded-2xl overflow-hidden border border-amber-500/30 bg-gradient-to-b from-slate-900 via-slate-900 to-[#14161a] shadow-xl">
             {/* Background Image / Pattern Overlay */}
-            <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=80')] bg-cover bg-center opacity-25 mix-blend-overlay"></div>
+            <div className="absolute inset-0 bg-[url('/images/danang_golden_bridge.jpg')] bg-cover bg-center opacity-25 mix-blend-overlay"></div>
             <div className="absolute inset-0 bg-gradient-to-t from-[#14161a] via-slate-900/90 to-slate-900/70"></div>
 
             <div className="relative p-5 space-y-4">

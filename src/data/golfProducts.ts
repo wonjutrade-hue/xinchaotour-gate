@@ -209,14 +209,18 @@ export const GOLF_PRODUCTS: Product[] = [
     priceVND: 1650000,
     priceKRW: vndToKrw(1650000), // 97,000원
     duration: '18홀 라운딩 (당일)',
-    imageUrl: '/images/ninhbinh_trangan.jpg',
+    imageUrl: '/images/golf_pine_lake.jpg',
     additionalImages: [
-      '/images/ninhbinh_trangan.jpg',
-      '/images/golf_north_hanoi_lake.jpg'
+      '/images/golf_pine_lake.jpg',
+      '/images/golf_north_hanoi_lake.jpg',
+      '/images/golf_stay_play_resort.jpg',
+      '/images/ninhbinh_hangmua.jpg'
     ],
     galleryImages: [
-      '/images/ninhbinh_trangan.jpg',
-      '/images/golf_north_hanoi_lake.jpg'
+      '/images/golf_pine_lake.jpg',
+      '/images/golf_north_hanoi_lake.jpg',
+      '/images/golf_stay_play_resort.jpg',
+      '/images/ninhbinh_hangmua.jpg'
     ],
     rating: 4.8,
     reviewCount: 47,
@@ -437,14 +441,16 @@ export const GOLF_PRODUCTS: Product[] = [
     priceVND: 3400000,
     priceKRW: vndToKrw(3400000), // 199,000원
     duration: '18홀 라운딩 (당일)',
-    imageUrl: '/images/golf_central_danang_links.jpg',
+    imageUrl: '/images/vietnam_golf_resort_1787099191979.jpg',
     additionalImages: [
+      '/images/vietnam_golf_resort_1787099191979.jpg',
       '/images/golf_central_danang_links.jpg',
-      '/images/vietnam_golf_resort.jpg'
+      '/images/golf_stay_play_resort.jpg'
     ],
     galleryImages: [
+      '/images/vietnam_golf_resort_1787099191979.jpg',
       '/images/golf_central_danang_links.jpg',
-      '/images/vietnam_golf_resort.jpg'
+      '/images/golf_stay_play_resort.jpg'
     ],
     rating: 4.8,
     reviewCount: 112,
@@ -552,14 +558,16 @@ export const GOLF_PRODUCTS: Product[] = [
     priceVND: 3200000,
     priceKRW: vndToKrw(3200000), // 187,000원
     duration: '18홀 라운딩 (당일)',
-    imageUrl: '/images/golf_central_bana_hills.jpg',
+    imageUrl: '/images/vietnam_golf_resort_1787099191979.jpg',
     additionalImages: [
-      '/images/golf_central_bana_hills.jpg',
-      '/images/golf_stay_play_resort.jpg'
+      '/images/vietnam_golf_resort_1787099191979.jpg',
+      '/images/golf_stay_play_resort.jpg',
+      '/images/hue_imperial_citadel.jpg'
     ],
     galleryImages: [
-      '/images/golf_central_bana_hills.jpg',
-      '/images/golf_stay_play_resort.jpg'
+      '/images/vietnam_golf_resort_1787099191979.jpg',
+      '/images/golf_stay_play_resort.jpg',
+      '/images/hue_imperial_citadel.jpg'
     ],
     rating: 4.9,
     reviewCount: 78,
@@ -778,13 +786,17 @@ export const GOLF_PRODUCTS: Product[] = [
     priceVND: 2200000,
     priceKRW: vndToKrw(2200000), // 129,000원
     duration: '18홀 라운딩 (당일)',
-    imageUrl: '/images/golf_south_hotram_bluffs.jpg',
+    imageUrl: '/images/vietnam_golf_resort_1787099191979.jpg',
     additionalImages: [
-      '/images/golf_south_hotram_bluffs.jpg',
+      '/images/vietnam_golf_resort_1787099191979.jpg',
+      '/images/golf_stay_play_resort.jpg',
+      '/images/phuquoc_kem_beach.jpg',
       '/images/phuquoc_sunset.jpg'
     ],
     galleryImages: [
-      '/images/golf_south_hotram_bluffs.jpg',
+      '/images/vietnam_golf_resort_1787099191979.jpg',
+      '/images/golf_stay_play_resort.jpg',
+      '/images/phuquoc_kem_beach.jpg',
       '/images/phuquoc_sunset.jpg'
     ],
     rating: 4.9,
@@ -834,14 +846,18 @@ export const GOLF_PRODUCTS: Product[] = [
     priceVND: 2150000,
     priceKRW: vndToKrw(2150000), // 126,000원
     duration: '18홀 라운딩 (당일)',
-    imageUrl: '/images/dalat_spring_lake_1787099173538.jpg',
+    imageUrl: '/images/golf_dalat_palace_real.jpg',
     additionalImages: [
-      '/images/dalat_spring_lake_1787099173538.jpg',
-      '/images/golf_central_bana_hills.jpg'
+      '/images/golf_dalat_palace_real.jpg',
+      '/images/golf_pine_lake.jpg',
+      '/images/golf_stay_play_resort.jpg',
+      '/images/dalat.jpg'
     ],
     galleryImages: [
-      '/images/dalat_spring_lake_1787099173538.jpg',
-      '/images/golf_central_bana_hills.jpg'
+      '/images/golf_dalat_palace_real.jpg',
+      '/images/golf_pine_lake.jpg',
+      '/images/golf_stay_play_resort.jpg',
+      '/images/dalat.jpg'
     ],
     rating: 4.9,
     reviewCount: 71,
@@ -1481,14 +1497,18 @@ export const GOLF_PRODUCTS: Product[] = [
     priceVND: 7900000,
     priceKRW: vndToKrw(7900000), // 462,000원
     duration: '2박 3일 (36홀 · Stay & Play)',
-    imageUrl: '/images/dalat_spring_lake_1787099173538.jpg',
+    imageUrl: '/images/golf_pine_lake.jpg',
     additionalImages: [
-      '/images/dalat_spring_lake_1787099173538.jpg',
-      '/images/golf_stay_play_resort.jpg'
+      '/images/golf_pine_lake.jpg',
+      '/images/golf_dalat_palace_real.jpg',
+      '/images/golf_stay_play_resort.jpg',
+      '/images/dalat_flower_garden.jpg'
     ],
     galleryImages: [
-      '/images/dalat_spring_lake_1787099173538.jpg',
-      '/images/golf_stay_play_resort.jpg'
+      '/images/golf_pine_lake.jpg',
+      '/images/golf_dalat_palace_real.jpg',
+      '/images/golf_stay_play_resort.jpg',
+      '/images/dalat_flower_garden.jpg'
     ],
     rating: 4.9,
     reviewCount: 59,

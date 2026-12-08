@@ -52,11 +52,30 @@ function cleanAloText(str?: string): string {
     .replace(/  +/g, ' ');
 }
 
+const INITIAL_PRODUCTS_BY_ID = new Map<string, Product>(
+  Array.isArray(INITIAL_PRODUCTS) ? INITIAL_PRODUCTS.map(p => [p.id, p]) : []
+);
+
+function isLegacyOrMismatchedImageUrl(url?: string, category?: string): boolean {
+  if (!url || typeof url !== 'string') return true;
+  const trimmed = url.trim();
+  if (!trimmed || trimmed === 'VILLA_PHOTO_DATA' || trimmed === 'TEST_IMG') return true;
+  if (trimmed.includes('images.unsplash.com')) return true;
+  if (category === '골프투어' && (trimmed.includes('ninhbinh_trangan') || trimmed.includes('dalat_spring_lake'))) {
+    return true;
+  }
+  return false;
+}
+
 function sanitizeProduct(p: Product): Product {
   if (!p) return p;
+  const seed = p.id ? INITIAL_PRODUCTS_BY_ID.get(p.id) : undefined;
   const img = p.imageUrl || '';
-  const cleanSubs = (p.additionalImages || []).filter(sub => Boolean(sub) && sub !== 'VILLA_PHOTO_DATA' && sub !== 'TEST_IMG');
-  const cleanMain = (img === 'VILLA_PHOTO_DATA' || img === 'TEST_IMG') ? '' : img;
+  const cleanSubs = (p.additionalImages || []).filter(sub => !isLegacyOrMismatchedImageUrl(sub, p.category));
+  const cleanMain = isLegacyOrMismatchedImageUrl(img, p.category)
+    ? (seed?.imageUrl || cleanSubs[0] || '')
+    : img;
+  const finalSubs = cleanSubs.length > 0 ? cleanSubs : (seed?.additionalImages || []);
 
   return {
     ...p,
@@ -67,7 +86,8 @@ function sanitizeProduct(p: Product): Product {
     tags: Array.isArray(p.tags) ? p.tags.map(t => cleanAloText(t)) : p.tags,
     highlights: Array.isArray(p.highlights) ? p.highlights.map(h => cleanAloText(h)) : p.highlights,
     imageUrl: cleanMain,
-    additionalImages: cleanSubs
+    additionalImages: finalSubs,
+    galleryImages: finalSubs
   };
 }
 
@@ -94,13 +114,15 @@ function loadStoredProducts(): Product[] {
     if (p && p.id) {
       const existing = map.get(p.id);
       if (existing) {
-        // If fileList has dummy images and seed has rich images, keep seed images
-        const isDummy = !p.imageUrl || p.imageUrl === 'TEST_IMG' || p.imageUrl === 'VILLA_PHOTO_DATA';
-        if (isDummy && existing.imageUrl) {
+        // If fileList has dummy/legacy images and seed has rich verified images, keep seed images
+        const needsSeedPhoto = isLegacyOrMismatchedImageUrl(p.imageUrl, p.category);
+        if (needsSeedPhoto && existing.imageUrl) {
           map.set(p.id, {
+            ...existing,
             ...p,
             imageUrl: existing.imageUrl,
-            additionalImages: (p.additionalImages && p.additionalImages.length > 0) ? p.additionalImages : existing.additionalImages
+            additionalImages: (p.additionalImages && p.additionalImages.length > 0) ? p.additionalImages : existing.additionalImages,
+            galleryImages: (p.additionalImages && p.additionalImages.length > 0) ? p.additionalImages : existing.galleryImages
           });
         } else {
           const mergedProd = { ...existing, ...p } as Product & { costBreakdown?: unknown };
