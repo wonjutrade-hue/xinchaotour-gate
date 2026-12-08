@@ -1008,15 +1008,6 @@ export default function App() {
           />
         )}
 
-        {/* Live Flight Information Tracker (Google Search Grounding) */}
-        {currentPage === 'home' && (
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 w-full">
-            <LiveFlightsWidget
-              onOpenConsultationWithFlight={handleOpenConsultationWithFlight}
-            />
-          </div>
-        )}
-
         {/* Category Nav & Regional Filter */}
         <CategoryNav
           activeCategory={activeCategory}
@@ -1654,16 +1645,7 @@ export default function App() {
         onSearchChange={setSearchTerm}
         exchangeRates={exchangeRates}
         onOpenRateCalculator={() => setIsRateModalOpen(true)}
-        onOpenFlights={() => {
-          if (currentPage === 'home') {
-            const el = document.getElementById('live-flights');
-            if (el) {
-              el.scrollIntoView({ behavior: 'smooth' });
-              return;
-            }
-          }
-          setIsFlightsModalOpen(true);
-        }}
+        onOpenFlights={() => setIsFlightsModalOpen(true)}
       />
 
       {/* Main Page Body */}
