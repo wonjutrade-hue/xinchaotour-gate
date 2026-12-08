@@ -53,9 +53,19 @@ import { getDisplayProductImage, isLegacyOrMismatchedUrl } from './lib/imageFall
 import { trackVisitorEvent } from './lib/analytics';
 
 const PRODUCTS_CACHE_KEY = 'xinchao_products_cache_master_v12';
-const CURRENT_CATALOG_REVISION = '2026_12_08_authentic_vietnam_photos_v4';
+const CURRENT_CATALOG_REVISION = '2026_12_08_korean_night_flight_v5';
 const REVISION_KEY = 'xinchao_catalog_revision_applied';
 const INITIAL_PRODUCTS_BY_ID = new Map<string, Product>(INITIAL_PRODUCTS.map(p => [p.id, p]));
+
+function isLegacyDaytimeItinerary(p?: Product): boolean {
+  if (!p || !p.id || !INITIAL_PRODUCTS_BY_ID.has(p.id)) return false;
+  if (!Array.isArray(p.itinerary) || p.itinerary.length === 0) return true;
+  const d1Title = p.itinerary[0]?.title || '';
+  const hasKoreanNightFlightD1 = ['저녁 출발', '심야', '늦은 밤', '야간'].some(k => d1Title.includes(k));
+  if (!hasKoreanNightFlightD1) return true;
+  if (p.itinerary.some(d => !d.meal)) return true;
+  return false;
+}
 
 function cleanAloText(str?: string): string {
   if (!str || typeof str !== 'string') return str || '';
@@ -98,20 +108,37 @@ function mergeProductsPreservingLocal(localList: Product[], incomingList: Produc
   // Process incoming from server
   incomingList.forEach(serverProd => {
     if (!serverProd || !serverProd.id) return;
-    let localProd = localMap.get(serverProd.id);
-    if (!localProd) {
+    const rawLocalProd = localMap.get(serverProd.id);
+    if (!rawLocalProd) {
       mergedMap.set(serverProd.id, serverProd);
       return;
     }
+
+    const seedProd = INITIAL_PRODUCTS_BY_ID.get(serverProd.id);
+    const localHasLegacySchedule = Boolean(seedProd && isLegacyDaytimeItinerary(rawLocalProd));
+    const localProd: Product = localHasLegacySchedule && seedProd
+      ? {
+          ...rawLocalProd,
+          title: seedProd.title,
+          subTitle: seedProd.subTitle,
+          duration: seedProd.duration,
+          description: seedProd.description,
+          itinerary: seedProd.itinerary,
+          highlights: seedProd.highlights,
+          included: seedProd.included,
+          departureCities: seedProd.departureCities,
+          updatedAt: seedProd.updatedAt
+        }
+      : rawLocalProd;
 
     const serverTime = serverProd.updatedAt ? new Date(serverProd.updatedAt).getTime() : (serverProd.createdAt ? new Date(serverProd.createdAt).getTime() : 0);
     const localTime = localProd.updatedAt ? new Date(localProd.updatedAt).getTime() : (localProd.createdAt ? new Date(localProd.createdAt).getTime() : 0);
 
     const isLocalDummy = isDummyImage(localProd.imageUrl);
     const isServerDummy = isDummyImage(serverProd.imageUrl);
-    const seedProd = INITIAL_PRODUCTS_BY_ID.get(serverProd.id);
     const serverHasStalePhoto = isLegacyOrMismatchedUrl(serverProd.imageUrl, serverProd.category);
     const localHasStalePhoto = isLegacyOrMismatchedUrl(localProd.imageUrl, localProd.category);
+    const serverHasLegacySchedule = Boolean(seedProd && isLegacyDaytimeItinerary(serverProd));
 
     // Detect true user customizations
     const localHasDifferentImage = Boolean(localProd.imageUrl && localProd.imageUrl !== serverProd.imageUrl && !isLocalDummy && !localHasStalePhoto);
@@ -144,10 +171,10 @@ function mergeProductsPreservingLocal(localList: Product[], incomingList: Produc
       }
       localWasNewer = true;
     } else {
-      // Server is newer; upgrade stale Unsplash / mismatched golf photos or missing price from authoritative seed/local
+      // Server is newer; upgrade stale photos, missing price, or legacy daytime itinerary from authoritative seed/local
       const needsPriceRestore = (!serverProd.priceKRW || serverProd.priceKRW <= 0) && localProd.priceKRW > 0;
       const needsPhotoUpgrade = (isServerDummy || serverHasStalePhoto) && Boolean(preferredSeedOrLocalImg && !isLegacyOrMismatchedUrl(preferredSeedOrLocalImg, serverProd.category));
-      if (needsPhotoUpgrade || needsPriceRestore) {
+      if (needsPhotoUpgrade || needsPriceRestore || serverHasLegacySchedule) {
         mergedMap.set(serverProd.id, {
           ...serverProd,
           ...(needsPhotoUpgrade
@@ -161,6 +188,19 @@ function mergeProductsPreservingLocal(localList: Product[], incomingList: Produc
             ? {
                 priceKRW: localProd.priceKRW,
                 priceVND: localProd.priceVND || 0
+              }
+            : {}),
+          ...(serverHasLegacySchedule && seedProd
+            ? {
+                title: seedProd.title,
+                subTitle: seedProd.subTitle,
+                duration: seedProd.duration,
+                description: seedProd.description,
+                itinerary: seedProd.itinerary,
+                highlights: seedProd.highlights,
+                included: seedProd.included,
+                departureCities: seedProd.departureCities,
+                updatedAt: seedProd.updatedAt
               }
             : {})
         });
@@ -240,8 +280,22 @@ function cleanPlaceholderUrls(prodList: Product[]): Product[] {
       }
 
       const sanitized = sanitizeAloFields(p);
+      const needsScheduleUpgrade = Boolean(seedProd && isLegacyDaytimeItinerary(sanitized));
       return {
         ...sanitized,
+        ...(needsScheduleUpgrade && seedProd
+          ? {
+              title: seedProd.title,
+              subTitle: seedProd.subTitle,
+              duration: seedProd.duration,
+              description: seedProd.description,
+              itinerary: seedProd.itinerary,
+              highlights: seedProd.highlights,
+              included: seedProd.included,
+              departureCities: seedProd.departureCities,
+              updatedAt: seedProd.updatedAt
+            }
+          : {}),
         category: (isTour ? '자유여행' : sanitized.category) as Category,
         priceKRW: krw,
         priceVND: vnd,

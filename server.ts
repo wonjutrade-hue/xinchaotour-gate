@@ -56,6 +56,16 @@ const INITIAL_PRODUCTS_BY_ID = new Map<string, Product>(
   Array.isArray(INITIAL_PRODUCTS) ? INITIAL_PRODUCTS.map(p => [p.id, p]) : []
 );
 
+function isLegacyDaytimeItinerary(p?: Product): boolean {
+  if (!p || !p.id || !INITIAL_PRODUCTS_BY_ID.has(p.id)) return false;
+  if (!Array.isArray(p.itinerary) || p.itinerary.length === 0) return true;
+  const d1Title = p.itinerary[0]?.title || '';
+  const hasKoreanNightFlightD1 = ['저녁 출발', '심야', '늦은 밤', '야간'].some(k => d1Title.includes(k));
+  if (!hasKoreanNightFlightD1) return true;
+  if (p.itinerary.some(d => !d.meal)) return true;
+  return false;
+}
+
 function isLegacyOrMismatchedImageUrl(url?: string, category?: string): boolean {
   if (!url || typeof url !== 'string') return true;
   const trimmed = url.trim();
@@ -76,15 +86,30 @@ function sanitizeProduct(p: Product): Product {
     ? (seed?.imageUrl || cleanSubs[0] || '')
     : img;
   const finalSubs = cleanSubs.length > 0 ? cleanSubs : (seed?.additionalImages || []);
+  const needsScheduleUpgrade = Boolean(seed && isLegacyDaytimeItinerary(p));
 
   return {
     ...p,
-    title: cleanAloText(p.title),
-    subTitle: p.subTitle ? cleanAloText(p.subTitle) : p.subTitle,
-    description: cleanAloText(p.description),
+    ...(needsScheduleUpgrade && seed
+      ? {
+          title: seed.title,
+          subTitle: seed.subTitle,
+          duration: seed.duration,
+          description: seed.description,
+          itinerary: seed.itinerary,
+          highlights: seed.highlights,
+          included: seed.included,
+          departureCities: seed.departureCities,
+          updatedAt: seed.updatedAt
+        }
+      : {
+          title: cleanAloText(p.title),
+          subTitle: p.subTitle ? cleanAloText(p.subTitle) : p.subTitle,
+          description: cleanAloText(p.description),
+          highlights: Array.isArray(p.highlights) ? p.highlights.map(h => cleanAloText(h)) : p.highlights
+        }),
     travelTheme: p.travelTheme ? cleanAloText(p.travelTheme) : p.travelTheme,
     tags: Array.isArray(p.tags) ? p.tags.map(t => cleanAloText(t)) : p.tags,
-    highlights: Array.isArray(p.highlights) ? p.highlights.map(h => cleanAloText(h)) : p.highlights,
     imageUrl: cleanMain,
     additionalImages: finalSubs,
     galleryImages: finalSubs
