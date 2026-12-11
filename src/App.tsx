@@ -1088,8 +1088,23 @@ export default function App() {
           subFilter={subFilter}
           sortBy={sortBy}
           onSelectCategory={setActiveCategory}
-          onSelectRegion={setActiveRegion}
-          onSelectCity={setActiveCity}
+          onSelectRegion={(reg) => {
+            setActiveRegion(reg);
+            setActiveCity('전체');
+            if (reg !== '전체') {
+              setTimeout(() => {
+                document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }, 60);
+            }
+          }}
+          onSelectCity={(city) => {
+            setActiveCity(city);
+            if (city !== '전체') {
+              setTimeout(() => {
+                document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }, 60);
+            }
+          }}
           onSelectSubFilter={setSubFilter}
           onSortChange={setSortBy}
           totalProductsCount={filteredProducts.length}
@@ -1204,255 +1219,72 @@ export default function App() {
           </section>
         )}
 
-        {/* Vietnam Full Destination Encyclopedia Section (From Fansipan & Ban Gioc to Phu Quoc) */}
-        {currentPage === 'home' && (
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 w-full">
-            <div className="bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white border border-teal-500/30 shadow-xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
-              <div className="relative z-10 space-y-6">
-                
-                {/* Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <span className="px-3 py-1 bg-emerald-500/20 text-emerald-300 font-extrabold text-xs rounded-full inline-block border border-emerald-500/30">
-                      🗺️ Vietnam All Destinations Guide
-                    </span>
-                    <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-white mt-1.5 tracking-tight">
-                      베트남 전역 대표 관광지 도감 (판시판·하장·반족폭포 ~ 푸꾸옥)
-                    </h3>
-                    <p className="text-xs sm:text-sm text-teal-200/90 font-medium mt-1">
-                      베트남 전문 여행가가 엄선한 북부 대자연부터 남부 청정 휴양섬까지 베트남 10대 핵심 명소
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => handleNavigate('travel_info')}
-                      className="text-xs font-black bg-white/10 hover:bg-white/20 text-white px-3.5 py-2 rounded-xl border border-white/20 backdrop-blur-md transition-all cursor-pointer flex items-center gap-1.5"
-                    >
-                      <BookOpen className="w-3.5 h-3.5 text-amber-300" />
-                      <span>여행 가이드 백과</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* 14 Representative Destination Cards Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3 sm:gap-3.5">
-                  {[
-                    {
-                      name: '사파 (Sapa)',
-                      spot: '판시판 3,143m',
-                      zone: '북부',
-                      zoneBg: 'bg-sky-500/30 text-sky-200 border-sky-400/40',
-                      desc: '인도차이나의 지붕 & 깟깟마을 다랑이논',
-                      tag: '🏔️ 구름바다',
-                      filterRegion: '북부' as Region,
-                      filterCategory: '자유여행' as Category
-                    },
-                    {
-                      name: '하장 (Ha Giang)',
-                      spot: '마피렝 협곡',
-                      zone: '북부',
-                      zoneBg: 'bg-sky-500/30 text-sky-200 border-sky-400/40',
-                      desc: '베트남 4대 고개 & 옥빛 뇨꿰강 보트투어',
-                      tag: '🏞️ 대협곡',
-                      filterRegion: '북부' as Region,
-                      filterCategory: '자유여행' as Category
-                    },
-                    {
-                      name: '까오방 (Cao Bang)',
-                      spot: '반족 폭포',
-                      zone: '북부',
-                      zoneBg: 'bg-sky-500/30 text-sky-200 border-sky-400/40',
-                      desc: '아시아 최대 3단 웅장한 국경 폭포 뗏목',
-                      tag: '🌊 국경폭포',
-                      filterRegion: '북부' as Region,
-                      filterCategory: '자유여행' as Category
-                    },
-                    {
-                      name: '닌빈 (Ninh Binh)',
-                      spot: '짱안 & 땀꼭',
-                      zone: '북부',
-                      zoneBg: 'bg-sky-500/30 text-sky-200 border-sky-400/40',
-                      desc: '육지의 하롱베이 유네스코 나룻배 비경',
-                      tag: '🚣 동굴유람',
-                      filterRegion: '북부' as Region,
-                      filterCategory: '자유여행' as Category
-                    },
-                    {
-                      name: '하롱베이 (Ha Long)',
-                      spot: '5성 럭셔리 크루즈',
-                      zone: '북부',
-                      zoneBg: 'bg-sky-500/30 text-sky-200 border-sky-400/40',
-                      desc: '3천여 개 기암괴석 품은 세계자연유산',
-                      tag: '🚢 5성크루즈',
-                      filterRegion: '북부' as Region,
-                      filterCategory: '자유여행' as Category
-                    },
-                    {
-                      name: '다낭 (Da Nang)',
-                      spot: '바나힐 & 골든브릿지',
-                      zone: '중부',
-                      zoneBg: 'bg-emerald-500/30 text-emerald-200 border-emerald-400/40',
-                      desc: '해발 1,487m 천공의 손 & 미케비치 휴양',
-                      tag: '✨ 자유1위',
-                      filterRegion: '중부' as Region,
-                      filterCategory: '자유여행' as Category
-                    },
-                    {
-                      name: '호이안 (Hoi An)',
-                      spot: '유네스코 올드타운',
-                      zone: '중부',
-                      zoneBg: 'bg-emerald-500/30 text-emerald-200 border-emerald-400/40',
-                      desc: '오색 홍등 야경 & 투본강 소원배 힐링',
-                      tag: '🏮 천년고도',
-                      filterRegion: '중부' as Region,
-                      filterCategory: '자유여행' as Category
-                    },
-                    {
-                      name: '달랏 (Da Lat)',
-                      spot: '봄의 고원 & 호수',
-                      zone: '남중부',
-                      zoneBg: 'bg-teal-500/30 text-teal-200 border-teal-400/40',
-                      desc: '쓰엉흐엉 호수 & 다딴라 알파인코스터',
-                      tag: '🌸 봄의도시',
-                      filterRegion: '남중부' as Region,
-                      filterCategory: '자유여행' as Category
-                    },
-                    {
-                      name: '나트랑 (Nha Trang)',
-                      spot: '에메랄드 비치 & 스파',
-                      zone: '남중부',
-                      zoneBg: 'bg-teal-500/30 text-teal-200 border-teal-400/40',
-                      desc: '300일 햇살의 나폴리 & 머드온천 힐링',
-                      tag: '🏖️ 청정호핑',
-                      filterRegion: '남중부' as Region,
-                      filterCategory: '자유여행' as Category
-                    },
-                    {
-                      name: '무이네 (Mui Ne)',
-                      spot: '화이트 샌드듄 사막',
-                      zone: '남부',
-                      zoneBg: 'bg-amber-500/30 text-amber-200 border-amber-400/40',
-                      desc: '황금빛 사막 일출 지프 사파리 & 요정샘',
-                      tag: '🏜️ 사막지프',
-                      filterRegion: '남부' as Region,
-                      filterCategory: '자유여행' as Category
-                    },
-                    {
-                      name: '푸꾸옥 (Phu Quoc)',
-                      spot: '해상케이블카 & 선셋',
-                      zone: '남부',
-                      zoneBg: 'bg-amber-500/30 text-amber-200 border-amber-400/40',
-                      desc: '세계 최장 7,899m 케이블카 & 사오비치',
-                      tag: '🌅 선셋휴양',
-                      filterRegion: '남부' as Region,
-                      filterCategory: '자유여행' as Category
-                    },
-                    {
-                      name: '명문 골프 (Golf)',
-                      spot: '북부·중부·남부 15대 CC & 스테이&플레이',
-                      zone: '골프',
-                      zoneBg: 'bg-amber-500/30 text-amber-200 border-amber-400/40',
-                      desc: '스카이레이크·호이아나·더블러프스 원화 환산가',
-                      tag: '⛳ 1인1캐디',
-                      filterRegion: '전체' as Region,
-                      filterCategory: '골프투어' as Category
-                    },
-                    {
-                      name: '해변 풀빌라 (Beach)',
-                      spot: '오션프론트 독채 수영장',
-                      zone: '풀빌라',
-                      zoneBg: 'bg-teal-500/30 text-teal-200 border-teal-400/40',
-                      desc: '미케비치 바로 앞 인피니티 프라이빗 풀',
-                      tag: '🌊 오션뷰',
-                      filterRegion: '중부' as Region,
-                      filterCategory: '풀빌라' as Category
-                    },
-                    {
-                      name: '도심 풀빌라 (City)',
-                      spot: '시크릿 가든 독채 힐링',
-                      zone: '풀빌라',
-                      zoneBg: 'bg-emerald-500/30 text-emerald-200 border-emerald-400/40',
-                      desc: '시내 중심가 위치 & 야간 조명 수영장',
-                      tag: '🏰 프라이빗',
-                      filterRegion: '중부' as Region,
-                      filterCategory: '풀빌라' as Category
-                    },
-                  ].map((dest, i) => (
-                    <button
-                      key={i}
-                      onClick={() => {
-                        setActiveRegion(dest.filterRegion);
-                        setActiveCategory(dest.filterCategory);
-                        const el = document.getElementById('products-section');
-                        el?.scrollIntoView({ behavior: 'smooth' });
-                      }}
-                      className="bg-white/10 hover:bg-white/20 border border-white/15 hover:border-teal-400/60 p-3 rounded-2xl text-left transition-all group cursor-pointer backdrop-blur-xs flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-1 mb-1.5">
-                          <span className={`px-2 py-0.5 rounded-full text-[9px] font-black border ${dest.zoneBg}`}>
-                            {dest.zone}
-                          </span>
-                          <span className="text-[10px] text-amber-300 font-extrabold">{dest.tag}</span>
-                        </div>
-                        <h4 className="font-black text-white text-xs group-hover:text-teal-300 transition-colors leading-tight">
-                          {dest.name}
-                        </h4>
-                        <p className="text-[11px] font-bold text-amber-200 mt-0.5 leading-tight">
-                          {dest.spot}
-                        </p>
-                        <p className="text-[10px] text-slate-300 mt-1 line-clamp-2 leading-snug">
-                          {dest.desc}
-                        </p>
-                      </div>
-                      <div className="mt-2.5 pt-1.5 border-t border-white/10 flex items-center justify-between text-[10px] text-teal-300 font-black group-hover:translate-x-0.5 transition-transform">
-                        <span>상품 보기</span>
-                        <ArrowRight className="w-2.5 h-2.5" />
-                      </div>
-                    </button>
-                  ))}
-                </div>
-
-              </div>
-            </div>
-          </section>
-        )}
-
         {/* Products Grid */}
-        <main id="products-section" className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-12">
+        <main id="products-section" className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-12 scroll-mt-28">
           {/* Header / Section Title */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-teal-100 pb-4">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-                <Palmtree className="w-6 h-6 text-teal-600" />
-                <span>
-                  {activeCategory === '전체' ? '베트남 종합 추천 상품' : activeCategory}
-                  {activeRegion !== '전체' && ` (${activeRegion} 권역)`}
-                  {activeCity !== '전체' && ` - ${activeCity}`}
-                </span>
-              </h2>
-              <p className="text-xs font-bold text-teal-800 mt-0.5">
-                {activeCategory === '골프투어'
-                  ? '베트남 북부·중부·남부 핵심 명문 골프장 15곳 & 리조트 스테이 앤 플레이 패키지 (현지 VND 요금 원화 환산)'
-                  : '엄선된 베트남 단독 전용 차량 및 100% 한국어 전문 가이드 결합 상품'}
-              </p>
+          <div className="space-y-3 border-b border-teal-100 pb-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+                  <Palmtree className="w-6 h-6 text-teal-600" />
+                  <span>
+                    {activeCategory === '전체' ? '베트남 종합 추천 상품' : activeCategory}
+                    {activeRegion !== '전체' && ` (${activeRegion} 권역)`}
+                    {activeCity !== '전체' && ` - ${activeCity}`}
+                  </span>
+                </h2>
+                <p className="text-xs font-bold text-teal-800 mt-0.5">
+                  {activeCategory === '골프투어'
+                    ? '베트남 북부·중부·남부 핵심 명문 골프장 15곳 & 리조트 스테이 앤 플레이 패키지 (현지 VND 요금 원화 환산)'
+                    : '엄선된 베트남 단독 전용 차량 및 100% 한국어 전문 가이드 결합 상품'}
+                </p>
+              </div>
+
+              {(activeCategory !== '전체' || activeRegion !== '전체' || activeCity !== '전체' || searchTerm || golfSubFilter !== 'all') && (
+                <button
+                  onClick={() => {
+                    setActiveCategory('전체');
+                    setActiveRegion('전체');
+                    setActiveCity('전체');
+                    setGolfSubFilter('all');
+                    setSearchTerm('');
+                  }}
+                  className="text-xs font-black text-teal-800 hover:text-teal-950 bg-teal-50 hover:bg-teal-100 border border-teal-200 px-3.5 py-1.5 rounded-xl self-start sm:self-auto transition-all cursor-pointer shadow-2xs"
+                >
+                  🔄 전체 목록 보기
+                </button>
+              )}
             </div>
 
-            {(activeCategory !== '전체' || activeRegion !== '전체' || activeCity !== '전체' || searchTerm || golfSubFilter !== 'all') && (
-              <button
-                onClick={() => {
-                  setActiveCategory('전체');
-                  setActiveRegion('전체');
-                  setActiveCity('전체');
-                  setGolfSubFilter('all');
-                  setSearchTerm('');
-                }}
-                className="text-xs font-black text-teal-800 hover:text-teal-950 bg-teal-50 hover:bg-teal-100 border border-teal-200 px-3.5 py-1.5 rounded-xl self-start sm:self-auto transition-all cursor-pointer shadow-2xs"
-              >
-                🔄 전체 목록 보기
-              </button>
+            {activeRegion !== '전체' && activeCategory !== '골프투어' && REGION_CITIES[activeRegion] && (
+              <div className="flex items-center gap-1.5 flex-wrap pt-1 text-xs">
+                <span className="text-teal-700 font-black mr-1 shrink-0">📍 {activeRegion} 도시 바로가기:</span>
+                <button
+                  type="button"
+                  onClick={() => setActiveCity('전체')}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-black whitespace-nowrap transition cursor-pointer ${
+                    activeCity === '전체'
+                      ? 'bg-slate-900 text-white'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }`}
+                >
+                  {activeRegion} 전체
+                </button>
+                {REGION_CITIES[activeRegion].map((city) => (
+                  <button
+                    key={city}
+                    type="button"
+                    onClick={() => setActiveCity(city)}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-black whitespace-nowrap transition cursor-pointer ${
+                      activeCity === city
+                        ? 'bg-teal-600 text-white shadow-2xs'
+                        : 'bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-700'
+                    }`}
+                  >
+                    {city}
+                  </button>
+                ))}
+              </div>
             )}
           </div>
 
@@ -1596,6 +1428,238 @@ export default function App() {
                 />
               ))}
             </div>
+          )}
+
+          {/* Vietnam Full Destination Encyclopedia Section (Relocated below Product Grid) */}
+          {currentPage === 'home' && (
+            <section id="destination-guide-section" className="w-full">
+              <div className="bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white border border-teal-500/30 shadow-xl relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
+                <div className="relative z-10 space-y-6">
+
+                  {/* Header */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <span className="px-3 py-1 bg-emerald-500/20 text-emerald-300 font-extrabold text-xs rounded-full inline-block border border-emerald-500/30">
+                        🗺️ Vietnam All Destinations Guide
+                      </span>
+                      <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-white mt-1.5 tracking-tight">
+                        베트남 전역 대표 관광지 도감 (판시판·하장·반족폭포 ~ 푸꾸옥)
+                      </h3>
+                      <p className="text-xs sm:text-sm text-teal-200/90 font-medium mt-1">
+                        베트남 전문 여행가가 엄선한 북부 대자연부터 남부 청정 휴양섬까지 베트남 핵심 명소
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => handleNavigate('travel_info')}
+                        className="text-xs font-black bg-white/10 hover:bg-white/20 text-white px-3.5 py-2 rounded-xl border border-white/20 backdrop-blur-md transition-all cursor-pointer flex items-center gap-1.5"
+                      >
+                        <BookOpen className="w-3.5 h-3.5 text-amber-300" />
+                        <span>여행 가이드 백과</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* 14 Representative Destination Cards Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3 sm:gap-3.5">
+                    {[
+                      {
+                        name: '사파 (Sapa)',
+                        spot: '판시판 3,143m',
+                        zone: '북부',
+                        zoneBg: 'bg-sky-500/30 text-sky-200 border-sky-400/40',
+                        desc: '인도차이나의 지붕 & 깟깟마을 다랑이논',
+                        tag: '🏔️ 구름바다',
+                        filterRegion: '북부' as Region,
+                        filterCity: '사파' as City,
+                        filterCategory: '자유여행' as Category
+                      },
+                      {
+                        name: '하장 (Ha Giang)',
+                        spot: '마피렝 협곡',
+                        zone: '북부',
+                        zoneBg: 'bg-sky-500/30 text-sky-200 border-sky-400/40',
+                        desc: '베트남 4대 고개 & 옥빛 뇨꿰강 보트투어',
+                        tag: '🏞️ 대협곡',
+                        filterRegion: '북부' as Region,
+                        filterCity: '하장' as City,
+                        filterCategory: '자유여행' as Category
+                      },
+                      {
+                        name: '까오방 (Cao Bang)',
+                        spot: '반족 폭포',
+                        zone: '북부',
+                        zoneBg: 'bg-sky-500/30 text-sky-200 border-sky-400/40',
+                        desc: '아시아 최대 3단 웅장한 국경 폭포 뗏목',
+                        tag: '🌊 국경폭포',
+                        filterRegion: '북부' as Region,
+                        filterCity: '전체' as City,
+                        filterCategory: '자유여행' as Category
+                      },
+                      {
+                        name: '닌빈 (Ninh Binh)',
+                        spot: '짱안 & 땀꼭',
+                        zone: '북부',
+                        zoneBg: 'bg-sky-500/30 text-sky-200 border-sky-400/40',
+                        desc: '육지의 하롱베이 유네스코 나룻배 비경',
+                        tag: '🚣 동굴유람',
+                        filterRegion: '북부' as Region,
+                        filterCity: '닌빈' as City,
+                        filterCategory: '자유여행' as Category
+                      },
+                      {
+                        name: '하롱베이 (Ha Long)',
+                        spot: '5성 럭셔리 크루즈',
+                        zone: '북부',
+                        zoneBg: 'bg-sky-500/30 text-sky-200 border-sky-400/40',
+                        desc: '3천여 개 기암괴석 품은 세계자연유산',
+                        tag: '🚢 5성크루즈',
+                        filterRegion: '북부' as Region,
+                        filterCity: '하롱베이' as City,
+                        filterCategory: '자유여행' as Category
+                      },
+                      {
+                        name: '다낭 (Da Nang)',
+                        spot: '바나힐 & 골든브릿지',
+                        zone: '중부',
+                        zoneBg: 'bg-emerald-500/30 text-emerald-200 border-emerald-400/40',
+                        desc: '해발 1,487m 천공의 손 & 미케비치 휴양',
+                        tag: '✨ 자유1위',
+                        filterRegion: '중부' as Region,
+                        filterCity: '다낭' as City,
+                        filterCategory: '자유여행' as Category
+                      },
+                      {
+                        name: '호이안 (Hoi An)',
+                        spot: '유네스코 올드타운',
+                        zone: '중부',
+                        zoneBg: 'bg-emerald-500/30 text-emerald-200 border-emerald-400/40',
+                        desc: '오색 홍등 야경 & 투본강 소원배 힐링',
+                        tag: '🏮 천년고도',
+                        filterRegion: '중부' as Region,
+                        filterCity: '호이안' as City,
+                        filterCategory: '자유여행' as Category
+                      },
+                      {
+                        name: '달랏 (Da Lat)',
+                        spot: '봄의 고원 & 호수',
+                        zone: '남부',
+                        zoneBg: 'bg-teal-500/30 text-teal-200 border-teal-400/40',
+                        desc: '쓰엉흐엉 호수 & 다딴라 알파인코스터',
+                        tag: '🌸 봄의도시',
+                        filterRegion: '남부' as Region,
+                        filterCity: '달랏' as City,
+                        filterCategory: '자유여행' as Category
+                      },
+                      {
+                        name: '나트랑 (Nha Trang)',
+                        spot: '에메랄드 비치 & 스파',
+                        zone: '남부',
+                        zoneBg: 'bg-teal-500/30 text-teal-200 border-teal-400/40',
+                        desc: '300일 햇살의 나폴리 & 머드온천 힐링',
+                        tag: '🏖️ 청정호핑',
+                        filterRegion: '남부' as Region,
+                        filterCity: '나트랑' as City,
+                        filterCategory: '자유여행' as Category
+                      },
+                      {
+                        name: '무이네 (Mui Ne)',
+                        spot: '화이트 샌드듄 사막',
+                        zone: '남부',
+                        zoneBg: 'bg-amber-500/30 text-amber-200 border-amber-400/40',
+                        desc: '황금빛 사막 일출 지프 사파리 & 요정샘',
+                        tag: '🏜️ 사막지프',
+                        filterRegion: '남부' as Region,
+                        filterCity: '무이네' as City,
+                        filterCategory: '자유여행' as Category
+                      },
+                      {
+                        name: '푸꾸옥 (Phu Quoc)',
+                        spot: '해상케이블카 & 선셋',
+                        zone: '남부',
+                        zoneBg: 'bg-amber-500/30 text-amber-200 border-amber-400/40',
+                        desc: '세계 최장 7,899m 케이블카 & 사오비치',
+                        tag: '🌅 선셋휴양',
+                        filterRegion: '남부' as Region,
+                        filterCity: '푸꾸옥' as City,
+                        filterCategory: '자유여행' as Category
+                      },
+                      {
+                        name: '명문 골프 (Golf)',
+                        spot: '북부·중부·남부 15대 CC & 스테이&플레이',
+                        zone: '골프',
+                        zoneBg: 'bg-amber-500/30 text-amber-200 border-amber-400/40',
+                        desc: '스카이레이크·호이아나·더블러프스 원화 환산가',
+                        tag: '⛳ 1인1캐디',
+                        filterRegion: '전체' as Region,
+                        filterCity: '전체' as City,
+                        filterCategory: '골프투어' as Category
+                      },
+                      {
+                        name: '해변 풀빌라 (Beach)',
+                        spot: '오션프론트 독채 수영장',
+                        zone: '풀빌라',
+                        zoneBg: 'bg-teal-500/30 text-teal-200 border-teal-400/40',
+                        desc: '미케비치 바로 앞 인피니티 프라이빗 풀',
+                        tag: '🌊 오션뷰',
+                        filterRegion: '중부' as Region,
+                        filterCity: '전체' as City,
+                        filterCategory: '풀빌라' as Category
+                      },
+                      {
+                        name: '도심 풀빌라 (City)',
+                        spot: '시크릿 가든 독채 힐링',
+                        zone: '풀빌라',
+                        zoneBg: 'bg-emerald-500/30 text-emerald-200 border-emerald-400/40',
+                        desc: '시내 중심가 위치 & 야간 조명 수영장',
+                        tag: '🏰 프라이빗',
+                        filterRegion: '중부' as Region,
+                        filterCity: '전체' as City,
+                        filterCategory: '풀빌라' as Category
+                      },
+                    ].map((dest, i) => (
+                      <button
+                        key={i}
+                        onClick={() => {
+                          setActiveRegion(dest.filterRegion);
+                          setActiveCity(dest.filterCity);
+                          setActiveCategory(dest.filterCategory);
+                          setTimeout(() => {
+                            document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                          }, 60);
+                        }}
+                        className="bg-white/10 hover:bg-white/20 border border-white/15 hover:border-teal-400/60 p-3 rounded-2xl text-left transition-all group cursor-pointer backdrop-blur-xs flex flex-col justify-between"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-1 mb-1.5">
+                            <span className={`px-2 py-0.5 rounded-full text-[9px] font-black border ${dest.zoneBg}`}>
+                              {dest.zone}
+                            </span>
+                            <span className="text-[10px] text-amber-300 font-extrabold">{dest.tag}</span>
+                          </div>
+                          <h4 className="font-black text-white text-xs group-hover:text-teal-300 transition-colors leading-tight">
+                            {dest.name}
+                          </h4>
+                          <p className="text-[11px] font-bold text-amber-200 mt-0.5 leading-tight">
+                            {dest.spot}
+                          </p>
+                          <p className="text-[10px] text-slate-300 mt-1 line-clamp-2 leading-snug">
+                            {dest.desc}
+                          </p>
+                        </div>
+                        <div className="mt-2.5 pt-1.5 border-t border-white/10 flex items-center justify-between text-[10px] text-teal-300 font-black group-hover:translate-x-0.5 transition-transform">
+                          <span>상품 보기</span>
+                          <ArrowRight className="w-2.5 h-2.5" />
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+
+                </div>
+              </div>
+            </section>
           )}
 
           {/* Vietnam Essential Travel Guides Section */}
