@@ -968,7 +968,19 @@ export default function App() {
     if (sortBy === 'price_asc') return getCashBuyKRWPrice(a, exchangeRates) - getCashBuyKRWPrice(b, exchangeRates);
     if (sortBy === 'price_desc') return getCashBuyKRWPrice(b, exchangeRates) - getCashBuyKRWPrice(a, exchangeRates);
     if (sortBy === 'rating') return b.rating - a.rating;
-    // Popular / Default: Preserve administrator curated custom order
+    // Popular / Default:
+    // 1. When viewing Ha Long Bay, feature Ha Long Bay cruise products first
+    if (activeCity === '하롱베이') {
+      const aCruise = (a.city === '하롱베이' ? 2 : 0) + (a.title.includes('크루즈') ? 1 : 0);
+      const bCruise = (b.city === '하롱베이' ? 2 : 0) + (b.title.includes('크루즈') ? 1 : 0);
+      if (aCruise !== bCruise) return bCruise - aCruise;
+    }
+    // 2. When browsing a region in '전체' category, keep sightseeing/villa tours ahead of golf tours
+    if (activeCategory === '전체' && activeRegion !== '전체') {
+      const aIsGolf = a.category === '골프투어' ? 1 : 0;
+      const bIsGolf = b.category === '골프투어' ? 1 : 0;
+      if (aIsGolf !== bIsGolf) return aIsGolf - bIsGolf;
+    }
     return 0;
   });
 
@@ -1131,8 +1143,13 @@ export default function App() {
               <button
                 onClick={() => {
                   setActiveCategory('풀빌라');
-                  const el = document.getElementById('products-section');
-                  el?.scrollIntoView({ behavior: 'smooth' });
+                  setActiveRegion('전체');
+                  setActiveCity('전체');
+                  setGolfSubFilter('all');
+                  setSearchTerm('');
+                  setTimeout(() => {
+                    document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }, 60);
                 }}
                 className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 p-4 sm:p-5 text-white text-left shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer border border-teal-300/30"
               >
@@ -1153,8 +1170,13 @@ export default function App() {
               <button
                 onClick={() => {
                   setActiveCategory('골프투어');
-                  const el = document.getElementById('products-section');
-                  el?.scrollIntoView({ behavior: 'smooth' });
+                  setActiveRegion('전체');
+                  setActiveCity('전체');
+                  setGolfSubFilter('all');
+                  setSearchTerm('');
+                  setTimeout(() => {
+                    document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }, 60);
                 }}
                 className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 p-4 sm:p-5 text-white text-left shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer border border-amber-300/30"
               >
@@ -1175,8 +1197,13 @@ export default function App() {
               <button
                 onClick={() => {
                   setActiveCategory('자유여행');
-                  const el = document.getElementById('products-section');
-                  el?.scrollIntoView({ behavior: 'smooth' });
+                  setActiveRegion('전체');
+                  setActiveCity('전체');
+                  setGolfSubFilter('all');
+                  setSearchTerm('');
+                  setTimeout(() => {
+                    document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }, 60);
                 }}
                 className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 p-4 sm:p-5 text-white text-left shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer border border-sky-300/30"
               >
@@ -1193,13 +1220,17 @@ export default function App() {
                 </p>
               </button>
 
-              {/* Theme 4: Halong Bay & Central Heritage */}
+              {/* Theme 4: Halong Bay & Northern Nature */}
               <button
                 onClick={() => {
+                  setActiveCategory('자유여행');
                   setActiveRegion('북부');
-                  setActiveCategory('전체');
-                  const el = document.getElementById('products-section');
-                  el?.scrollIntoView({ behavior: 'smooth' });
+                  setActiveCity('하롱베이');
+                  setGolfSubFilter('all');
+                  setSearchTerm('');
+                  setTimeout(() => {
+                    document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }, 60);
                 }}
                 className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-500 via-teal-600 to-emerald-500 p-4 sm:p-5 text-white text-left shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer border border-teal-300/30"
               >
