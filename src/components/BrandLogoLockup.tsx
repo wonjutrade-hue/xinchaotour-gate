@@ -1,6 +1,5 @@
 import React from 'react';
-import { ExternalLink, Sparkles, Handshake } from 'lucide-react';
-import { PARTNER_COMPANY_INFO } from '../data/companyInfo';
+import { Sparkles } from 'lucide-react';
 
 interface BrandLogoLockupProps {
   onNavigateHome?: () => void;
@@ -123,16 +122,13 @@ export const BrandLogoLockup: React.FC<BrandLogoLockupProps> = ({
       </div>
 
       {/* 3. VITRACO Tour Partner Brand Logo */}
-      <a
-        href={PARTNER_COMPANY_INFO.websiteUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex items-center gap-2 text-left shrink-0 group cursor-pointer transition-transform duration-150 active:scale-98"
-        title="베트남 공식 MOU 파트너사 VITRACO Tour 공식 홈페이지 새창 열기 (vitracotour.com)"
+      <div
+        className="flex items-center gap-2 text-left shrink-0"
+        title="베트남 공식 MOU 파트너사 VITRACO Tour"
       >
         {/* Authentic Vitraco Vector Emblem (Amber/Crimson Soaring A & Wings) */}
         <div
-          className={`${emblemDim} rounded-xl bg-gradient-to-tr from-amber-600 via-orange-500 to-amber-500 p-0.5 flex items-center justify-center text-white shadow-md shadow-amber-600/20 group-hover:shadow-amber-500/30 group-hover:scale-105 transition-all shrink-0`}
+          className={`${emblemDim} rounded-xl bg-gradient-to-tr from-amber-600 via-orange-500 to-amber-500 p-0.5 flex items-center justify-center text-white shadow-md shadow-amber-600/20 shrink-0`}
         >
           <svg viewBox="0 0 40 40" fill="none" className="w-full h-full p-1" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -173,7 +169,6 @@ export const BrandLogoLockup: React.FC<BrandLogoLockupProps> = ({
           <div className={`${mainTextSize} font-black tracking-tight flex items-center gap-1 leading-none ${isDark ? 'text-white' : 'text-slate-900'}`}>
             <span className="font-extrabold tracking-wide">VITRACO</span>
             <span className="text-amber-500 font-black">TOUR</span>
-            <ExternalLink className="w-2.5 h-2.5 text-amber-500 opacity-60 group-hover:opacity-100 transition-opacity shrink-0 hidden sm:inline-block" />
           </div>
           {showSubtitle && (
             <p className={`${subTextSize} font-bold tracking-tight mt-0.5 ${isDark ? 'text-amber-400/90' : 'text-amber-700/80'} whitespace-nowrap flex items-center gap-1`}>
@@ -182,7 +177,7 @@ export const BrandLogoLockup: React.FC<BrandLogoLockupProps> = ({
             </p>
           )}
         </div>
-      </a>
+      </div>
     </div>
   );
 };
