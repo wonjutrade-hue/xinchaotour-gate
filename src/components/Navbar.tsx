@@ -11,7 +11,6 @@ import {
   Palmtree, 
   DollarSign, 
   BookOpen, 
-  ExternalLink,
   Plane
 } from 'lucide-react';
 import { COMPANY_PHONE, COMPANY_PHONE_TEL, getKakaoDirectLink, handleOpenKakaoTalkDirect } from '../constants';
@@ -49,8 +48,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   const vndPerThousandKRW = Math.round((1000 / cashBuyRate100) * 100);
 
   const navItems: { key: NavPage; label: string; badge?: string }[] = [
-    { key: 'simple', label: '⚡심플홈', badge: '인기' },
-    { key: 'home', label: '전체상품' },
     { key: 'free_travel', label: '자유여행' },
     { key: 'villa', label: '풀빌라' },
     { key: 'golf', label: '골프여행' },
@@ -206,24 +203,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   key={item.key}
                   onClick={() => handleItemClick(item.key)}
-                  title={item.key === 'simple' ? '심플홈 새 창으로 열기' : item.label}
+                  title={item.label}
                   className={`px-2 xl:px-2.5 py-1.5 rounded-xl text-xs xl:text-[13px] font-extrabold transition-all cursor-pointer relative flex items-center gap-1 shrink-0 whitespace-nowrap leading-none ${
                     isActive
                       ? item.key === 'dev_products'
                         ? 'bg-amber-500 text-white shadow-sm'
                         : 'bg-emerald-600 text-white shadow-sm'
-                      : item.key === 'simple'
-                      ? 'text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 shadow-2xs'
                       : item.key === 'dev_products'
                       ? 'text-amber-700 bg-amber-50/80 hover:bg-amber-100 border border-amber-200/80'
                       : 'text-slate-700 hover:text-emerald-600 hover:bg-slate-50'
                   }`}
                 >
                   <span className="whitespace-nowrap">{item.label}</span>
-                  {item.key === 'simple' && (
-                    <ExternalLink className="w-3 h-3 text-emerald-600 shrink-0" />
-                  )}
-                  {item.badge && !isActive && item.key !== 'simple' && (
+                  {item.badge && !isActive && (
                     <span className="text-[9px] px-1 py-0.2 bg-rose-500 text-white font-black rounded-full shadow-2xs leading-none">
                       {item.badge}
                     </span>
@@ -309,8 +301,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                       ? item.key === 'dev_products'
                         ? 'bg-amber-500 text-white shadow-sm'
                         : 'bg-emerald-600 text-white shadow-sm'
-                      : item.key === 'simple'
-                      ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                       : item.key === 'dev_products'
                       ? 'bg-amber-50 text-amber-800 border border-amber-200'
                       : 'bg-slate-50 text-slate-800 hover:bg-slate-100'
@@ -318,10 +308,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 >
                   <span className="flex items-center gap-1.5">
                     <span>{item.label}</span>
-                    {item.key === 'simple' && (
-                      <ExternalLink className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    )}
-                    {item.badge && !isActive && item.key !== 'simple' && (
+                    {item.badge && !isActive && (
                       <span className="text-[9px] px-1.5 py-0.2 bg-rose-500 text-white font-black rounded-full">
                         {item.badge}
                       </span>

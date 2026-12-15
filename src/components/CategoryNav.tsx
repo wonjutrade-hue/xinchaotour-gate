@@ -1,6 +1,6 @@
 import React from 'react';
 import { Region, City, Category } from '../types';
-import { MapPin, ArrowUpDown, Sparkles, Filter } from 'lucide-react';
+import { MapPin, ArrowUpDown } from 'lucide-react';
 
 interface CategoryNavProps {
   activeCategory: Category | '전체';
@@ -14,7 +14,6 @@ interface CategoryNavProps {
   onSelectSubFilter?: (sf: string) => void;
   onSortChange: (sort: 'popular' | 'price_asc' | 'price_desc' | 'rating') => void;
   totalProductsCount: number;
-  onNavigateToDevProducts?: () => void;
 }
 
 export const REGION_CITIES: Record<Exclude<Region, '전체'>, City[]> = {
@@ -33,7 +32,6 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({
   onSelectCity,
   onSortChange,
   totalProductsCount,
-  onNavigateToDevProducts,
 }) => {
   return (
     <div id="filter-section" className="bg-gradient-to-b from-teal-50/50 via-white to-slate-50 border-y border-teal-100/70 py-3.5 px-3 sm:px-6 lg:px-8 scroll-mt-20">
@@ -48,13 +46,13 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({
                 <MapPin className="w-3.5 h-3.5 text-teal-600" />
                 <span>권역 선택:</span>
               </span>
-              {(['전체', '북부', '중부', '남부'] as const).map((reg) => {
+              {(['북부', '중부', '남부'] as const).map((reg) => {
                 const isActive = activeRegion === reg;
                 return (
                   <button
                     key={reg}
                     onClick={() => {
-                      onSelectRegion(reg);
+                      onSelectRegion(isActive ? '전체' : reg);
                       onSelectCity('전체');
                     }}
                     className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all whitespace-nowrap cursor-pointer ${
@@ -63,30 +61,10 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({
                         : 'bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200/60'
                     }`}
                   >
-                    {reg === '전체' ? '베트남 전역' : reg}
+                    {reg}
                   </button>
                 );
               })}
-
-              {/* 협력사 Vitraco 베트남 관광 메뉴 연결 */}
-              <a
-                href="/?page=dev_products"
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (onNavigateToDevProducts) {
-                    onNavigateToDevProducts();
-                  }
-                }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-amber-500 via-amber-600 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white shadow-xs hover:shadow-md transition-all whitespace-nowrap cursor-pointer border border-amber-400/80 group"
-                title="협력사 VITRACO TOUR 베트남 관광 상품 (베트남 현지 가격 복사본)"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-amber-200 animate-pulse" />
-                <span>베트남 관광 (VITRACO)</span>
-                <span className="text-[9px] font-black bg-black/25 text-amber-100 px-1.5 py-0.2 rounded-full border border-white/20">
-                  NEW
-                </span>
-                <span className="text-[10px] font-bold opacity-90 group-hover:translate-x-0.5 transition-transform">→</span>
-              </a>
             </div>
 
             <div className="flex items-center gap-3 self-end md:self-auto flex-wrap justify-end">

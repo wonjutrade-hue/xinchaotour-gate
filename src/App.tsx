@@ -1033,7 +1033,6 @@ export default function App() {
           onSelectSubFilter={setSubFilter}
           onSortChange={setSortBy}
           totalProductsCount={filteredProducts.length}
-          onNavigateToDevProducts={() => handleNavigate('dev_products')}
         />
 
         {/* Quick Tropical Theme Highlights (Shown on HOME) */}
