@@ -23,7 +23,7 @@ import {
 import { Product, Category, City } from '../types';
 import { COMPANY_INFO, PARTNER_COMPANY_INFO } from '../data/companyInfo';
 import { BrandLogoLockup } from './BrandLogoLockup';
-import { COMPANY_PHONE, COMPANY_PHONE_TEL, DEFAULT_KAKAO_LINK, handleOpenKakaoTalkDirect } from '../constants';
+import { COMPANY_PHONE, COMPANY_PHONE_TEL, getKakaoDirectLink, handleOpenKakaoTalkDirect } from '../constants';
 import { trackVisitorEvent } from '../lib/analytics';
 import { ExchangeRates, getCashBuyKRWPrice } from '../lib/exchangeRate';
 import { getDisplayProductImage } from '../lib/imageFallback';
@@ -36,16 +36,6 @@ import {
 interface SimpleLandingPageProps {
   products: Product[];
   onSelectProduct: (product: Product) => void;
-  onOpenConsultation: () => void;
-  onSubmitInquiry: (data: {
-    userName: string;
-    userPhone: string;
-    kakaoId?: string;
-    categoryPreference?: string;
-    regionPreference?: string;
-    travelerCount: { adult: number; child: number };
-    message: string;
-  }) => Promise<boolean>;
   exchangeRates: ExchangeRates;
   onSwitchToFullView?: () => void;
   onOpenAdmin?: (targetTab?: string) => void;
@@ -54,12 +44,11 @@ interface SimpleLandingPageProps {
 export const SimpleLandingPage: React.FC<SimpleLandingPageProps> = ({
   products,
   onSelectProduct,
-  onOpenConsultation,
-  onSubmitInquiry,
   exchangeRates,
   onSwitchToFullView,
   onOpenAdmin,
 }) => {
+  const kakaoUrl = getKakaoDirectLink();
   // -------------------------------------------------------------
   // Independent Simple Page State Management
   // If customized on Simple Page, uses local overridden products.
@@ -129,17 +118,6 @@ export const SimpleLandingPage: React.FC<SimpleLandingPageProps> = ({
   // City filter inside theme
   const [selectedCity, setSelectedCity] = useState<string>('전체');
 
-  // Fast consultation form state
-  const [formName, setFormName] = useState('');
-  const [formPhone, setFormPhone] = useState('');
-  const [formKakao, setFormKakao] = useState('');
-  const [formCategory, setFormCategory] = useState('🏝️ 단독 자유여행');
-  const [formDestination, setFormDestination] = useState('다낭/호이안');
-  const [formAdults, setFormAdults] = useState(2);
-  const [formMemo, setFormMemo] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
   // Map theme to Category
   const themeCategoryMap: Record<'free_travel' | 'villa' | 'golf', Category> = {
     free_travel: '자유여행',
@@ -163,38 +141,6 @@ export const SimpleLandingPage: React.FC<SimpleLandingPageProps> = ({
   // Filtered by city & pick top 6 best sellers
   const displayedProducts = themeProducts
     .filter(p => selectedCity === '전체' || p.city === selectedCity);
-
-  const handleFormSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formName.trim() || !formPhone.trim()) {
-      alert('성함과 연락처(휴대폰 번호)를 입력해 주세요.');
-      return;
-    }
-
-    setIsSubmitting(true);
-    try {
-      const ok = await onSubmitInquiry({
-        userName: formName.trim(),
-        userPhone: formPhone.trim(),
-        kakaoId: formKakao.trim(),
-        categoryPreference: formCategory,
-        regionPreference: formDestination,
-        travelerCount: { adult: formAdults, child: 0 },
-        message: formMemo.trim() || `[심플 간편상담 신청] ${formCategory} / 희망지역: ${formDestination} / 인원: ${formAdults}인`,
-      });
-
-      if (ok) {
-        setIsSubmitted(true);
-        trackVisitorEvent('inquiry_submit', `[심플랜딩] ${formName} - ${formCategory}`);
-      } else {
-        alert('신청 접수 중 오류가 발생했습니다. 잠시 후 다시 시도해 주시거나 카카오톡으로 문의해 주세요.');
-      }
-    } catch (err) {
-      alert('접수 처리 중 통신 오류가 발생했습니다.');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
 
   return (
     <div id="simple-landing-container" className="min-h-screen bg-slate-900 text-slate-100 font-sans selection:bg-emerald-500 selection:text-white">
@@ -278,22 +224,17 @@ export const SimpleLandingPage: React.FC<SimpleLandingPageProps> = ({
             그리고 <strong className="text-emerald-400 font-bold">1끼 20만동 식대</strong>까지 모두 포함된 투명한 견적.
           </p>
 
-          {/* Quick Dual Action Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-md mx-auto">
-            <button
+          {/* Quick KakaoTalk Action Button */}
+          <div className="flex items-center justify-center max-w-md mx-auto">
+            <a
+              href={kakaoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={handleOpenKakaoTalkDirect}
-              className="w-full sm:w-auto flex-1 flex items-center justify-center gap-2.5 bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] font-black text-base px-6 py-4 rounded-2xl shadow-lg hover:shadow-yellow-500/20 transition-all cursor-pointer transform hover:-translate-y-0.5"
+              className="w-full sm:w-auto flex items-center justify-center gap-2.5 bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] font-black text-base px-8 py-4 rounded-2xl shadow-lg hover:shadow-yellow-500/20 transition-all cursor-pointer transform hover:-translate-y-0.5"
             >
               <MessageCircle className="w-5 h-5 fill-current" />
-              <span>카카오톡 1:1 실시간 상담</span>
-            </button>
-
-            <a
-              href="#simple-quote-form"
-              className="w-full sm:w-auto flex-1 flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base px-6 py-4 rounded-2xl shadow-lg hover:shadow-emerald-500/20 transition-all cursor-pointer transform hover:-translate-y-0.5"
-            >
-              <Send className="w-4 h-4" />
-              <span>초간단 맞춤 견적 신청</span>
+              <span>카카오톡 1:1 맞춤 상담하기</span>
             </a>
           </div>
 
@@ -566,191 +507,39 @@ export const SimpleLandingPage: React.FC<SimpleLandingPageProps> = ({
         )}
       </section>
 
-      {/* 4. FAST QUOTE & 1:1 KAKAO FORM SECTION */}
-      <section id="simple-quote-form" className="bg-gradient-to-b from-slate-900 to-slate-950 py-16 border-t border-slate-800">
+      {/* 4. DIRECT 1:1 KAKAO CONSULTATION CTA SECTION */}
+      <section id="simple-kakao-consult" className="bg-gradient-to-b from-slate-900 to-slate-950 py-16 border-t border-slate-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="bg-slate-800/90 border border-slate-700 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+          <div className="bg-slate-800/90 border border-slate-700 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden text-center space-y-6">
             <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="text-center max-w-xl mx-auto mb-8">
-              <span className="text-emerald-400 text-xs font-black uppercase tracking-wider">Fast & Easy</span>
-              <h2 className="text-2xl sm:text-3xl font-black text-white mt-1">
-                30초 초간단 여행 맞춤 견적 신청
+            <div className="max-w-xl mx-auto space-y-2">
+              <span className="text-amber-300 text-xs font-black uppercase tracking-wider">1:1 Direct Consultation</span>
+              <h2 className="text-2xl sm:text-3xl font-black text-white">
+                복잡한 입력 없이 카카오톡으로 바로 상담하세요
               </h2>
-              <p className="text-slate-300 text-xs sm:text-sm mt-2 leading-relaxed">
-                출발 희망일, 인원수만 알려주시면 베트남 전문 플래너가 <br className="hidden sm:inline" />
-                가장 합리적인 단독 투어 맞춤 일정을 무료로 설계해 드립니다.
+              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                희망 출발일과 인원수만 카카오톡으로 알려주시면 베트남 전문 플래너가 <br className="hidden sm:inline" />
+                가장 합리적인 단독 투어 맞춤 일정과 투명한 가격을 실시간으로 안내해 드립니다.
               </p>
             </div>
 
-            {isSubmitted ? (
-              <div className="bg-emerald-950/60 border border-emerald-500/50 rounded-2xl p-8 text-center space-y-4">
-                <div className="w-14 h-14 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-8 h-8" />
-                </div>
-                <h3 className="text-xl font-black text-white">맞춤 견적 신청이 정상 접수되었습니다!</h3>
-                <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
-                  전문 플래너가 남겨주신 연락처({formPhone})로 빠른 시간 내에 친절한 1:1 맞춤 견적을 보내드립니다.
-                </p>
-                <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-                  <button
-                    onClick={handleOpenKakaoTalkDirect}
-                    className="w-full sm:w-auto px-6 py-3 bg-[#FEE500] text-[#191919] font-black rounded-xl text-sm hover:bg-[#FDD835] transition"
-                  >
-                    카카오톡으로 바로 대화하기
-                  </button>
-                  <button
-                    onClick={() => {
-                      setIsSubmitted(false);
-                      setFormName('');
-                      setFormPhone('');
-                      setFormMemo('');
-                    }}
-                    className="w-full sm:w-auto px-5 py-3 bg-slate-700 text-slate-200 font-bold rounded-xl text-xs hover:bg-slate-600 transition"
-                  >
-                    추가 신청하기
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleFormSubmit} className="space-y-4 max-w-2xl mx-auto">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {/* Name */}
-                  <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1.5">
-                      신청자 성함 <span className="text-rose-400">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="예: 홍길동"
-                      value={formName}
-                      onChange={e => setFormName(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
-                    />
-                  </div>
-
-                  {/* Phone */}
-                  <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1.5">
-                      연락처(휴대폰 번호) <span className="text-rose-400">*</span>
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      placeholder="예: 010-1234-5678"
-                      value={formPhone}
-                      onChange={e => setFormPhone(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                  {/* Category */}
-                  <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1.5">희망 여행 테마</label>
-                    <select
-                      value={formCategory}
-                      onChange={e => setFormCategory(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500"
-                    >
-                      <option value="🏝️ 단독 자유여행">🏝️ 단독 자유여행</option>
-                      <option value="🏰 프라이빗 독채 풀빌라">🏰 독채 풀빌라</option>
-                      <option value="⛳ 명문 54홀 골프투어">⛳ 54홀 골프투어</option>
-                      <option value="⭐ 맞춤 프리미엄 패키지">⭐ 단독 맞춤 패키지</option>
-                    </select>
-                  </div>
-
-                  {/* Destination */}
-                  <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1.5">희망 지역</label>
-                    <select
-                      value={formDestination}
-                      onChange={e => setFormDestination(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500"
-                    >
-                      <option value="다낭/호이안">다낭 / 호이안</option>
-                      <option value="나트랑/달랏">나트랑 / 달랏</option>
-                      <option value="푸꾸옥">푸꾸옥</option>
-                      <option value="하노이/하롱베이/사파">하노이 / 하롱베이 / 사파</option>
-                      <option value="호치민/무이네">호치민 / 무이네</option>
-                      <option value="기타/추천요청">플래너 추천 요청</option>
-                    </select>
-                  </div>
-
-                  {/* Adult count */}
-                  <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1.5">예상 인원 (성인)</label>
-                    <div className="flex items-center bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5">
-                      <button
-                        type="button"
-                        onClick={() => setFormAdults(Math.max(1, formAdults - 1))}
-                        className="w-7 h-7 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-bold text-sm"
-                      >
-                        -
-                      </button>
-                      <span className="flex-1 text-center font-bold text-sm text-white">{formAdults}명</span>
-                      <button
-                        type="button"
-                        onClick={() => setFormAdults(formAdults + 1)}
-                        className="w-7 h-7 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-bold text-sm"
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Additional Memo */}
-                <div>
-                  <label className="block text-xs font-bold text-slate-300 mb-1.5">
-                    추가 요청사항 (출발 예정일, 숙소 등급, 골프 티타임 등)
-                  </label>
-                  <textarea
-                    rows={2}
-                    placeholder="예: 10월 중순 3박 5일 일정, 성인 4명 골프 3회 + 5성급 호텔 희망"
-                    value={formMemo}
-                    onChange={e => setFormMemo(e.target.value)}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
-                  />
-                </div>
-
-                {/* Submit button */}
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black text-base rounded-2xl shadow-xl shadow-emerald-500/20 transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
-                >
-                  {isSubmitting ? (
-                    <span>전송 중입니다...</span>
-                  ) : (
-                    <>
-                      <Send className="w-5 h-5" />
-                      <span>무료 맞춤 견적 신청하기</span>
-                    </>
-                  )}
-                </button>
-              </form>
-            )}
-
-            {/* Direct Contact Options */}
-            <div className="mt-8 pt-6 border-t border-slate-700/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-              <div>
-                <p className="text-xs text-slate-400">전화 또는 카카오톡으로도 언제든 즉시 상담 가능합니다.</p>
-                <p className="text-sm font-black text-white mt-0.5">
-                  직통 상담: <a href={COMPANY_PHONE_TEL} className="text-emerald-400 hover:underline">{COMPANY_PHONE}</a> (365일 실시간)
-                </p>
-              </div>
-
-              <button
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+              <a
+                href={kakaoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={handleOpenKakaoTalkDirect}
-                className="flex items-center gap-2 bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl transition"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] font-black text-base px-8 py-4 rounded-2xl shadow-xl transition-all cursor-pointer transform hover:-translate-y-0.5"
               >
-                <MessageCircle className="w-4 h-4 fill-current" />
-                <span>카카오톡 실시간 상담</span>
-              </button>
+                <MessageCircle className="w-5 h-5 fill-current" />
+                <span>카카오톡 1:1 맞춤 상담하기</span>
+              </a>
             </div>
+
+            <p className="text-xs text-slate-400">
+              직통 전화 상담: <a href={COMPANY_PHONE_TEL} className="text-emerald-400 font-bold hover:underline">{COMPANY_PHONE}</a> (365일 실시간)
+            </p>
           </div>
         </div>
       </section>

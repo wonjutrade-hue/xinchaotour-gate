@@ -32,23 +32,22 @@ import {
 } from 'lucide-react';
 import { ExchangeRates, getCashBuyKRWPrice } from '../lib/exchangeRate';
 import { COMPANY_INFO } from '../data/companyInfo';
-import { DEFAULT_KAKAO_LINK, handleOpenKakaoTalkDirect } from '../constants';
+import { getKakaoDirectLink, handleOpenKakaoTalkDirect } from '../constants';
 import { getProductFallbackImage, getDestinationPhotoPool } from '../lib/imageFallback';
 
 interface ProductDetailModalProps {
   product: Product | null;
   onClose: () => void;
-  onOpenConsultation: (prod?: Product) => void;
   exchangeRates?: ExchangeRates;
 }
 
 export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   product,
   onClose,
-  onOpenConsultation,
   exchangeRates
 }) => {
   if (!product) return null;
+  const kakaoUrl = getKakaoDirectLink();
 
   const [activeTab, setActiveTab] = useState<'itinerary' | 'inclusion' | 'terms'>('itinerary');
   const [currentImgIndex, setCurrentImgIndex] = useState<number>(0);
@@ -199,23 +198,17 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             </button>
 
             <a
-              href={DEFAULT_KAKAO_LINK}
+              href={kakaoUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleOpenKakaoTalkDirect}
-              className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 hover:text-amber-200 text-xs font-black transition-all cursor-pointer shadow-md"
-              title="카카오톡 1:1 상담 바로가기"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] text-xs font-black transition-all cursor-pointer shadow-md"
+              title="카카오톡 1:1 맞춤 상담 바로가기"
             >
-              <MessageCircle className="w-3.5 h-3.5 fill-amber-300" />
-              <span>카톡 상담</span>
+              <MessageCircle className="w-3.5 h-3.5 fill-[#191919]" />
+              <span className="hidden sm:inline">카카오톡 1:1 맞춤 상담하기</span>
+              <span className="sm:hidden">카톡 1:1 상담</span>
             </a>
-
-            <button
-              onClick={() => onOpenConsultation(product)}
-              className="px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-black transition-all cursor-pointer shadow-md"
-            >
-              <span>1:1 견적 신청</span>
-            </button>
 
             <button
               onClick={onClose}
@@ -1072,23 +1065,16 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               {/* Action Buttons */}
               <div className="space-y-2.5 pt-2">
                 <a
-                  href={DEFAULT_KAKAO_LINK}
+                  href={kakaoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handleOpenKakaoTalkDirect}
-                  className="w-full py-3.5 px-4 rounded-2xl bg-amber-400 hover:bg-amber-300 active:scale-98 text-slate-950 font-black text-sm shadow-lg shadow-amber-400/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
-                  title="클릭 시 바로 카카오톡 실시간 상담 연결"
+                  className="w-full py-3.5 px-4 rounded-2xl bg-[#FEE500] hover:bg-[#FDD800] active:scale-98 text-[#191919] font-black text-sm shadow-lg shadow-amber-400/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  title="클릭 시 바로 카카오톡 1:1 맞춤 상담 연결"
                 >
-                  <MessageCircle className="w-5 h-5 fill-slate-950" />
-                  <span>카카오톡 1:1 바로 상담</span>
+                  <MessageCircle className="w-5 h-5 fill-[#191919]" />
+                  <span>카카오톡 1:1 맞춤 상담하기</span>
                 </a>
-
-                <button
-                  onClick={() => onOpenConsultation(product)}
-                  className="w-full py-3.5 px-4 rounded-2xl bg-teal-600 hover:bg-teal-500 active:scale-98 text-white font-black text-sm shadow-lg shadow-teal-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <span>📝 1:1 맞춤 견적서 신청</span>
-                </button>
 
                 {product.externalBookingUrl && (
                   <a
@@ -1129,23 +1115,16 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
         <div className="flex items-center gap-2">
           <a
-            href={DEFAULT_KAKAO_LINK}
+            href={kakaoUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleOpenKakaoTalkDirect}
-            className="px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-md flex items-center gap-1.5 active:scale-95 cursor-pointer"
-            title="카카오톡 1:1 바로 상담"
+            className="px-4 py-2.5 rounded-xl bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] font-black text-xs shadow-md flex items-center gap-1.5 active:scale-95 cursor-pointer"
+            title="카카오톡 1:1 맞춤 상담하기"
           >
-            <MessageCircle className="w-4 h-4 fill-slate-950" />
-            <span>카톡상담</span>
+            <MessageCircle className="w-4 h-4 fill-[#191919]" />
+            <span>카카오톡 1:1 맞춤 상담하기</span>
           </a>
-
-          <button
-            onClick={() => onOpenConsultation(product)}
-            className="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-black text-xs shadow-md shadow-teal-600/20 active:scale-95"
-          >
-            <span>견적 신청</span>
-          </button>
         </div>
       </div>
 

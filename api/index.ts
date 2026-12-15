@@ -2,7 +2,6 @@ import express, { Request, Response } from 'express';
 import { INITIAL_PRODUCTS } from '../src/data/seedProducts.js';
 import { Product, ConsultationRequest, VisitorLog, DailyVisitorStat, AnalyticsSummary } from '../src/types.js';
 import { fetchLiveFlightData } from '../src/services/flightBackend.js';
-import { generateAiTravelConsult } from '../src/services/aiConsultBackend.js';
 
 let products: Product[] = [];
 let inquiries: ConsultationRequest[] = [];
@@ -191,20 +190,6 @@ app.post('/api/inquiries', (req: Request, res: Response) => {
   } catch (err: any) {
     res.status(500).json({ success: false, error: err.message });
   }
-});
-
-app.options('/api/ai-consult', (_req: Request, res: Response) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
-  res.sendStatus(204);
-});
-
-app.post('/api/ai-consult', async (req: Request, res: Response) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  const { prompt, history, userContext } = req.body || {};
-  const result = await generateAiTravelConsult({ prompt, history, userContext });
-  res.status(result.status).json(result.body);
 });
 
 app.post('/api/analytics/record', (req: Request, res: Response) => {

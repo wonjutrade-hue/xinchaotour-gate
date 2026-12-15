@@ -1,20 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Product, Category, Region, City, ConsultationRequest, FlightInfo } from './types';
+import { Product, Category, Region, City, ConsultationRequest } from './types';
 import { Navbar, NavPage } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { CategoryNav, REGION_CITIES } from './components/CategoryNav';
 import { ProductCard } from './components/ProductCard';
 import { ProductDetailModal } from './components/ProductDetailModal';
-import { ConsultationModal } from './components/ConsultationModal';
-import { AiTravelAssistantModal } from './components/AiTravelAssistantModal';
 import { TravelQuiz } from './components/TravelQuiz';
-import { FloatingChatWidget } from './components/FloatingChatWidget';
 import { Footer } from './components/Footer';
 import { ExchangeRateModal } from './components/ExchangeRateModal';
 import { TravelInfoModal, TravelInfoTab } from './components/TravelInfoModal';
 import { AdminMode } from './components/AdminMode';
 import { AdminLoginModal } from './components/AdminLoginModal';
-import { ReservationPage } from './components/ReservationPage';
 import { TravelInfoPage } from './components/TravelInfoPage';
 import { ReviewsPage } from './components/ReviewsPage';
 import { CompanyPage } from './components/CompanyPage';
@@ -24,6 +20,7 @@ import { LiveFlightsWidget } from './components/LiveFlightsWidget';
 import { getLiveExchangeRates, ExchangeRates, DEFAULT_RATES, getCashBuyKRWPrice, calculateKRWFromVND } from './lib/exchangeRate';
 import { productService } from './services/productService';
 import { inquiryService } from './services/inquiryService';
+import { getKakaoDirectLink, handleOpenKakaoTalkDirect } from './constants';
 import { 
   SearchX, 
   Palmtree, 
@@ -446,9 +443,6 @@ export default function App() {
 
   // Modals state
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [isConsultationOpen, setIsConsultationOpen] = useState(false);
-  const [consultationTargetProduct, setConsultationTargetProduct] = useState<Product | null>(null);
-  const [isAiAssistantOpen, setIsAiAssistantOpen] = useState(false);
   const [isQuizOpen, setIsQuizOpen] = useState(false);
   const [isTravelInfoModalOpen, setIsTravelInfoModalOpen] = useState(false);
   const [travelInfoTab, setTravelInfoTab] = useState<TravelInfoTab>('course');
@@ -456,37 +450,6 @@ export default function App() {
   const [isAdminLoginOpen, setIsAdminLoginOpen] = useState(false);
   const [adminTargetTab, setAdminTargetTab] = useState<'products' | 'inquiries' | 'analytics' | 'guide' | 'simple_page'>('products');
   const [isFlightsModalOpen, setIsFlightsModalOpen] = useState(false);
-
-  const handleOpenConsultationWithFlight = (flight: FlightInfo) => {
-    const isArr = flight.type === 'arrival';
-    const city = (flight.airportCode === 'DAD' ? '다낭' : (flight.airportCode === 'HAN' ? '하노이' : (flight.airportCode === 'SGN' ? '호치민' : (flight.airportCode === 'CXR' ? '나트랑' : '푸꾸옥')))) as City;
-    const region: Region = flight.airportCode === 'HAN' ? '북부' : (flight.airportCode === 'DAD' || flight.airportCode === 'CXR' ? '중부' : '남부');
-    
-    const flightProduct: Product = {
-      id: `flight-transfer-${flight.flightNumber}`,
-      title: `[공항 픽업/샌딩] ${flight.airportCode} 공항 ${flight.airline} ${flight.flightNumber}편 (${flight.origin} ➔ ${flight.destination})`,
-      subTitle: `${flight.airportCode} 공항 ${flight.scheduledTime} ${isArr ? '도착' : '출발'} 단독 VIP 리무진 픽업/샌딩 서비스 예약 문의`,
-      category: '자유여행',
-      duration: '1일 (공항 픽업/샌딩)',
-      description: '공항 픽업 및 전용 VIP 리무진 샌딩 서비스입니다.',
-      region,
-      city,
-      priceKRW: 0,
-      priceVND: 0,
-      departureCities: ['인천', '부산', '대구', '청주', '현지'],
-      imageUrl: '/images/danang_city_dragon.jpg',
-      tags: ['공항픽업', 'VIP리무진', flight.flightNumber, '단독배차'],
-      included: ['전용 단독 VIP 리무진', '한국어 가능 현지 기사', '유류비 및 고속도로 톨게이트', '항공편 지연 시 네임피켓 자동 대기'],
-      excluded: ['기사 개인 매너팁'],
-      highlights: ['항공편명 실시간 추적 시스템 탑재', '지연 시에도 추가 요금 없이 대기', '호텔/풀빌라 로비 정문까지 직송'],
-      rating: 5.0,
-      reviewCount: 42
-    };
-
-    setConsultationTargetProduct(flightProduct);
-    setIsConsultationOpen(true);
-    setIsFlightsModalOpen(false);
-  };
 
   const handleOpenAdmin = (targetTab?: string) => {
     if (targetTab === 'simple_page' || targetTab === 'inquiries' || targetTab === 'analytics' || targetTab === 'guide') {
@@ -604,7 +567,6 @@ export default function App() {
       villa: '독채 풀빌라',
       golf: '골프투어',
       travel_info: '베트남 여행정보 꿀팁',
-      reservation: '빠른 견적/예약 신청',
       dev_products: '베트남 관광 (VITRACO 직영 상품)'
     };
     trackVisitorEvent('page_view', navTitles[page] || page);
@@ -875,18 +837,6 @@ export default function App() {
     }
   }, [activeCategory]);
 
-  const handleSubmitInquiry = async (payload: any): Promise<boolean> => {
-    try {
-      const created = await inquiryService.createInquiry(payload);
-      setInquiries(prev => [created, ...prev]);
-      await saveInquiriesToIndexedDB([created, ...inquiries]);
-      return true;
-    } catch (err) {
-      console.warn('Inquiry submit API fallback');
-      return false;
-    }
-  };
-
   // Filter & Sort Logic
   const filteredProducts = products.filter((p) => {
     // 1. Category Filter
@@ -1010,43 +960,16 @@ export default function App() {
         <TravelInfoPage
           initialTab={travelInfoTab}
           rates={exchangeRates}
-          onOpenConsultation={() => {
-            setConsultationTargetProduct(null);
-            setIsConsultationOpen(true);
-          }}
         />
       );
     }
 
     if (currentPage === 'reviews') {
-      return (
-        <ReviewsPage
-          onOpenConsultation={(target) => {
-            setConsultationTargetProduct(target || null);
-            setIsConsultationOpen(true);
-          }}
-        />
-      );
+      return <ReviewsPage />;
     }
 
     if (currentPage === 'company') {
-      return (
-        <CompanyPage
-          onOpenConsultation={() => {
-            setConsultationTargetProduct(null);
-            setIsConsultationOpen(true);
-          }}
-        />
-      );
-    }
-
-    if (currentPage === 'reservation') {
-      return (
-        <ReservationPage
-          products={products}
-          onSubmitInquiry={handleSubmitInquiry}
-        />
-      );
+      return <CompanyPage />;
     }
 
     if (currentPage === 'simple') {
@@ -1054,11 +977,6 @@ export default function App() {
         <SimpleLandingPage
           products={products}
           onSelectProduct={handleSelectProduct}
-          onOpenConsultation={() => {
-            setConsultationTargetProduct(null);
-            setIsConsultationOpen(true);
-          }}
-          onSubmitInquiry={handleSubmitInquiry}
           exchangeRates={exchangeRates}
           onSwitchToFullView={() => handleNavigate('home')}
           onOpenAdmin={(tab) => handleOpenAdmin(tab)}
@@ -1070,10 +988,6 @@ export default function App() {
       return (
         <DevProductsPage
           onSelectProduct={handleSelectProduct}
-          onOpenConsultation={(targetProd) => {
-            setConsultationTargetProduct(targetProd || null);
-            setIsConsultationOpen(true);
-          }}
           onNavigateHome={() => handleNavigate('home')}
           exchangeRates={exchangeRates}
         />
@@ -1087,7 +1001,6 @@ export default function App() {
           <Hero
             onNavigate={handleNavigate}
             onOpenQuiz={() => setIsQuizOpen(true)}
-            onOpenAiAssistant={() => setIsAiAssistantOpen(true)}
             onOpenTravelInfo={handleOpenTravelInfo}
           />
         )}
@@ -1426,15 +1339,15 @@ export default function App() {
                 >
                   <span>🔄 전체 상품 보기</span>
                 </button>
-                <button
-                  onClick={() => {
-                    setConsultationTargetProduct(null);
-                    setIsConsultationOpen(true);
-                  }}
-                  className="px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white rounded-2xl font-bold text-xs cursor-pointer shadow-sm"
+                <a
+                  href={getKakaoDirectLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={handleOpenKakaoTalkDirect}
+                  className="px-5 py-2.5 bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] rounded-2xl font-black text-xs cursor-pointer shadow-sm"
                 >
-                  💬 1:1 맞춤 여행 견적 문의하기
-                </button>
+                  💬 카카오톡 1:1 맞춤 상담하기
+                </a>
                 <button
                   onClick={handleOpenAdmin}
                   className="px-5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-2xl font-bold text-xs cursor-pointer shadow-sm flex items-center gap-1.5"
@@ -1451,10 +1364,6 @@ export default function App() {
                   key={prod.id}
                   product={prod}
                   onSelectProduct={handleSelectProduct}
-                  onQuickInquire={(p) => {
-                    setConsultationTargetProduct(p);
-                    setIsConsultationOpen(true);
-                  }}
                   exchangeRates={exchangeRates}
                 />
               ))}
@@ -1801,11 +1710,6 @@ export default function App() {
       <Navbar
         currentPage={currentPage}
         onNavigate={handleNavigate}
-        onOpenConsultation={() => {
-          setConsultationTargetProduct(null);
-          setIsConsultationOpen(true);
-        }}
-        onOpenAiAssistant={() => setIsAiAssistantOpen(true)}
         onOpenTravelInfo={handleOpenTravelInfo}
         onOpenAdmin={handleOpenAdmin}
         searchTerm={searchTerm}
@@ -1824,56 +1728,12 @@ export default function App() {
         onOpenAdmin={handleOpenAdmin}
       />
 
-      {/* Floating Speed Dial Widgets */}
-      <FloatingChatWidget
-        onOpenConsultation={() => {
-          setConsultationTargetProduct(null);
-          setIsConsultationOpen(true);
-        }}
-      />
-
       {/* Modals */}
       {selectedProduct && (
         <ProductDetailModal
           product={products.find(p => p.id === selectedProduct.id) || selectedProduct}
           onClose={() => setSelectedProduct(null)}
-          onBookNow={(prod) => {
-            setConsultationTargetProduct(prod);
-            setIsConsultationOpen(true);
-          }}
           exchangeRates={exchangeRates}
-        />
-      )}
-
-      {isConsultationOpen && (
-        <ConsultationModal
-          isOpen={isConsultationOpen}
-          targetProduct={consultationTargetProduct}
-          exchangeRates={exchangeRates}
-          onClose={() => {
-            setIsConsultationOpen(false);
-            setConsultationTargetProduct(null);
-          }}
-          onSubmitSuccess={() => {
-            syncAllDataFromServer(false);
-          }}
-        />
-      )}
-
-      {isAiAssistantOpen && (
-        <AiTravelAssistantModal
-          isOpen={isAiAssistantOpen}
-          onClose={() => setIsAiAssistantOpen(false)}
-          onOpenConsultation={() => {
-            setConsultationTargetProduct(null);
-            setIsConsultationOpen(true);
-          }}
-          onSelectProduct={(prod) => {
-            setIsAiAssistantOpen(false);
-            handleSelectProduct(prod);
-          }}
-          products={products}
-          rates={exchangeRates}
         />
       )}
 
@@ -1927,7 +1787,6 @@ export default function App() {
         >
           <div className="relative w-full max-w-6xl max-h-[92vh] overflow-y-auto rounded-3xl shadow-2xl bg-white border border-slate-200">
             <LiveFlightsWidget
-              onOpenConsultationWithFlight={handleOpenConsultationWithFlight}
               onClose={() => setIsFlightsModalOpen(false)}
             />
           </div>

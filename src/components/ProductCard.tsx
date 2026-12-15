@@ -2,20 +2,18 @@ import React from 'react';
 import { Product } from '../types';
 import { Star, MapPin, Calendar, CheckCircle2, ArrowRight, MessageCircle, Send, ShieldCheck, Users, Waves, Sparkles } from 'lucide-react';
 import { ExchangeRates, getCashBuyKRWPrice } from '../lib/exchangeRate';
-import { handleOpenKakaoTalkDirect } from '../constants';
+import { getKakaoDirectLink, handleOpenKakaoTalkDirect } from '../constants';
 import { getDisplayProductImage, getProductFallbackImage } from '../lib/imageFallback';
 
 interface ProductCardProps {
   product: Product;
   onSelectProduct: (product: Product) => void;
-  onQuickInquire?: (product: Product) => void;
   exchangeRates?: ExchangeRates;
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({
   product,
   onSelectProduct,
-  onQuickInquire,
   exchangeRates,
 }) => {
   const displaySubtitle = product.subTitle || product.description || '';
@@ -237,19 +235,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </div>
 
           <div className="grid grid-cols-2 gap-2 pt-1">
-            <button
-              onClick={() => {
-                if (onQuickInquire) {
-                  onQuickInquire(product);
-                } else {
-                  handleOpenKakaoTalkDirect();
-                }
-              }}
-              className="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1 shadow-xs transition-transform active:scale-95 cursor-pointer"
+            <a
+              href={getKakaoDirectLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleOpenKakaoTalkDirect}
+              className="w-full py-2.5 rounded-xl bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] font-extrabold text-xs flex items-center justify-center gap-1 shadow-xs transition-transform active:scale-95 cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" />
-              <span>예약문의</span>
-            </button>
+              <span>카톡 1:1 상담</span>
+            </a>
             <button
               onClick={() => onSelectProduct(product)}
               className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-700 text-white font-extrabold text-xs flex items-center justify-center gap-1 shadow-xs transition-transform active:scale-95 cursor-pointer"

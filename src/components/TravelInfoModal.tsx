@@ -23,7 +23,7 @@ import {
   MessageCircle
 } from 'lucide-react';
 import { ExchangeRates, calculateVNDFromKRW, formatVND } from '../lib/exchangeRate';
-import { DEFAULT_KAKAO_LINK, handleOpenKakaoTalkDirect } from '../constants';
+import { getKakaoDirectLink, handleOpenKakaoTalkDirect } from '../constants';
 
 export type TravelInfoTab = 
   | 'course' 
@@ -38,7 +38,6 @@ interface TravelInfoModalProps {
   onClose: () => void;
   initialTab?: TravelInfoTab;
   rates: ExchangeRates;
-  onOpenConsultation?: () => void;
 }
 
 export const TravelInfoModal: React.FC<TravelInfoModalProps> = ({
@@ -46,7 +45,6 @@ export const TravelInfoModal: React.FC<TravelInfoModalProps> = ({
   onClose,
   initialTab = 'course',
   rates,
-  onOpenConsultation,
 }) => {
   if (!isOpen) return null;
 
@@ -560,28 +558,16 @@ export const TravelInfoModal: React.FC<TravelInfoModalProps> = ({
 
           <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
             <a
-              href={DEFAULT_KAKAO_LINK}
+              href={getKakaoDirectLink()}
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleOpenKakaoTalkDirect}
-              className="px-3.5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs rounded-xl shadow-xs flex items-center gap-1.5 transition-all cursor-pointer"
-              title="카카오톡 1:1 상담 바로가기"
+              className="px-4 py-2.5 bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] font-black text-xs rounded-xl shadow-xs flex items-center gap-1.5 transition-all cursor-pointer"
+              title="카카오톡 1:1 맞춤 상담 바로가기"
             >
-              <MessageCircle className="w-4 h-4 fill-slate-950" />
-              <span>카카오톡 바로 연결</span>
+              <MessageCircle className="w-4 h-4 fill-[#191919]" />
+              <span>카카오톡 1:1 맞춤 상담하기</span>
             </a>
-
-            {onOpenConsultation && (
-              <button
-                onClick={() => {
-                  onClose();
-                  onOpenConsultation();
-                }}
-                className="px-4 py-2.5 bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs rounded-xl transition-all shadow-xs"
-              >
-                무료 맞춤 견적 신청
-              </button>
-            )}
 
             <button
               onClick={onClose}

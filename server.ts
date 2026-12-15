@@ -2,13 +2,11 @@ import express, { Request, Response } from 'express';
 import path from 'path';
 import fs from 'fs';
 import { createServer as createViteServer } from 'vite';
-import { GoogleGenAI } from '@google/genai';
 import { INITIAL_PRODUCTS, SAMPLE_PRODUCTS } from './src/data/seedProducts.js';
 import { Product, Category, ConsultationRequest, VisitorLog, DailyVisitorStat, AnalyticsSummary } from './src/types.js';
 import { COMPANY_INFO } from './src/data/companyInfo.js';
 import { INITIAL_REVIEWS } from './src/data/reviews.js';
 import { fetchLiveFlightData } from './src/services/flightBackend.js';
-import { generateAiTravelConsult } from './src/services/aiConsultBackend.js';
 
 // Persisted stores
 const PRODUCTS_FILE_PATH = path.join(process.cwd(), 'stored_products.json');
@@ -363,22 +361,6 @@ let reviews: any[] = loadStoredReviews();
 let siteSettings: any = loadStoredSettings();
 let analyticsData: StoredAnalytics = loadStoredAnalytics();
 let lastDataSyncTimestamp = Date.now();
-
-// Lazy Gemini AI setup
-const getGenAIClient = () => {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
-    return null;
-  }
-  return new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
-      }
-    }
-  });
-};
 
 // Live Exchange Rates Cache (현찰 살 때 기준)
 let cachedRates = {
@@ -790,22 +772,7 @@ async function startServer() {
     res.json({ success: true, settings: siteSettings });
   });
 
-  // 12. AI Travel Assistant (Gemini)
-  app.options('/api/ai-consult', (_req: Request, res: Response) => {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
-    res.sendStatus(204);
-  });
-
-  app.post('/api/ai-consult', async (req: Request, res: Response) => {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    const { prompt, history, userContext } = req.body || {};
-    const result = await generateAiTravelConsult({ prompt, history, userContext });
-    res.status(result.status).json(result.body);
-  });
-
-  // 13. Visitor Analytics - Record Hit
+  // 12. Visitor Analytics - Record Hit
   app.post('/api/analytics/record', (req: Request, res: Response) => {
     try {
       const {

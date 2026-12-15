@@ -21,10 +21,9 @@ import {
 } from 'lucide-react';
 import { flightService } from '../services/flightService';
 import { FlightInfo, LiveFlightResponse, GroundingSource } from '../types';
-import { handleOpenKakaoTalkDirect } from '../constants';
+import { getKakaoDirectLink, handleOpenKakaoTalkDirect } from '../constants';
 
 interface LiveFlightsWidgetProps {
-  onOpenConsultationWithFlight?: (flight: FlightInfo) => void;
   onClose?: () => void;
   isCompact?: boolean;
   className?: string;
@@ -39,11 +38,11 @@ const AIRPORTS = [
 ];
 
 export const LiveFlightsWidget: React.FC<LiveFlightsWidgetProps> = ({
-  onOpenConsultationWithFlight,
   onClose,
   isCompact = false,
   className = ''
 }) => {
+  const kakaoUrl = getKakaoDirectLink();
   const [selectedAirport, setSelectedAirport] = useState<string>('DAD');
   const [flightType, setFlightType] = useState<'arrival' | 'departure'>('arrival');
   const [koreaOnly, setKoreaOnly] = useState<boolean>(true);
@@ -533,20 +532,17 @@ export const LiveFlightsWidget: React.FC<LiveFlightsWidgetProps> = ({
 
                     {/* Action Button */}
                     <div className="col-span-2 flex items-center justify-end gap-1.5">
-                      <button
-                        onClick={() => {
-                          if (onOpenConsultationWithFlight) {
-                            onOpenConsultationWithFlight(flight);
-                          } else {
-                            handleOpenKakaoTalkDirect();
-                          }
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold bg-teal-700 hover:bg-teal-800 text-white shadow-xs transition cursor-pointer active:scale-95 whitespace-nowrap"
-                        title="이 항공편에 맞춘 단독 VIP 리무진 공항 픽업/샌딩 예약 문의"
+                      <a
+                        href={kakaoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={handleOpenKakaoTalkDirect}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] shadow-xs transition cursor-pointer active:scale-95 whitespace-nowrap"
+                        title="카카오톡 1:1 맞춤 상담하기"
                       >
-                        <Car className="w-3.5 h-3.5" />
-                        <span>VIP 픽업 예약</span>
-                      </button>
+                        <MessageCircle className="w-3.5 h-3.5 fill-current" />
+                        <span>카톡 픽업 상담</span>
+                      </a>
                     </div>
                   </div>
 
@@ -600,19 +596,16 @@ export const LiveFlightsWidget: React.FC<LiveFlightsWidgetProps> = ({
                         {flight.carousel && <span>· 수하물 {flight.carousel}</span>}
                       </div>
 
-                      <button
-                        onClick={() => {
-                          if (onOpenConsultationWithFlight) {
-                            onOpenConsultationWithFlight(flight);
-                          } else {
-                            handleOpenKakaoTalkDirect();
-                          }
-                        }}
-                        className="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-extrabold bg-teal-700 text-white"
+                      <a
+                        href={kakaoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={handleOpenKakaoTalkDirect}
+                        className="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-extrabold bg-[#FEE500] text-[#191919]"
                       >
-                        <Car className="w-3 h-3" />
-                        <span>VIP 픽업 예약</span>
-                      </button>
+                        <MessageCircle className="w-3 h-3 fill-current" />
+                        <span>카톡 픽업 상담</span>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -641,26 +634,16 @@ export const LiveFlightsWidget: React.FC<LiveFlightsWidgetProps> = ({
           </div>
 
           <div className="flex items-center gap-2 w-full md:w-auto">
-            <button
-              onClick={() => {
-                if (onOpenConsultationWithFlight && filteredFlights.length > 0) {
-                  onOpenConsultationWithFlight(filteredFlights[0]);
-                } else {
-                  handleOpenKakaoTalkDirect();
-                }
-              }}
-              className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-teal-700 hover:bg-teal-800 text-white shadow-md transition cursor-pointer active:scale-95"
-            >
-              <Car className="w-4 h-4" />
-              <span>공항 픽업 견적 문의</span>
-            </button>
-            <button
-              onClick={() => handleOpenKakaoTalkDirect()}
-              className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-[#FEE500] hover:bg-[#FDD800] text-[#3C1E1E] shadow-md transition cursor-pointer active:scale-95"
+            <a
+              href={kakaoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleOpenKakaoTalkDirect}
+              className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl text-xs sm:text-sm font-black bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] shadow-md transition cursor-pointer active:scale-95"
             >
               <MessageCircle className="w-4 h-4 fill-current" />
-              <span>카카오톡 1:1 상담</span>
-            </button>
+              <span>카카오톡 1:1 맞춤 상담하기</span>
+            </a>
           </div>
         </div>
       </div>

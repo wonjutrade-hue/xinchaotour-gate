@@ -20,12 +20,11 @@ import {
 } from 'lucide-react';
 import { Product, Category, City, Region } from '../types';
 import { ExchangeRates } from '../lib/exchangeRate';
-import { DEFAULT_KAKAO_LINK, COMPANY_PHONE, COMPANY_PHONE_TEL, handleOpenKakaoTalkDirect } from '../constants';
+import { getKakaoDirectLink, COMPANY_PHONE, COMPANY_PHONE_TEL, handleOpenKakaoTalkDirect } from '../constants';
 import { BrandLogoLockup } from './BrandLogoLockup';
 
 interface DevProductsPageProps {
   onSelectProduct?: (product: Product) => void;
-  onOpenConsultation: (targetProduct?: Product | null) => void;
   onNavigateHome: () => void;
   exchangeRates: ExchangeRates;
 }
@@ -763,18 +762,17 @@ export const VITRACO_MENU_STRUCTURE = {
 };
 
 export interface VitracoTourCatalogProps {
-  onOpenConsultation: (targetProduct?: Product | null) => void;
   exchangeRates: ExchangeRates;
   isHomeSection?: boolean;
 }
 
 export const VitracoTourCatalog: React.FC<VitracoTourCatalogProps> = ({
-  onOpenConsultation,
   isHomeSection = false
 }) => {
   const [selectedRegion, setSelectedRegion] = useState<'전체' | '북부' | '중부' | '남부'>('전체');
   const [selectedSubRegion, setSelectedSubRegion] = useState<string>('전체');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const kakaoUrl = getKakaoDirectLink();
 
   const filteredItems = VITRACO_PRODUCTS_LIST.filter(item => {
     if (selectedRegion !== '전체' && item.region !== selectedRegion) return false;
@@ -788,30 +786,6 @@ export const VitracoTourCatalog: React.FC<VitracoTourCatalogProps> = ({
     }
     return true;
   });
-
-  const handleConsultItem = (item: VitracoTourItem) => {
-    const targetProd: Product = {
-      id: item.id,
-      title: item.title,
-      subTitle: `${item.subTitle} (${item.priceVND.toLocaleString()} VND)`,
-      category: item.category,
-      region: item.region,
-      city: item.city,
-      priceKRW: 0,
-      priceVND: item.priceVND,
-      duration: item.duration,
-      imageUrl: item.imageUrl,
-      description: item.description,
-      included: item.included,
-      excluded: ['개인 경비', '국제선 항공권'],
-      departureCities: ['다낭', '하노이', '호치민', '인천', '부산'],
-      tags: ['VITRACO직영', item.subRegion],
-      rating: item.rating,
-      reviewCount: item.reviewCount,
-      highlights: item.highlights
-    };
-    onOpenConsultation(targetProd);
-  };
 
   return (
     <div className={isHomeSection ? 'py-8' : ''}>
@@ -1189,23 +1163,18 @@ export const VitracoTourCatalog: React.FC<VitracoTourCatalogProps> = ({
                         ※ 신짜오투어 ✕ Vitraco와 1:1 상담 시 일정 및 단독 견적 협의 가능
                       </p>
 
-                      {/* Actions */}
-                      <div className="grid grid-cols-2 gap-2 pt-1">
-                        <button
-                          onClick={() => handleConsultItem(item)}
-                          className="w-full py-2.5 px-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-950 font-black rounded-xl text-xs transition flex items-center justify-center gap-1 cursor-pointer shadow-md"
+                      {/* Action */}
+                      <div className="pt-1">
+                        <a
+                          href={kakaoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={handleOpenKakaoTalkDirect}
+                          className="w-full py-2.5 px-3 bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] font-black rounded-xl text-xs transition flex items-center justify-center gap-1.5 cursor-pointer shadow-md"
                         >
-                          <span>1:1 일정·가격 협의</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
-
-                        <button
-                          onClick={() => handleOpenKakaoTalkDirect()}
-                          className="w-full py-2.5 px-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs transition flex items-center justify-center gap-1 cursor-pointer"
-                        >
-                          <MessageCircle className="w-3.5 h-3.5 fill-slate-950" />
-                          <span>카톡 1:1 문의</span>
-                        </button>
+                          <MessageCircle className="w-3.5 h-3.5 fill-[#191919]" />
+                          <span>카카오톡 1:1 맞춤 상담하기</span>
+                        </a>
                       </div>
                     </div>
                   </div>
@@ -1231,20 +1200,16 @@ export const VitracoTourCatalog: React.FC<VitracoTourCatalogProps> = ({
             한국 총괄 대표(김동완)와 베트남 Vitraco 본사 전담팀이 실시간으로 가격과 일정을 조정해 드립니다.
           </p>
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-            <button
-              onClick={() => onOpenConsultation(null)}
-              className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm shadow-md transition cursor-pointer flex items-center gap-2"
+            <a
+              href={kakaoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleOpenKakaoTalkDirect}
+              className="px-6 py-3.5 rounded-xl bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] font-black text-xs sm:text-sm shadow-md transition cursor-pointer flex items-center gap-2"
             >
-              <span>맞춤 견적 & 일정 상담 신청하기</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-            <button
-              onClick={() => handleOpenKakaoTalkDirect()}
-              className="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm shadow-md transition cursor-pointer flex items-center gap-2"
-            >
-              <MessageCircle className="w-4 h-4 fill-slate-950" />
-              <span>카카오톡 실시간 상담</span>
-            </button>
+              <MessageCircle className="w-4 h-4 fill-[#191919]" />
+              <span>카카오톡 1:1 맞춤 상담하기</span>
+            </a>
           </div>
         </div>
       </div>
@@ -1253,7 +1218,6 @@ export const VitracoTourCatalog: React.FC<VitracoTourCatalogProps> = ({
 };
 
 export const DevProductsPage: React.FC<DevProductsPageProps> = ({
-  onOpenConsultation,
   onNavigateHome,
   exchangeRates
 }) => {
@@ -1287,7 +1251,6 @@ export const DevProductsPage: React.FC<DevProductsPageProps> = ({
       </div>
 
       <VitracoTourCatalog
-        onOpenConsultation={onOpenConsultation}
         exchangeRates={exchangeRates}
         isHomeSection={false}
       />

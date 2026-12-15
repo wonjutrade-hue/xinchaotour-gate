@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { PhoneCall, MessageCircle, Palmtree, Users, TrendingUp, BarChart2, ExternalLink } from 'lucide-react';
-import { COMPANY_PHONE, COMPANY_PHONE_TEL, DEFAULT_KAKAO_LINK, handleOpenKakaoTalkDirect } from '../constants';
+import { COMPANY_PHONE, COMPANY_PHONE_TEL, getKakaoDirectLink, handleOpenKakaoTalkDirect } from '../constants';
 import { COMPANY_INFO, PARTNER_COMPANY_INFO } from '../data/companyInfo';
 import { NavPage } from './Navbar';
 import { fetchAnalyticsSummary } from '../lib/analytics';
@@ -8,15 +8,12 @@ import { BrandLogoLockup } from './BrandLogoLockup';
 
 interface FooterProps {
   onNavigate: (page: NavPage) => void;
-  onOpenConsultation: () => void;
   onOpenTravelInfo?: (tab?: any) => void;
   onOpenAdmin?: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   onNavigate,
-  onOpenConsultation,
-  onOpenTravelInfo,
   onOpenAdmin
 }) => {
   const [visitorStats, setVisitorStats] = useState<{ todayUV: number; totalUV: number } | null>(null);
@@ -118,14 +115,6 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button
-                  onClick={() => onNavigate('reservation')}
-                  className="hover:text-emerald-400 transition-colors text-left cursor-pointer font-bold text-amber-400"
-                >
-                  📝 예약문의
-                </button>
-              </li>
-              <li>
-                <button
                   onClick={() => onNavigate('dev_products')}
                   className="hover:text-amber-300 transition-colors text-left cursor-pointer font-bold text-amber-400 flex items-center gap-1"
                 >
@@ -200,15 +189,15 @@ export const Footer: React.FC<FooterProps> = ({
               </a>
 
               <a
-                href={DEFAULT_KAKAO_LINK}
+                href={getKakaoDirectLink()}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => handleOpenKakaoTalkDirect(e)}
-                className="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 text-xs cursor-pointer shadow-xs"
-                title="카카오톡 1:1 상담 바로가기"
+                className="w-full bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] font-black py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 text-xs cursor-pointer shadow-xs"
+                title="카카오톡 1:1 맞춤 상담 바로가기"
               >
-                <MessageCircle className="w-3.5 h-3.5 fill-slate-950" />
-                카카오톡 1:1 상담 바로연결
+                <MessageCircle className="w-3.5 h-3.5 fill-[#191919]" />
+                카카오톡 1:1 맞춤 상담하기
               </a>
 
               <p className="text-[11px] text-slate-400 pt-1">

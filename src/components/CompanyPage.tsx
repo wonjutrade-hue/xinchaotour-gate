@@ -18,13 +18,9 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { COMPANY_INFO, PARTNER_COMPANY_INFO } from '../data/companyInfo';
-import { DEFAULT_KAKAO_LINK, handleOpenKakaoTalkDirect } from '../constants';
+import { getKakaoDirectLink, handleOpenKakaoTalkDirect } from '../constants';
 
-interface CompanyPageProps {
-  onOpenConsultation?: () => void;
-}
-
-export const CompanyPage: React.FC<CompanyPageProps> = ({ onOpenConsultation }) => {
+export const CompanyPage: React.FC = () => {
   return (
     <div className="bg-slate-50 min-h-screen py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto space-y-12">
@@ -47,23 +43,16 @@ export const CompanyPage: React.FC<CompanyPageProps> = ({ onOpenConsultation }) 
               <strong>명문 골프 라운딩</strong>을 직영으로 제공하는 베트남 전문 OTA 여행 플랫폼입니다.
             </p>
             <div className="flex flex-wrap gap-4">
-              <button
-                onClick={onOpenConsultation}
-                className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-6 py-3.5 rounded-xl shadow-lg transition text-sm cursor-pointer inline-flex items-center gap-2"
-              >
-                <CalendarCheck className="w-4 h-4" />
-                1:1 맞춤 여행 상담 신청
-              </button>
               <a
-                href={DEFAULT_KAKAO_LINK}
+                href={getKakaoDirectLink()}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => handleOpenKakaoTalkDirect(e)}
-                className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-6 py-3.5 rounded-xl shadow-lg transition text-sm cursor-pointer inline-flex items-center gap-2"
-                title="카카오톡 1:1 상담 바로가기"
+                className="bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] font-black px-6 py-3.5 rounded-xl shadow-lg transition text-sm cursor-pointer inline-flex items-center gap-2"
+                title="카카오톡 1:1 맞춤 상담 바로가기"
               >
-                <MessageCircle className="w-4 h-4 fill-slate-950" />
-                카카오톡 1:1 상담 바로연결
+                <MessageCircle className="w-4 h-4 fill-[#191919]" />
+                카카오톡 1:1 맞춤 상담하기
               </a>
             </div>
           </div>

@@ -17,7 +17,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { ExchangeRates, calculateVNDFromKRW, formatVND } from '../lib/exchangeRate';
-import { DEFAULT_KAKAO_LINK, handleOpenKakaoTalkDirect } from '../constants';
+import { getKakaoDirectLink, handleOpenKakaoTalkDirect } from '../constants';
 
 export type TravelInfoTab = 
   | 'course' 
@@ -30,13 +30,11 @@ export type TravelInfoTab =
 interface TravelInfoPageProps {
   initialTab?: TravelInfoTab;
   rates: ExchangeRates;
-  onOpenConsultation?: () => void;
 }
 
 export const TravelInfoPage: React.FC<TravelInfoPageProps> = ({
   initialTab = 'course',
   rates,
-  onOpenConsultation,
 }) => {
   const [activeTab, setActiveTab] = useState<TravelInfoTab>(initialTab);
   const [calcKRW, setCalcKRW] = useState<number>(100000);
@@ -544,23 +542,15 @@ export const TravelInfoPage: React.FC<TravelInfoPageProps> = ({
           </div>
           <div className="flex items-center gap-3 shrink-0">
             <a
-              href={DEFAULT_KAKAO_LINK}
+              href={getKakaoDirectLink()}
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => handleOpenKakaoTalkDirect(e)}
-              className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-4 py-2.5 rounded-xl text-xs transition cursor-pointer shadow-md inline-block text-center"
-              title="카카오톡 1:1 상담 바로가기"
+              className="bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] font-black px-5 py-3 rounded-xl text-xs sm:text-sm transition cursor-pointer shadow-md inline-block text-center"
+              title="카카오톡 1:1 맞춤 상담 바로가기"
             >
-              카카오톡 1:1 실시간 상담
+              💬 카카오톡 1:1 맞춤 상담하기
             </a>
-            {onOpenConsultation && (
-              <button
-                onClick={onOpenConsultation}
-                className="bg-white hover:bg-slate-100 text-emerald-800 font-black px-4 py-2.5 rounded-xl text-xs transition cursor-pointer shadow-md"
-              >
-                1:1 맞춤 견적 신청
-              </button>
-            )}
           </div>
         </div>
 

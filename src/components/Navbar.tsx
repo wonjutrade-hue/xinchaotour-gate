@@ -10,24 +10,19 @@ import {
   X, 
   Palmtree, 
   DollarSign, 
-  CalendarCheck, 
   BookOpen, 
-  Bot,
   ExternalLink,
   Plane
 } from 'lucide-react';
-import { COMPANY_PHONE, COMPANY_PHONE_TEL, DEFAULT_KAKAO_LINK, handleOpenKakaoTalkDirect } from '../constants';
-import { COMPANY_INFO, PARTNER_COMPANY_INFO } from '../data/companyInfo';
+import { COMPANY_PHONE, COMPANY_PHONE_TEL, getKakaoDirectLink, handleOpenKakaoTalkDirect } from '../constants';
 import { ExchangeRates } from '../lib/exchangeRate';
 import { BrandLogoLockup } from './BrandLogoLockup';
 
-export type NavPage = 'home' | 'simple' | 'free_travel' | 'villa' | 'golf' | 'travel_info' | 'reservation' | 'dev_products';
+export type NavPage = 'home' | 'simple' | 'free_travel' | 'villa' | 'golf' | 'travel_info' | 'dev_products';
 
 interface NavbarProps {
   currentPage: NavPage;
   onNavigate: (page: NavPage) => void;
-  onOpenConsultation: () => void;
-  onOpenAiAssistant?: () => void;
   onOpenTravelInfo?: (tab?: any) => void;
   onOpenAdmin?: () => void;
   searchTerm: string;
@@ -40,9 +35,6 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   currentPage,
   onNavigate,
-  onOpenConsultation,
-  onOpenAiAssistant,
-  onOpenTravelInfo,
   onOpenAdmin,
   searchTerm,
   onSearchChange,
@@ -51,6 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenFlights
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const kakaoUrl = getKakaoDirectLink();
 
   const cashBuyRate100 = exchangeRates.cashBuyRateKRWPer100VND || 5.65;
   const vndPerThousandKRW = Math.round((1000 / cashBuyRate100) * 100);
@@ -63,7 +56,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { key: 'golf', label: '골프여행' },
     { key: 'dev_products', label: '베트남 관광' },
     { key: 'travel_info', label: '여행필수정보' },
-    { key: 'reservation', label: '예약문의' },
   ];
 
   const handleItemClick = (page: NavPage) => {
@@ -140,17 +132,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>여행정보 꿀팁</span>
             </button>
 
-            {/* AI Assistant trigger */}
-            {onOpenAiAssistant && (
-              <button
-                onClick={onOpenAiAssistant}
-                className="hidden 2xl:flex items-center gap-1 text-teal-300 hover:text-white transition cursor-pointer text-xs font-bold bg-teal-500/20 px-2 py-0.5 rounded-md border border-teal-400/30"
-              >
-                <Bot className="w-3.5 h-3.5" />
-                <span>AI 상담</span>
-              </button>
-            )}
-
             {/* Phone button */}
             <a
               href={COMPANY_PHONE_TEL}
@@ -180,12 +161,12 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Kakao quick chat */}
             <a
-              href={DEFAULT_KAKAO_LINK}
+              href={kakaoUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => handleOpenKakaoTalkDirect(e)}
               className="inline-flex items-center gap-1 text-amber-300 hover:text-amber-200 font-black transition cursor-pointer bg-amber-400/20 px-2 py-0.5 rounded-md border border-amber-400/30"
-              title="카카오톡 1:1 오픈채팅으로 바로 연결"
+              title="카카오톡 1:1 맞춤 상담으로 바로 연결"
             >
               <MessageCircle className="w-3 h-3 fill-amber-400 text-amber-400" />
               <span>카톡 상담</span>
@@ -274,25 +255,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               )}
             </div>
 
-            {/* AI Advisor button */}
-            {onOpenAiAssistant && (
-              <button
-                onClick={onOpenAiAssistant}
-                className="hidden xl:flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shadow-xs cursor-pointer shrink-0 whitespace-nowrap"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                <span>AI 플래너</span>
-              </button>
-            )}
-
-            {/* Top Quick Consultation button */}
-            <button
-              onClick={onOpenConsultation}
-              className="bg-emerald-600 hover:bg-emerald-500 text-white font-black px-3 py-1.5 sm:py-2 rounded-xl text-xs shadow-sm hover:shadow-md transition flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
+            {/* Direct KakaoTalk 1:1 Custom Consultation button */}
+            <a
+              href={kakaoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => handleOpenKakaoTalkDirect(e)}
+              className="bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] font-black px-3 py-1.5 sm:py-2 rounded-xl text-xs shadow-sm hover:shadow-md transition flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap border border-amber-300"
+              title="카카오톡 1:1 맞춤 상담으로 바로 연결됩니다."
             >
-              <CalendarCheck className="w-3.5 h-3.5" />
-              <span>1:1 상담</span>
-            </button>
+              <MessageCircle className="w-3.5 h-3.5 fill-[#191919]" />
+              <span className="hidden sm:inline">카카오톡 1:1 맞춤 상담하기</span>
+              <span className="sm:hidden">카톡 1:1 상담</span>
+            </a>
 
             {/* Mobile/Tablet Hamburger Toggle */}
             <button
@@ -399,46 +374,27 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
             <button
               onClick={() => handleItemClick('travel_info')}
-              className="p-2.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+              className="p-2.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer col-span-2"
             >
               <BookOpen className="w-3.5 h-3.5 text-amber-600" />
               <span>여행필수정보</span>
             </button>
-            {onOpenAiAssistant && (
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenAiAssistant();
-                }}
-                className="p-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                <span>AI 맞춤 상담</span>
-              </button>
-            )}
           </div>
 
-          {/* Mobile Quick Contact buttons */}
-          <div className="pt-2 grid grid-cols-2 gap-2">
+          {/* Mobile Quick Contact button */}
+          <div className="pt-2">
             <a
-              href={COMPANY_PHONE_TEL}
-              className="p-2.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5"
-            >
-              <PhoneCall className="w-3.5 h-3.5 text-emerald-600" />
-              <span>전화 상담</span>
-            </a>
-            <a
-              href={DEFAULT_KAKAO_LINK}
+              href={kakaoUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => {
                 setMobileMenuOpen(false);
                 handleOpenKakaoTalkDirect(e);
               }}
-              className="p-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition-colors"
+              className="w-full p-3 rounded-xl bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition-colors border border-amber-300"
             >
-              <MessageCircle className="w-3.5 h-3.5 fill-slate-950" />
-              <span>카카오톡 1:1 상담</span>
+              <MessageCircle className="w-4 h-4 fill-[#191919]" />
+              <span>카카오톡 1:1 맞춤 상담하기</span>
             </a>
           </div>
 

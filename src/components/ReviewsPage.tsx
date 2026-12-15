@@ -3,11 +3,9 @@ import { Star, MessageSquare, CheckCircle, PlusCircle, X, ShieldCheck, Heart } f
 import { ReviewItem, INITIAL_REVIEWS } from '../data/reviews';
 import { reviewService } from '../services/reviewService';
 
-interface ReviewsPageProps {
-  onOpenConsultation?: (productTitle?: string) => void;
-}
+import { getKakaoDirectLink, handleOpenKakaoTalkDirect } from '../constants';
 
-export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onOpenConsultation }) => {
+export const ReviewsPage: React.FC = () => {
   const [reviews, setReviews] = useState<ReviewItem[]>(INITIAL_REVIEWS);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -204,14 +202,15 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onOpenConsultation }) 
                   <Heart className={`w-3.5 h-3.5 ${likedMap[item.id] ? 'fill-rose-500 text-rose-500' : ''}`} />
                   도움이 돼요 {item.likes || 0}
                 </button>
-                {onOpenConsultation && (
-                  <button
-                    onClick={() => onOpenConsultation(item.productTitle)}
-                    className="text-emerald-600 hover:text-emerald-700 font-bold hover:underline cursor-pointer"
-                  >
-                    이 상품 문의하기 ➔
-                  </button>
-                )}
+                <a
+                  href={getKakaoDirectLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={handleOpenKakaoTalkDirect}
+                  className="text-amber-800 hover:text-slate-950 bg-[#FEE500] hover:bg-[#FDD800] px-3 py-1.5 rounded-lg font-black transition cursor-pointer"
+                >
+                  카카오톡 1:1 맞춤 상담하기
+                </a>
               </div>
             </div>
           ))}

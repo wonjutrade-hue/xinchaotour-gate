@@ -41,13 +41,12 @@ import {
   Award
 } from 'lucide-react';
 import { ExchangeRates, getCashBuyKRWPrice } from '../lib/exchangeRate';
-import { handleOpenKakaoTalkDirect } from '../constants';
+import { getKakaoDirectLink, handleOpenKakaoTalkDirect } from '../constants';
 import { getProductFallbackImage, getDestinationPhotoPool } from '../lib/imageFallback';
 
 interface ProductDetailPageProps {
   product: Product;
   onBackToList: () => void;
-  onOpenConsultation: (prod?: Product) => void;
   exchangeRates?: ExchangeRates;
   relatedProducts?: Product[];
   onSelectProduct?: (prod: Product) => void;
@@ -56,11 +55,11 @@ interface ProductDetailPageProps {
 export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   product,
   onBackToList,
-  onOpenConsultation,
   exchangeRates,
   relatedProducts = [],
   onSelectProduct
 }) => {
+  const kakaoUrl = getKakaoDirectLink();
   const [activeTab, setActiveTab] = useState<'itinerary' | 'inclusion' | 'terms' | 'specs'>('itinerary');
   const [currentImgIndex, setCurrentImgIndex] = useState<number>(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState<boolean>(false);
@@ -197,21 +196,17 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               <span className="hidden sm:inline">공유</span>
             </button>
 
-            <button
+            <a
+              href={kakaoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={handleOpenKakaoTalkDirect}
-              className="px-3 sm:px-4 py-2 rounded-xl bg-[#FEE500] hover:bg-[#FADA0A] text-slate-900 font-black text-xs flex items-center gap-1.5 shadow-xs transition-transform active:scale-95 cursor-pointer"
+              className="px-3 sm:px-4 py-2 rounded-xl bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black text-xs flex items-center gap-1.5 shadow-xs transition-transform active:scale-95 cursor-pointer"
             >
-              <MessageCircle className="w-4 h-4 fill-slate-900 text-slate-900" />
-              <span className="hidden sm:inline">카톡 실시간 상담</span>
-              <span className="sm:hidden">카톡</span>
-            </button>
-
-            <button
-              onClick={() => onOpenConsultation(product)}
-              className="px-3 sm:px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-sm transition-transform active:scale-95 cursor-pointer"
-            >
-              <span>{isVilla ? '풀빌라 예약 문의' : '맞춤 견적 신청'}</span>
-            </button>
+              <MessageCircle className="w-4 h-4 fill-[#191919] text-[#191919]" />
+              <span className="hidden sm:inline">카카오톡 1:1 맞춤 상담하기</span>
+              <span className="sm:hidden">카톡 1:1 상담</span>
+            </a>
           </div>
         </div>
       </div>
@@ -973,21 +968,16 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
               {/* CTAs */}
               <div className="space-y-3">
-                <button
+                <a
+                  href={kakaoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={handleOpenKakaoTalkDirect}
-                  className="w-full py-3.5 px-4 rounded-2xl bg-[#FEE500] hover:bg-[#FADA0A] text-slate-900 font-black text-sm flex items-center justify-center gap-2 shadow-sm transition-transform active:scale-98 cursor-pointer"
+                  className="w-full py-3.5 px-4 rounded-2xl bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black text-sm flex items-center justify-center gap-2 shadow-sm transition-transform active:scale-98 cursor-pointer"
                 >
-                  <MessageCircle className="w-5 h-5 fill-slate-900 text-slate-900" />
-                  <span>{isVilla ? '카카오톡 풀빌라 실시간 예약' : '카카오톡 1:1 상담하기'}</span>
-                </button>
-
-                <button
-                  onClick={() => onOpenConsultation(product)}
-                  className="w-full py-3.5 px-4 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-black text-sm flex items-center justify-center gap-2 shadow-md transition-transform active:scale-98 cursor-pointer"
-                >
-                  <Calendar className="w-5 h-5" />
-                  <span>{isVilla ? '풀빌라 맞춤 예약 신청' : '맞춤 견적 & 실시간 예약 신청'}</span>
-                </button>
+                  <MessageCircle className="w-5 h-5 fill-[#191919] text-[#191919]" />
+                  <span>카카오톡 1:1 맞춤 상담하기</span>
+                </a>
 
                 {resolvedAirbnbUrl && (
                   <a

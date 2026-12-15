@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, ArrowRight, MapPin, ShieldCheck, BookOpen, Bot, Waves, Sun, Palmtree, Compass, CheckCircle2, ChevronRight, ChevronLeft } from 'lucide-react';
+import { Sparkles, ArrowRight, MapPin, ShieldCheck, BookOpen, Waves, Sun, Palmtree, Compass, CheckCircle2, ChevronRight, ChevronLeft } from 'lucide-react';
 import { NavPage } from './Navbar';
+import { getKakaoDirectLink, handleOpenKakaoTalkDirect } from '../constants';
 import sapaFansipanImg from '../assets/images/sapa_fansipan_terraces_1786458401102.jpg';
 import haGiangImg from '../assets/images/ha_giang_mapileng_1787098378307.jpg';
 import banGiocImg from '../assets/images/cao_bang_bangioc_1787098400108.jpg';
@@ -19,7 +20,6 @@ import cityVillaImg from '../assets/images/vietnam_city_villa_1787099231914.jpg'
 interface HeroProps {
   onNavigate: (page: NavPage) => void;
   onOpenQuiz: () => void;
-  onOpenAiAssistant?: () => void;
   onOpenTravelInfo?: (tab?: any) => void;
 }
 
@@ -240,7 +240,6 @@ export const HERO_BACKGROUNDS: TravelDestinationSlide[] = [
 export const Hero: React.FC<HeroProps> = ({
   onNavigate,
   onOpenQuiz,
-  onOpenAiAssistant,
   onOpenTravelInfo,
 }) => {
   const [currentBgIndex, setCurrentBgIndex] = useState(0);
@@ -412,15 +411,15 @@ export const Hero: React.FC<HeroProps> = ({
 
           {/* Quick Helper Floating Badges */}
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            {onOpenAiAssistant && (
-              <button
-                onClick={onOpenAiAssistant}
-                className="px-3.5 py-2 rounded-xl bg-slate-900/70 hover:bg-slate-900/90 text-teal-200 hover:text-white font-bold text-xs transition backdrop-blur-md border border-teal-400/40 flex items-center gap-1.5 cursor-pointer shadow-sm"
-              >
-                <Bot className="w-3.5 h-3.5 text-teal-300" />
-                <span>AI 맞춤 코스 플래너</span>
-              </button>
-            )}
+            <a
+              href={getKakaoDirectLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => handleOpenKakaoTalkDirect(e)}
+              className="px-3.5 py-2 rounded-xl bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] font-black text-xs transition border border-amber-300 flex items-center gap-1.5 cursor-pointer shadow-sm"
+            >
+              <span>💬 카카오톡 1:1 맞춤 상담하기</span>
+            </a>
 
             <button
               onClick={onOpenQuiz}

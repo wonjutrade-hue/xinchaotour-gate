@@ -29,58 +29,37 @@ export const setKakaoDirectLink = (url: string) => {
 };
 
 export const handleOpenKakaoTalkDirect = (e?: React.MouseEvent | React.TouchEvent | any) => {
-  if (e) {
-    if (typeof e.preventDefault === 'function') e.preventDefault();
-    if (typeof e.stopPropagation === 'function') e.stopPropagation();
+  if (e && typeof e.stopPropagation === 'function') {
+    e.stopPropagation();
   }
 
   trackVisitorEvent('kakao_click', '카카오톡 실시간 1:1 상담');
   const targetUrl = getKakaoDirectLink() || DEFAULT_KAKAO_LINK;
-  
-  if (typeof window === 'undefined') return;
 
-  const userAgent = navigator.userAgent || '';
-  const isMobile = /Android|iPhone|iPad|iPod/i.test(userAgent);
-  const isAndroid = /Android/i.test(userAgent);
-  const isIOS = /iPhone|iPad|iPod/i.test(userAgent);
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  // Check if target is Kakao Channel (pf.kakao.com) or OpenChat (open.kakao.com)
-  const isChannel = targetUrl.includes('pf.kakao.com');
-  const channelMatch = targetUrl.match(/pf\.kakao\.com\/([_a-zA-Z0-9-]+)/);
-  const channelId = channelMatch ? channelMatch[1].replace('/chat', '') : '';
-
-  if (isMobile) {
-    if (isChannel && channelId) {
-      const channelChatUrl = `https://pf.kakao.com/${channelId}/chat`;
-      const appScheme = `kakaoplus://plusfriend/chat/${channelId}`;
-      window.location.href = appScheme;
-      setTimeout(() => {
-        window.location.href = channelChatUrl;
-      }, 1500);
-    } else {
-      // Direct 1:1 OpenChat on Mobile
-      const openChatScheme = `kakaotalk://openchat?url=${encodeURIComponent(targetUrl)}`;
-      if (isAndroid || isIOS) {
-        window.location.href = openChatScheme;
-        setTimeout(() => {
-          window.location.href = targetUrl;
-        }, 1200);
-      } else {
-        window.location.href = targetUrl;
-      }
-    }
-  } else {
-    // PC Environment (Windows / Mac)
-    // Directly launch KakaoTalk Desktop App without opening the intermediate web page
-    if (isChannel && channelId) {
-      const channelChatScheme = `kakaoplus://plusfriend/chat/${channelId}`;
-      window.location.href = channelChatScheme;
-    } else {
-      const openChatScheme = `kakaotalk://openchat?url=${encodeURIComponent(targetUrl)}`;
-      // Direct protocol navigation opens the PC KakaoTalk 1:1 chat window immediately
-      window.location.href = openChatScheme;
-    }
+  // If clicked on an <a> tag already pointing to the Kakao link in a new tab, let native link navigation proceed
+  const currentTarget = e?.currentTarget;
+  if (
+    currentTarget &&
+    currentTarget.tagName === 'A' &&
+    currentTarget.getAttribute('href') === targetUrl &&
+    currentTarget.getAttribute('target') === '_blank'
+  ) {
+    return;
   }
+
+  if (e && typeof e.preventDefault === 'function') {
+    e.preventDefault();
+  }
+
+  const link = document.createElement('a');
+  link.href = targetUrl;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 };
 
 
