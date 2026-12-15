@@ -37,6 +37,7 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="lg:col-span-2 space-y-4">
             <BrandLogoLockup
               onNavigateHome={() => onNavigate('home')}
+              onNavigateVitraco={() => onNavigate('dev_products')}
               size="md"
               theme="dark"
               showSubtitle={true}

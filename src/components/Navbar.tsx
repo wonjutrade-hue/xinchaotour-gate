@@ -5,7 +5,6 @@ import {
   ShieldCheck, 
   Search, 
   Lock, 
-  Sparkles, 
   Menu, 
   X, 
   Palmtree, 
@@ -51,7 +50,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { key: 'free_travel', label: '자유여행' },
     { key: 'villa', label: '풀빌라' },
     { key: 'golf', label: '골프여행' },
-    { key: 'dev_products', label: '베트남 관광' },
     { key: 'travel_info', label: '여행필수정보' },
   ];
 
@@ -138,24 +136,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>{COMPANY_PHONE}</span>
             </a>
 
-            {/* Vitraco 베트남 관광 상품 링크 */}
-            <a
-              href="/?page=dev_products"
-              onClick={(e) => {
-                e.preventDefault();
-                handleItemClick('dev_products');
-              }}
-              className={`hidden xl:inline-flex items-center gap-1 font-extrabold transition cursor-pointer px-2 py-0.5 rounded-md border text-[11px] ${
-                currentPage === 'dev_products'
-                  ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-xs'
-                  : 'text-amber-200 hover:text-white bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:bg-amber-500/30 border-amber-400/40'
-              }`}
-              title="협력사 VITRACO TOUR 베트남 관광 상품 (베트남 VND 정가 표시)"
-            >
-              <Sparkles className={`w-3 h-3 ${currentPage === 'dev_products' ? 'text-slate-950' : 'text-amber-300'}`} />
-              <span>베트남 관광 (VITRACO)</span>
-            </a>
-
             {/* Kakao quick chat */}
             <a
               href={kakaoUrl}
@@ -190,6 +170,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Dual Brand Co-Branding Logo Lockup: XinChao Tour ✕ VITRACO Tour */}
           <BrandLogoLockup
             onNavigateHome={() => handleItemClick('home')}
+            onNavigateVitraco={() => handleItemClick('dev_products')}
+            isVitracoActive={currentPage === 'dev_products'}
             size="md"
             compact={true}
             showSubtitle={true}
@@ -206,11 +188,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   title={item.label}
                   className={`px-2 xl:px-2.5 py-1.5 rounded-xl text-xs xl:text-[13px] font-extrabold transition-all cursor-pointer relative flex items-center gap-1 shrink-0 whitespace-nowrap leading-none ${
                     isActive
-                      ? item.key === 'dev_products'
-                        ? 'bg-amber-500 text-white shadow-sm'
-                        : 'bg-emerald-600 text-white shadow-sm'
-                      : item.key === 'dev_products'
-                      ? 'text-amber-700 bg-amber-50/80 hover:bg-amber-100 border border-amber-200/80'
+                      ? 'bg-emerald-600 text-white shadow-sm'
                       : 'text-slate-700 hover:text-emerald-600 hover:bg-slate-50'
                   }`}
                 >
@@ -298,11 +276,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => handleItemClick(item.key)}
                   className={`p-3 rounded-xl text-sm font-extrabold transition text-left flex items-center justify-between cursor-pointer ${
                     isActive
-                      ? item.key === 'dev_products'
-                        ? 'bg-amber-500 text-white shadow-sm'
-                        : 'bg-emerald-600 text-white shadow-sm'
-                      : item.key === 'dev_products'
-                      ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                      ? 'bg-emerald-600 text-white shadow-sm'
                       : 'bg-slate-50 text-slate-800 hover:bg-slate-100'
                   }`}
                 >
@@ -320,20 +294,24 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </div>
 
-          {/* MOU Official Partner Info in Mobile Menu */}
-          <div className="p-3 rounded-2xl bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-amber-500/10 border border-amber-300/40 space-y-1.5">
+          {/* MOU Official Partner Info in Mobile Menu (Links to VITRACO Vietnam Tour Catalog) */}
+          <button
+            type="button"
+            onClick={() => handleItemClick('dev_products')}
+            className="w-full text-left p-3 rounded-2xl bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-amber-500/10 hover:from-amber-500/20 hover:to-orange-500/20 border border-amber-300/40 space-y-1.5 transition cursor-pointer"
+          >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
                 <span className="text-base">🤝</span>
                 <span className="text-xs font-black text-slate-900">VITRACO TOUR</span>
-                <span className="text-[9px] font-black bg-amber-400 text-slate-950 px-1.5 py-0.2 rounded-full">공식 MOU</span>
+                <span className="text-[9px] font-black bg-amber-400 text-slate-950 px-1.5 py-0.2 rounded-full">직영 상품</span>
               </div>
               <span className="text-[10px] text-amber-800 font-extrabold bg-amber-100 px-2 py-0.5 rounded-md">다낭 · 하노이 · 호치민</span>
             </div>
             <p className="text-[10.5px] text-slate-600 leading-snug">
               하노이 사무실 (0914.020.726) · 호치민 사무실 (0983.975.797)
             </p>
-          </div>
+          </button>
 
           {/* Quick Tools */}
           <div className="pt-2 grid grid-cols-2 gap-2">
