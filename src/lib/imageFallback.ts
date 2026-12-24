@@ -72,9 +72,11 @@ export const MASTER_UNIQUE_PRODUCT_IMAGES: Record<string, string> = {
   "golf-sp-north-flc-halong": "/images/golf_north_halong_bay.jpg",
   "golf-sp-north-skylake": "/images/golf_stay_play_resort.jpg",
   "golf-sp-north-hanoi-3n54": "/images/golf_north_hanoi_lake.jpg",
+  "golf-sp-north-wyndham-combo1": "/images/golf_stay_play_resort.jpg",
   "golf-sp-central-laguna": "/images/golf_stay_play_resort.jpg",
   "golf-sp-central-hoiana": "/images/golf_hoiana_shores.jpg",
   "golf-sp-central-danang-3n54": "/images/golf_central_danang_links.jpg",
+  "golf-sp-central-muongthanh-combo2": "/images/golf_central_bana_hills.jpg",
   "golf-sp-south-hotram": "/images/golf_south_hotram_bluffs.jpg",
   "golf-sp-south-phuquoc": "/images/vietnam_golf_resort.jpg",
   "golf-sp-south-dalat": "/images/golf_pine_lake.jpg"

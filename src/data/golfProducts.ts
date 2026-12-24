@@ -1033,7 +1033,7 @@ export const GOLF_PRODUCTS: Product[] = [
   },
 
   // =========================================================================
-  // 4. 북부 스테이 앤 플레이 (Stay & Play) 패키지 3선
+  // 4. 북부 스테이 앤 플레이 (Stay & Play) 패키지 4선
   // =========================================================================
   {
     id: 'golf-sp-north-flc-halong',
@@ -1264,9 +1264,94 @@ export const GOLF_PRODUCTS: Product[] = [
     },
     travelTheme: '스테이 앤 플레이'
   },
+  {
+    id: 'golf-sp-north-wyndham-combo1',
+    title: '[스테이&플레이/북부] Combo 1 · 윈덤 스카이레이크 & 하노이 3대 명문 54홀',
+    subTitle: 'King\'s Island + Sky Lake + Legend Hill 54홀 · Wyndham Sky Lake Resort & Villa 숙박 · 평일 14,050,000 VND / 주말 17,850,000 VND',
+    category: '골프투어',
+    region: '북부',
+    city: '하노이',
+    priceVND: 14050000,
+    priceKRW: vndToKrw(14050000), // 722,000원
+    duration: '2박 3일 (54홀 · Combo 1)',
+    imageUrl: '/images/golf_stay_play_resort.jpg',
+    additionalImages: [
+      '/images/golf_stay_play_resort.jpg',
+      '/images/golf_north_hanoi_lake.jpg',
+      '/images/vietnam_golf_resort.jpg'
+    ],
+    galleryImages: [
+      '/images/golf_stay_play_resort.jpg',
+      '/images/golf_north_hanoi_lake.jpg',
+      '/images/vietnam_golf_resort.jpg'
+    ],
+    rating: 4.9,
+    reviewCount: 42,
+    isPopular: true,
+    departureCities: ['인천', '부산', '대구'],
+    tags: ['스테이앤플레이', '북부골프', 'Combo1', '윈덤스카이레이크', '54홀패키지'],
+    description:
+      '하노이 최상위 명문 3개 코스(Day 1: King\'s Island Golf Resort · Day 2: Sky Lake Resort & Golf Club · Day 3: Legend Hill Country Club)와 5성급 Wyndham Sky Lake Resort & Villa 숙박을 결합한 북부 스테이 앤 플레이 Combo 1 상품입니다. [1인 요금 안내] 평일(Weekday): 14,050,000 VND (매매기준율 약 722,000원) / 주말(Weekend): 17,850,000 VND (매매기준율 약 917,000원).',
+    highlights: [
+      '평일(Weekday) 14,050,000 VND/인 (약 722,000원) · 주말(Weekend) 17,850,000 VND/인 (약 917,000원)',
+      'Day 1 King\'s Island · Day 2 Sky Lake · Day 3 Legend Hill 총 54홀 명문 릴레이',
+      'Wyndham Sky Lake Resort & Villa 5성급 리조트 숙박 (2인 1실 · 조식 포함)'
+    ],
+    included: [
+      'Wyndham Sky Lake Resort & Villa 숙박 (2인 1실 기준 · 조식 포함)',
+      'Day 1: King\'s Island Golf Resort 18홀 라운딩 (그린피 + 캐디피 + 2인1카트)',
+      'Day 2: Sky Lake Resort & Golf Club 18홀 라운딩 (그린피 + 캐디피 + 2인1카트)',
+      'Day 3: Legend Hill Country Club 18홀 라운딩 (그린피 + 캐디피 + 2인1카트)'
+    ],
+    excluded: [
+      '국제선 왕복 항공권',
+      '캐디팁 (18홀당 400,000~500,000 VND 현지 직접 지불)',
+      '공항·골프장 전용 차량 송영 및 중·석식 (맞춤 추가 가능)',
+      '주말 이용 시 주말 요금 적용 (17,850,000 VND/인 · 약 917,000원) 및 싱글룸 차지'
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: 'Day 1 · King\'s Island Golf Resort 18홀 라운딩 & 리조트 체크인',
+        description: '동모 호수 위 54홀 명문 King\'s Island Golf Resort에서 18홀 라운딩 후 Wyndham Sky Lake Resort & Villa에 체크인하여 휴식을 취합니다.',
+        hotel: 'Wyndham Sky Lake Resort & Villa',
+        meal: '자유식'
+      },
+      {
+        day: 2,
+        title: 'Day 2 · 조식 후 Sky Lake Resort & Golf Club 18홀 라운딩',
+        description: '리조트 조식 후 단지 내 하노이 최고 명문 Sky Lake Resort & Golf Club 18홀 라운딩을 즐기고 리조트 수영장·사우나로 여유롭게 휴식합니다.',
+        hotel: 'Wyndham Sky Lake Resort & Villa',
+        meal: '조식(리조트)'
+      },
+      {
+        day: 3,
+        title: 'Day 3 · 조식 및 체크아웃 후 Legend Hill Country Club 18홀 라운딩',
+        description: '조식 및 체크아웃(짐 보관) 후 잭 니클라우스 설계 Legend Hill Country Club에서 18홀 마무리 라운딩을 진행합니다. 종료 후 샤워 및 공항/시내 이동 연계가 가능합니다.',
+        meal: '조식(리조트)'
+      }
+    ],
+    golfSpecs: {
+      holes: 54,
+      totalRounds: 3,
+      stayAndPlayHotel: 'Wyndham Sky Lake Resort & Villa',
+      hotelRoomType: '디럭스 / 빌라 (2인 1실 기준 · 연박 조정 가능)',
+      distanceInfo: '평일 14,050,000 VND · 주말 17,850,000 VND (1인 기준)',
+      greenFeeIncluded: true,
+      caddieFeeIncluded: true,
+      cartIncluded: true,
+      caddieTipInfo: '회당 400,000~500,000 VND (현장 지불)',
+      golfCourseNames: [
+        'King\'s Island Golf Resort (Day 1)',
+        'Sky Lake Resort & Golf Club (Day 2)',
+        'Legend Hill Country Club (Day 3)'
+      ]
+    },
+    travelTheme: '스테이 앤 플레이'
+  },
 
   // =========================================================================
-  // 5. 중부 스테이 앤 플레이 (Stay & Play) 패키지 3선
+  // 5. 중부 스테이 앤 플레이 (Stay & Play) 패키지 4선
   // =========================================================================
   {
     id: 'golf-sp-central-laguna',
@@ -1490,6 +1575,91 @@ export const GOLF_PRODUCTS: Product[] = [
       cartIncluded: true,
       caddieTipInfo: '회당 400,000~500,000 VND',
       golfCourseNames: ['바나힐 CC', '레전드(BRG) 다낭 CC', '몽고메리 링크스']
+    },
+    travelTheme: '스테이 앤 플레이'
+  },
+  {
+    id: 'golf-sp-central-muongthanh-combo2',
+    title: '[스테이&플레이/중부] Combo 2 · 무엉탄 럭셔리 다낭 & 중부 3대 명문 54홀',
+    subTitle: 'Montgomerie Links + BaNa Hills + Vinpearl Nam Hội An 54홀 · Mường Thanh Luxury Đà Nẵng · 평일 12,770,000 VND / 주말 14,400,000 VND',
+    category: '골프투어',
+    region: '중부',
+    city: '다낭',
+    priceVND: 12770000,
+    priceKRW: vndToKrw(12770000), // 656,000원
+    duration: '2박 3일 (54홀 · Combo 2)',
+    imageUrl: '/images/golf_central_bana_hills.jpg',
+    additionalImages: [
+      '/images/golf_central_bana_hills.jpg',
+      '/images/golf_central_danang_links.jpg',
+      '/images/golf_hoiana_shores.jpg'
+    ],
+    galleryImages: [
+      '/images/golf_central_bana_hills.jpg',
+      '/images/golf_central_danang_links.jpg',
+      '/images/golf_hoiana_shores.jpg'
+    ],
+    rating: 4.9,
+    reviewCount: 51,
+    isPopular: true,
+    departureCities: ['인천', '부산', '대구', '청주'],
+    tags: ['스테이앤플레이', '중부골프', 'Combo2', '무엉탄럭셔리다낭', '54홀패키지'],
+    description:
+      '다낭·호이안 대표 명문 3개 코스(Day 1: Montgomerie Links Golf Club · Day 2: BaNa Hills Golf Club · Day 3: Vinpearl Golf Nam Hội An)와 미케비치 앞 5성급 Mường Thanh Luxury Đà Nẵng 호텔 숙박을 결합한 중부 스테이 앤 플레이 Combo 2 상품입니다. [1인 요금 안내] 평일(Weekday): 12,770,000 VND (매매기준율 약 656,000원) / 주말(Weekend): 14,400,000 VND (매매기준율 약 740,000원).',
+    highlights: [
+      '평일(Weekday) 12,770,000 VND/인 (약 656,000원) · 주말(Weekend) 14,400,000 VND/인 (약 740,000원)',
+      'Day 1 Montgomerie Links · Day 2 BaNa Hills · Day 3 Vinpearl Nam Hội An 총 54홀',
+      '미케비치 오션프론트 5성급 Mường Thanh Luxury Đà Nẵng 호텔 숙박 (2인 1실 · 조식 포함)'
+    ],
+    included: [
+      'Mường Thanh Luxury Đà Nẵng 5성급 호텔 숙박 (2인 1실 기준 · 조식 포함)',
+      'Day 1: Montgomerie Links Golf Club 18홀 라운딩 (그린피 + 캐디피 + 2인1카트)',
+      'Day 2: BaNa Hills Golf Club 18홀 라운딩 (그린피 + 캐디피 + 2인1카트)',
+      'Day 3: Vinpearl Golf Nam Hội An 18홀 라운딩 (그린피 + 캐디피 + 2인1카트)'
+    ],
+    excluded: [
+      '국제선 왕복 항공권',
+      '캐디팁 (18홀당 400,000~500,000 VND 현지 직접 지불)',
+      '공항·골프장 전용 차량 송영 및 중·석식 (맞춤 추가 가능)',
+      '주말 이용 시 주말 요금 적용 (14,400,000 VND/인 · 약 740,000원) 및 싱글룸 차지'
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: 'Day 1 · Montgomerie Links Golf Club 18홀 라운딩 & 호텔 체크인',
+        description: '콜린 몽고메리 설계 세미-링크스 코스 Montgomerie Links Golf Club에서 18홀 라운딩 후 미케비치 해변의 Mường Thanh Luxury Đà Nẵng 호텔에 체크인합니다.',
+        hotel: 'Mường Thanh Luxury Đà Nẵng (5성급)',
+        meal: '자유식'
+      },
+      {
+        day: 2,
+        title: 'Day 2 · 조식 후 BaNa Hills Golf Club 18홀 라운딩',
+        description: '호텔 조식 후 아시아 베스트 골프 코스로 선정된 산악 계곡형 명문 BaNa Hills Golf Club 18홀 라운딩을 진행하고 다낭 시내 자유 일정을 즐깁니다.',
+        hotel: 'Mường Thanh Luxury Đà Nẵng (5성급)',
+        meal: '조식(호텔)'
+      },
+      {
+        day: 3,
+        title: 'Day 3 · 조식 및 체크아웃 후 Vinpearl Golf Nam Hội An 18홀 라운딩',
+        description: '조식 및 체크아웃(짐 보관) 후 남호이안 해안 링크스 코스 Vinpearl Golf Nam Hội An에서 18홀 라운딩을 마친 뒤 샤워 및 공항/시내 이동 연계가 가능합니다.',
+        meal: '조식(호텔)'
+      }
+    ],
+    golfSpecs: {
+      holes: 54,
+      totalRounds: 3,
+      stayAndPlayHotel: 'Mường Thanh Luxury Đà Nẵng (5성급)',
+      hotelRoomType: '디럭스 / 슈페리어 오션뷰 (2인 1실 기준 · 연박 조정 가능)',
+      distanceInfo: '평일 12,770,000 VND · 주말 14,400,000 VND (1인 기준)',
+      greenFeeIncluded: true,
+      caddieFeeIncluded: true,
+      cartIncluded: true,
+      caddieTipInfo: '회당 400,000~500,000 VND (현장 지불)',
+      golfCourseNames: [
+        'Montgomerie Links Golf Club (Day 1)',
+        'BaNa Hills Golf Club (Day 2)',
+        'Vinpearl Golf Nam Hội An (Day 3)'
+      ]
     },
     travelTheme: '스테이 앤 플레이'
   },
