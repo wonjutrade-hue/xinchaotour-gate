@@ -75,6 +75,12 @@ function isLegacyOrMismatchedImageUrl(url?: string, category?: string): boolean 
   return false;
 }
 
+function isLegacyGolfRate(p?: Product, seed?: Product): boolean {
+  if (!p || !seed || p.category !== '골프투어') return false;
+  if (!seed.description?.includes('[Baygolf')) return false;
+  return !p.description?.includes('[Baygolf');
+}
+
 function sanitizeProduct(p: Product): Product {
   if (!p) return p;
   const seed = p.id ? INITIAL_PRODUCTS_BY_ID.get(p.id) : undefined;
@@ -85,6 +91,7 @@ function sanitizeProduct(p: Product): Product {
     : img;
   const finalSubs = cleanSubs.length > 0 ? cleanSubs : (seed?.additionalImages || []);
   const needsScheduleUpgrade = Boolean(seed && isLegacyDaytimeItinerary(p));
+  const needsGolfRateUpgrade = Boolean(seed && isLegacyGolfRate(p, seed));
 
   return {
     ...p,
@@ -106,6 +113,13 @@ function sanitizeProduct(p: Product): Product {
           description: cleanAloText(p.description),
           highlights: Array.isArray(p.highlights) ? p.highlights.map(h => cleanAloText(h)) : p.highlights
         }),
+    ...(needsGolfRateUpgrade && seed
+      ? {
+          priceVND: seed.priceVND,
+          priceKRW: seed.priceKRW,
+          description: seed.description
+        }
+      : {}),
     travelTheme: p.travelTheme ? cleanAloText(p.travelTheme) : p.travelTheme,
     tags: Array.isArray(p.tags) ? p.tags.map(t => cleanAloText(t)) : p.tags,
     imageUrl: cleanMain,

@@ -17,8 +17,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '북부',
     city: '하노이',
-    priceVND: 2800000,
-    priceKRW: vndToKrw(2800000), // 144,000원
+    priceVND: 2950000,
+    priceKRW: vndToKrw(2950000), // 152,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_north_hanoi_lake.jpg',
     additionalImages: [
@@ -37,7 +37,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산', '대구', '청주'],
     tags: ['북부골프', '하노이명문', '스카이레이크', '그린피올인'],
     description:
-      '하노이 시내에서 약 45분 거리, 반선 호수(Van Son Lake)와 카르스트 석회암 산맥이 어우러진 베트남 북부 대표 36홀 챔피언십 골프장입니다. 한국인 설계가 안문환(Bori Golf)이 디자인한 스카이 코스와 투어 수준의 난도를 자랑하는 레이크 코스로 구성되어 있으며, 2025-2026 현지 평일 올인 요금(2,800,000 VND 기준)을 원화로 투명하게 안내합니다. (주말/공휴일 별도 문의)',
+      '하노이 시내에서 약 45분 거리, 반선 호수(Van Son Lake)와 카르스트 석회암 산맥이 어우러진 베트남 북부 대표 36홀 챔피언십 골프장입니다. 한국인 설계가 안문환(Bori Golf)이 디자인한 스카이 코스와 투어 수준의 난도를 자랑하는 레이크 코스로 구성되어 있으며, 2025-2026 현지 평일 올인 요금(2,950,000 VND 기준)을 원화로 투명하게 안내합니다. (주말/공휴일 별도 문의) [Baygolf Inbound 기준 (Sky 코스 평일 2,950,000 / Lake 코스 3,850,000 / 주말 4,250,000~5,500,000 VND)]',
     highlights: [
       '하노이 근교 최고급 36홀(스카이 18홀 + 레이크 18홀) 챔피언십 코스',
       '18홀 그린피 + 1인1캐디피 + 2인1전동카트 포함 올인 요금',
@@ -97,8 +97,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '북부',
     city: '하노이',
-    priceVND: 2200000,
-    priceKRW: vndToKrw(2200000), // 113,000원
+    priceVND: 3100000,
+    priceKRW: vndToKrw(3100000), // 159,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/vietnam_golf_resort.jpg',
     additionalImages: [
@@ -115,7 +115,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산', '대구'],
     tags: ['북부골프', 'BRG킹스아일랜드', '54홀', '하노이골프'],
     description:
-      '하노이 서쪽 36km 동모(Dong Mo) 호수 섬에 자리한 베트남 북부 최초이자 최대 규모의 54홀 명문 골프 리조트입니다. 레이크사이드, 마운틴뷰, 잭 니클라우스 2세 설계의 킹스 코스까지 세 가지 매력을 갖추었으며, 현지 평일 올인 요금(2,200,000 VND 기준)을 원화로 합리적으로 제공합니다.',
+      '하노이 서쪽 36km 동모(Dong Mo) 호수 섬에 자리한 베트남 북부 최초이자 최대 규모의 54홀 명문 골프 리조트입니다. 레이크사이드, 마운틴뷰, 잭 니클라우스 2세 설계의 킹스 코스까지 세 가지 매력을 갖추었으며, 현지 평일 올인 요금(3,100,000 VND 기준)을 원화로 합리적으로 제공합니다. [Baygolf Inbound 기준 (화~금 3,100,000 / 월 2,480,000 / 주말 3,950,000 VND)]',
     highlights: [
       '베트남 북부 최대 54홀 규모 (레이크사이드 · 마운틴뷰 · 킹스 코스)',
       '1,500헥타르 동모 호수 수변과 바비(Ba Vi) 산맥의 파노라마 뷰',
@@ -169,8 +169,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '북부',
     city: '하노이',
-    priceVND: 2150000,
-    priceKRW: vndToKrw(2150000), // 111,000원
+    priceVND: 2000000,
+    priceKRW: vndToKrw(2000000), // 103,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_north_hanoi_lake.jpg',
     additionalImages: [
@@ -186,7 +186,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산'],
     tags: ['북부골프', '치린스타CC', '27홀챔피언십', '하롱베이연계'],
     description:
-      '하노이와 하롱베이를 잇는 하이즈엉성 치린 계곡에 조성된 27홀(힐·밸리·레이크 코스) 명문 구장입니다. 좁은 페어웨이와 정교한 벙커 배치로 중상급 골퍼들에게 극찬받으며, 현지 평일 올인 요금(2,150,000 VND 기준)으로 가성비와 코스 퀄리티를 동시에 만족합니다.',
+      '하노이와 하롱베이를 잇는 하이즈엉성 치린 계곡에 조성된 27홀(힐·밸리·레이크 코스) 명문 구장입니다. 좁은 페어웨이와 정교한 벙커 배치로 중상급 골퍼들에게 극찬받으며, 현지 평일 올인 요금(2,000,000 VND 기준)으로 가성비와 코스 퀄리티를 동시에 만족합니다. [Baygolf Inbound 기준 (평일 2,000,000 / 주말 3,250,000 VND)]',
     highlights: [
       '아시안투어 및 베트남 내셔널 오픈 개최 27홀 챔피언십 코스',
       '하노이에서 하롱베이 이동 중 연계 라운딩 최적 위치',
@@ -233,8 +233,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '북부',
     city: '닌빈',
-    priceVND: 1650000,
-    priceKRW: vndToKrw(1650000), // 85,000원
+    priceVND: 1750000,
+    priceKRW: vndToKrw(1750000), // 90,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_pine_lake.jpg',
     additionalImages: [
@@ -255,7 +255,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산'],
     tags: ['북부골프', '닌빈짱안CC', '소나무힐링', '가성비최고'],
     description:
-      '유네스코 세계복합유산 닌빈의 청정 소나무 숲과 동쭈엉 호수를 둘러싼 36홀 힐링 골프장입니다. 18홀 챔피언 코스와 파3 중심의 18홀 파인 코스로 구성되어 있으며, 현지 평일 올인 요금(1,650,000 VND 기준)으로 10만원 미만대의 압도적인 가성비를 자랑합니다.',
+      '유네스코 세계복합유산 닌빈의 청정 소나무 숲과 동쭈엉 호수를 둘러싼 36홀 힐링 골프장입니다. 18홀 챔피언 코스와 파3 중심의 18홀 파인 코스로 구성되어 있으며, 현지 평일 올인 요금(1,750,000 VND 기준)으로 10만원 미만대의 압도적인 가성비를 자랑합니다. [Baygolf Baygolf 공시가 기준 (평일 1,750,000 / 주말 2,500,000 VND)]',
     highlights: [
       '2만여 그루 소나무 숲과 호수가 어우러진 "북부의 달랏" 청정 라운딩',
       '닌빈 짱안 나룻배·항무아 관광과 함께 즐기는 골프+관광 명코스',
@@ -302,8 +302,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '북부',
     city: '하롱베이',
-    priceVND: 2100000,
-    priceKRW: vndToKrw(2100000), // 108,000원
+    priceVND: 2500000,
+    priceKRW: vndToKrw(2500000), // 128,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_north_halong_bay.jpg',
     additionalImages: [
@@ -320,7 +320,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산', '대구'],
     tags: ['북부골프', 'FLC하롱베이', '하롱베이오션뷰', '인생샷골프'],
     description:
-      '세계 7대 자연경관 하롱베이의 1,900여 기암괴석을 언덕 위에서 내려다보며 티샷하는 압도적인 뷰의 18홀 챔피언십 코스입니다. 특히 8번·12번 홀은 세계 골프 매거진이 선정한 아시아 대표 절경 홀로 손꼽히며, 현지 평일 올인(2,100,000 VND 기준)으로 예약 가능합니다.',
+      '세계 7대 자연경관 하롱베이의 1,900여 기암괴석을 언덕 위에서 내려다보며 티샷하는 압도적인 뷰의 18홀 챔피언십 코스입니다. 특히 8번·12번 홀은 세계 골프 매거진이 선정한 아시아 대표 절경 홀로 손꼽히며, 현지 평일 올인(2,500,000 VND 기준)으로 예약 가능합니다. [Baygolf Only for Inbound Korean 기준 (평일 2,500,000 / 주말 3,400,000 VND)]',
     highlights: [
       '유네스코 하롱베이 석회암 군도를 정면 조망하는 환상적인 절벽 파3 시그니처 홀',
       '세계적 코스 설계사 슈미트-컬리(Schmidt-Curley)의 역동적인 마운틴 오션 레이아웃',
@@ -371,8 +371,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '중부',
     city: '다낭',
-    priceVND: 3350000,
-    priceKRW: vndToKrw(3350000), // 172,000원
+    priceVND: 3550000,
+    priceKRW: vndToKrw(3550000), // 182,000원
     duration: '18홀 라운딩 (주간/야간 선택)',
     imageUrl: '/images/golf_central_bana_hills.jpg',
     additionalImages: [
@@ -389,7 +389,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산', '대구', '청주'],
     tags: ['중부골프', '다낭바나힐CC', '아시아베스트', '야간라운딩'],
     description:
-      '세계 랭킹 1위 출신 루크 도널드가 IMG와 협업해 설계한 다낭 최고의 산악 계곡형 18홀 챔피언십 코스입니다. 다낭 공항에서 단 25분 거리이며 전 18홀 최첨단 LED 야간 조명이 완비되어 시원한 트와일라잇·나이트 골프가 가능하며, 2025-2026 평일 올인 요금(3,350,000 VND 기준)으로 제공합니다.',
+      '세계 랭킹 1위 출신 루크 도널드가 IMG와 협업해 설계한 다낭 최고의 산악 계곡형 18홀 챔피언십 코스입니다. 다낭 공항에서 단 25분 거리이며 전 18홀 최첨단 LED 야간 조명이 완비되어 시원한 트와일라잇·나이트 골프가 가능하며, 2025-2026 평일 올인 요금(3,550,000 VND 기준)으로 제공합니다. [Baygolf Inbound 기준 (평일 3,550,000 / 주말 4,000,000 VND)]',
     highlights: [
       '월드 골프 어워드 "아시아 베스트 골프 코스" 연속 수상 명문 구장',
       '전 18홀 야간 라이트 완비 — 한낮 더위를 피한 시원한 나이트 골프 가능',
@@ -436,8 +436,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '중부',
     city: '다낭',
-    priceVND: 4100000,
-    priceKRW: vndToKrw(4100000), // 211,000원
+    priceVND: 3550000,
+    priceKRW: vndToKrw(3550000), // 182,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_central_danang_links.jpg',
     additionalImages: [
@@ -454,7 +454,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산', '대구', '청주'],
     tags: ['중부골프', 'BRG다낭', '레전드다낭', '36홀명문'],
     description:
-      '다낭 미케비치 해안도로와 맞닿은 최고의 입지에 그렉 노먼 설계의 듄스(Dunes) 18홀과 잭 니클라우스 설계의 니클라우스 18홀을 모두 보유한 36홀 럭셔리 명문 구장입니다. 2025-2026 인바운드 평일 올인 요금(4,100,000 VND 기준)을 한국 원화로 투명하게 안내합니다.',
+      '다낭 미케비치 해안도로와 맞닿은 최고의 입지에 그렉 노먼 설계의 듄스(Dunes) 18홀과 잭 니클라우스 설계의 니클라우스 18홀을 모두 보유한 36홀 럭셔리 명문 구장입니다. 2025-2026 인바운드 평일 올인 요금(3,550,000 VND 기준)을 한국 원화로 투명하게 안내합니다. [Baygolf Inbound 기준 (평일 3,550,000 / 주말 4,250,000 VND)]',
     highlights: [
       '그렉 노먼 코스(16번 바다 시그니처 파3) & 잭 니클라우스 코스(플로리다 벌크헤드 스타일) 36홀',
       '다낭 공항 및 미케비치 주요 풀빌라·리조트에서 차량 15~20분 초근접',
@@ -501,8 +501,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '중부',
     city: '다낭',
-    priceVND: 3400000,
-    priceKRW: vndToKrw(3400000), // 175,000원
+    priceVND: 3700000,
+    priceKRW: vndToKrw(3700000), // 190,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/vietnam_golf_resort_1787099191979.jpg',
     additionalImages: [
@@ -520,7 +520,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산', '대구'],
     tags: ['중부골프', '몽고메리링크스', '다낭골프', '오행산뷰'],
     description:
-      '유러피언 투어 8회 상금왕 콜린 몽고메리가 설계한 다낭 해안 정통 세미-링크스 코스입니다. 모래언덕, 소나무, 거친 벙커가 자연스럽게 어우러지며 오행산(마블 마운틴)을 배경으로 쾌적한 라운딩이 가능합니다. 현지 평일 올인(3,400,000 VND 기준)을 원화로 제공합니다.',
+      '유러피언 투어 8회 상금왕 콜린 몽고메리가 설계한 다낭 해안 정통 세미-링크스 코스입니다. 모래언덕, 소나무, 거친 벙커가 자연스럽게 어우러지며 오행산(마블 마운틴)을 배경으로 쾌적한 라운딩이 가능합니다. 현지 평일 올인(3,700,000 VND 기준)을 원화로 제공합니다. [Baygolf Inbound 기준 (월~목 3,700,000 / 금~일 4,150,000 VND)]',
     highlights: [
       '다낭 시내~호이안 중간 위치로 풀빌라·리조트 접근성 최상 (약 20분)',
       '초·중급자부터 싱글 골퍼까지 모두 즐거운 밸런스 높은 18홀 세미-링크스',
@@ -567,8 +567,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '중부',
     city: '호이안',
-    priceVND: 5500000,
-    priceKRW: vndToKrw(5500000), // 283,000원
+    priceVND: 7500000,
+    priceKRW: vndToKrw(7500000), // 386,000원
     duration: '18홀 라운딩 (VIP 올인)',
     imageUrl: '/images/golf_hoiana_shores.jpg',
     additionalImages: [
@@ -585,7 +585,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산', '대구'],
     tags: ['중부골프', '호이아나쇼어스', '세계100대코스', 'VIP링크스'],
     description:
-      '골프 다이제스트 선정 "세계 100대 코스"에 이름을 올린 베트남 최고의 오션프론트 링크스 코스입니다. 참섬(Cham Island)이 한눈에 펼쳐지는 16~18번 해안 클로징 홀과 6성급 클럽하우스로 압도적인 품격을 선사합니다. 현지 프로모션 기준(5,500,000 VND, 성수기·주말 별도)으로 제공합니다.',
+      '골프 다이제스트 선정 "세계 100대 코스"에 이름을 올린 베트남 최고의 오션프론트 링크스 코스입니다. 참섬(Cham Island)이 한눈에 펼쳐지는 16~18번 해안 클로징 홀과 6성급 클럽하우스로 압도적인 품격을 선사합니다. 현지 프로모션 기준(7,500,000 VND, 성수기·주말 별도)으로 제공합니다. [Baygolf Inbound 기준 (평일·주말 7,500,000 VND)]',
     highlights: [
       '세계 100대 골프 코스 선정 · 아시아 최고급 정통 오션 링크스 18홀',
       '바닷바람과 천연 모래언덕을 정면으로 마주하는 환상적인 16~18번 오션 클로징 홀',
@@ -636,8 +636,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '중부',
     city: '후에',
-    priceVND: 3200000,
-    priceKRW: vndToKrw(3200000), // 164,000원
+    priceVND: 2750000,
+    priceKRW: vndToKrw(2750000), // 141,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/vietnam_golf_resort_1787099191979.jpg',
     additionalImages: [
@@ -655,7 +655,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산', '대구'],
     tags: ['중부골프', '라구나랑코', '닉팔도설계', '반얀트리인접'],
     description:
-      '전설의 골퍼 닉 팔도(Sir Nick Faldo)가 직접 설계한 아시아 대표 리조트 코스입니다. 18홀을 도는 동안 웅장한 열대 산맥, 실제 벼가 자라는 베트남 전통 논밭, 그리고 백사장이 펼쳐진 해안까지 세 가지 풍경을 모두 경험합니다. 현지 평일 올인(3,200,000 VND 기준)을 원화로 제공합니다.',
+      '전설의 골퍼 닉 팔도(Sir Nick Faldo)가 직접 설계한 아시아 대표 리조트 코스입니다. 18홀을 도는 동안 웅장한 열대 산맥, 실제 벼가 자라는 베트남 전통 논밭, 그리고 백사장이 펼쳐진 해안까지 세 가지 풍경을 모두 경험합니다. 현지 평일 올인(2,750,000 VND 기준)을 원화로 제공합니다. [Baygolf Inbound 기준 (평일 2,750,000 / 주말 3,350,000 VND)]',
     highlights: [
       '열대우림·계단식 논밭·해안 사구 3가지 지형을 한 라운드에 모두 경험',
       '반얀트리 & 앙사나 랑코 리조트와 연결된 최고의 프라이빗 환경',
@@ -706,8 +706,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '남부',
     city: '붕따우',
-    priceVND: 4800000,
-    priceKRW: vndToKrw(4800000), // 247,000원
+    priceVND: 3650000,
+    priceKRW: vndToKrw(3650000), // 188,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_south_hotram_bluffs.jpg',
     additionalImages: [
@@ -724,7 +724,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산'],
     tags: ['남부골프', '더블러프스호짬', '세계100대코스', '그렉노먼'],
     description:
-      '골프 다이제스트 세계 100대 코스에 당당히 선정된 베트남 남부 최고의 링크스 명문 구장입니다. 그렉 노먼이 천연 해안 모래언덕(높이 최대 50m) 위에 조각하듯 설계하여 매 홀마다 시원한 바다와 원시림을 조망합니다. 현지 평일 올인(4,800,000 VND 기준)을 원화로 투명하게 제공합니다.',
+      '골프 다이제스트 세계 100대 코스에 당당히 선정된 베트남 남부 최고의 링크스 명문 구장입니다. 그렉 노먼이 천연 해안 모래언덕(높이 최대 50m) 위에 조각하듯 설계하여 매 홀마다 시원한 바다와 원시림을 조망합니다. 현지 평일 올인(3,650,000 VND 기준)을 원화로 투명하게 제공합니다. [Baygolf Baygolf 공시가 기준 (평일 3,650,000 / 주말 4,800,000 VND)]',
     highlights: [
       '아시안투어 호짬 오픈 개최 · 세계 100대 골프 코스 선정 오션 링크스',
       '고저차 50m 천연 해안 사구 위에서 바다를 향해 날리는 압도적 티샷',
@@ -789,7 +789,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산'],
     tags: ['남부골프', '호치민골프', '떤선녓CC', '공항10분'],
     description:
-      '호치민 떤선녓 국제공항 바로 옆에 위치한 36홀(A·B·C·D 코스) 도심형 프리미엄 골프장입니다. 넬슨 & 하워스가 설계한 웅장한 클럽하우스와 완벽한 야간 조명 덕분에 한국 비즈니스 출장객 및 출국일 마지막 라운딩으로 압도적인 인기를 누립니다. 평일 올인(2,550,000 VND 기준) 원화 안내.',
+      '호치민 떤선녓 국제공항 바로 옆에 위치한 36홀(A·B·C·D 코스) 도심형 프리미엄 골프장입니다. 넬슨 & 하워스가 설계한 웅장한 클럽하우스와 완벽한 야간 조명 덕분에 한국 비즈니스 출장객 및 출국일 마지막 라운딩으로 압도적인 인기를 누립니다. 평일 올인(2,550,000 VND 기준) 원화 안내. [Baygolf Baygolf 공시가 기준 (화~금 2,550,000 / 월 2,400,000 / 피크 2,750,000 / 주말 2,850,000~3,650,000 VND)]',
     highlights: [
       '호치민 국제공항 차량 10분 · 1군 시내 20분 최고의 도심 접근성',
       '전 36홀 나이트 조명 완비 & 초대형 5성급 클럽하우스(사우나·레스토랑)',
@@ -836,8 +836,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '남부',
     city: '호치민',
-    priceVND: 2600000,
-    priceKRW: vndToKrw(2600000), // 134,000원
+    priceVND: 2300000,
+    priceKRW: vndToKrw(2300000), // 118,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_north_hanoi_lake.jpg',
     additionalImages: [
@@ -853,7 +853,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산'],
     tags: ['남부골프', '롱탄CC', '호치민36홀', '힐레이크코스'],
     description:
-      '호치민 시내에서 고속도로로 약 45분 거리, 동나이강 지류와 푸른 야자수 언덕에 펼쳐진 36홀(힐 18홀 + 레이크 18홀) 명문 구장입니다. 론 프림(Golfplan)이 설계한 정교한 워터 해저드와 최상의 페어웨이 컨디션으로 한국 골퍼들의 재방문율이 매우 높습니다. 평일 올인(2,600,000 VND 기준).',
+      '호치민 시내에서 고속도로로 약 45분 거리, 동나이강 지류와 푸른 야자수 언덕에 펼쳐진 36홀(힐 18홀 + 레이크 18홀) 명문 구장입니다. 론 프림(Golfplan)이 설계한 정교한 워터 해저드와 최상의 페어웨이 컨디션으로 한국 골퍼들의 재방문율이 매우 높습니다. 평일 올인(2,300,000 VND 기준). [Baygolf Baygolf 공시가 기준 (화~금 2,300,000 / 월 2,120,000 / 주말 3,300,000 VND)]',
     highlights: [
       '다채로운 언듈레이션의 힐(Hill) 코스 & 수려한 수변 레이크(Lake) 코스 36홀',
       '호치민 시내에서 고속도로 45분 쾌적한 접근성 & 수준 높은 캐디 서비스',
@@ -900,8 +900,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '남부',
     city: '푸꾸옥',
-    priceVND: 2200000,
-    priceKRW: vndToKrw(2200000), // 113,000원
+    priceVND: 3150000,
+    priceKRW: vndToKrw(3150000), // 162,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/vietnam_golf_resort_1787099191979.jpg',
     additionalImages: [
@@ -922,7 +922,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산'],
     tags: ['남부골프', '푸꾸옥골프', '빈펄골프푸꾸옥', 'IMG설계'],
     description:
-      '베트남 최남단 진주섬 푸꾸옥 북부 원시 열대우림과 푸른 바다 사이에 자리한 IMG 설계의 챔피언십 골프장입니다. 넓은 페어웨이와 이국적인 해안 풍경, 빈펄 리조트·사파리·그랜드월드와 인접한 최적의 휴양 인프라를 갖추었으며 평일 올인(2,200,000 VND 기준)으로 부담 없이 즐기실 수 있습니다.',
+      '베트남 최남단 진주섬 푸꾸옥 북부 원시 열대우림과 푸른 바다 사이에 자리한 IMG 설계의 챔피언십 골프장입니다. 넓은 페어웨이와 이국적인 해안 풍경, 빈펄 리조트·사파리·그랜드월드와 인접한 최적의 휴양 인프라를 갖추었으며 평일 올인(3,150,000 VND 기준)으로 부담 없이 즐기실 수 있습니다. [Baygolf Baygolf 공시가 기준 (평일 3,150,000 / 주말 3,950,000 VND)]',
     highlights: [
       '푸꾸옥 유일의 원시림 + 오션뷰 IMG 설계 챔피언십 코스',
       '빈펄 리조트·빈원더스·사파리 인접 — 비골퍼 가족 동반 여행 최적',
@@ -969,8 +969,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '남부',
     city: '달랏',
-    priceVND: 2150000,
-    priceKRW: vndToKrw(2150000), // 111,000원
+    priceVND: 2100000,
+    priceKRW: vndToKrw(2100000), // 108,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_dalat_palace_real.jpg',
     additionalImages: [
@@ -991,7 +991,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산'],
     tags: ['남부골프', '달랏골프', '달랏팰리스CC', '시원한고원골프'],
     description:
-      '해발 1,500m 고원도시 달랏의 중심 쑤언흐엉(Xuan Huong) 호수를 굽어보는 1922년 개장 백년 역사의 베트남 최고(最古) 명문 골프장입니다. 동남아에서 보기 드문 사계절 벤트그라스(Bentgrass) 그린과 연중 18~24°C의 쾌적한 가을 날씨 덕분에 여름철 한국 골퍼들에게 최고의 피서 골프 성지로 사랑받습니다. 평일 올인(2,150,000 VND 기준).',
+      '해발 1,500m 고원도시 달랏의 중심 쑤언흐엉(Xuan Huong) 호수를 굽어보는 1922년 개장 백년 역사의 베트남 최고(最古) 명문 골프장입니다. 동남아에서 보기 드문 사계절 벤트그라스(Bentgrass) 그린과 연중 18~24°C의 쾌적한 가을 날씨 덕분에 여름철 한국 골퍼들에게 최고의 피서 골프 성지로 사랑받습니다. 평일 올인(2,100,000 VND 기준). [Baygolf Baygolf 공시가 기준 (월~목 2,100,000 / 금·주말 2,500,000 VND)]',
     highlights: [
       '연중 평균 20°C — 한여름에도 땀 흘리지 않는 천혜의 고원 피서 골프',
       '동남아 희귀 최고급 벤트그라스(Bentgrass) 그린 & 100년 소나무 숲 파크랜드',
@@ -1042,8 +1042,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '북부',
     city: '하롱베이',
-    priceVND: 2650000,
-    priceKRW: vndToKrw(2650000), // 136,000원
+    priceVND: 3050000,
+    priceKRW: vndToKrw(3050000), // 157,000원
     duration: '1박 2일 (18홀 · 심야도착/출국 연계)',
     imageUrl: '/images/golf_north_halong_bay.jpg',
     additionalImages: [
@@ -1063,7 +1063,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산', '대구'],
     tags: ['스테이앤플레이', '북부골프', 'FLC하롱베이', '5성급리조트'],
     description:
-      '한국 저녁 출발·심야 도착/출국 항공 스케줄에 맞춰 유연하게 이용할 수 있는 FLC 그랜드 호텔 5성급 숙박(조식 뷔페)과 FLC 하롱베이 CC 18홀 라운딩(그린피·캐디피·전동카트) 결합 패키지입니다. 2025-2026 현지 평일 공식 프로모션(2,650,000 VND/인, 2인1실 기준)을 한국 원화로 투명하게 제공하며 2박 4일/3박 5일 연박 연장도 가능합니다.',
+      '한국 저녁 출발·심야 도착/출국 항공 스케줄에 맞춰 유연하게 이용할 수 있는 FLC 그랜드 호텔 5성급 숙박(조식 뷔페)과 FLC 하롱베이 CC 18홀 라운딩(그린피·캐디피·전동카트) 결합 패키지입니다. 2025-2026 현지 평일 공식 프로모션(3,050,000 VND/인, 2인1실 기준)을 한국 원화로 투명하게 제공하며 2박 4일/3박 5일 연박 연장도 가능합니다. [Baygolf Only for Inbound Korean 반영 (평일 3,050,000 VND/인 기준)]',
     highlights: [
       '리조트에서 클럽하우스까지 3분 — 심야 도착 체크인 후 익일 최상 컨디션 티오프',
       '5성급 FLC 그랜드 호텔 디럭스 1박 + 2인 조식 뷔페 + 인피니티 풀 이용',
@@ -1115,8 +1115,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '북부',
     city: '하노이',
-    priceVND: 3850000,
-    priceKRW: vndToKrw(3850000), // 198,000원
+    priceVND: 4000000,
+    priceKRW: vndToKrw(4000000), // 206,000원
     duration: '1박 2일 (18홀 · 심야도착/출국 연계)',
     imageUrl: '/images/golf_stay_play_resort.jpg',
     additionalImages: [
@@ -1133,7 +1133,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산', '대구'],
     tags: ['스테이앤플레이', '북부골프', '윈덤스카이레이크', '풀빌라리조트'],
     description:
-      '한국 저녁 출발·늦은 밤 하노이 도착 항공편에 최적화하여 심야 픽업 체크인 후 익일 최상의 컨디션으로 18홀 라운딩을 즐길 수 있는 스카이레이크 CC & 5성급 윈덤 리조트 결합 상품입니다. 4~8인용 프라이빗 풀빌라 업그레이드도 가능하며 평일 1인 기준(3,850,000 VND)을 원화로 안내합니다.',
+      '한국 저녁 출발·늦은 밤 하노이 도착 항공편에 최적화하여 심야 픽업 체크인 후 익일 최상의 컨디션으로 18홀 라운딩을 즐길 수 있는 스카이레이크 CC & 5성급 윈덤 리조트 결합 상품입니다. 4~8인용 프라이빗 풀빌라 업그레이드도 가능하며 평일 1인 기준(4,000,000 VND)을 원화로 안내합니다. [Baygolf Inbound 반영 (평일 4,000,000 VND/인 기준)]',
     highlights: [
       '하노이 1티어 명문 스카이레이크 CC 단지 내 5성급 윈덤 리조트 숙박 (24시 심야 체크인 대응)',
       '조식 뷔페 + 리조트 인피니티 풀 + 사우나 포함 여유로운 골프 휴양',
@@ -1181,8 +1181,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '북부',
     city: '하노이',
-    priceVND: 14800000,
-    priceKRW: vndToKrw(14800000), // 761,000원
+    priceVND: 15700000,
+    priceKRW: vndToKrw(15700000), // 807,000원
     duration: '3박 5일 (54홀 · 기내 1박)',
     imageUrl: '/images/golf_north_hanoi_lake.jpg',
     additionalImages: [
@@ -1200,7 +1200,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산', '대구'],
     tags: ['스테이앤플레이', '북부54홀', '하노이골프투어', '단독차량', '3박5일'],
     description:
-      '한국 출발 밤 비행기 스케줄(1일차 늦은 밤 노이바이 공항 도착 ➔ 4일차 라운딩·마사지·만찬 후 심야 귀국 ➔ 5일차 새벽 한국 도착)에 100% 맞춘 북부 3대 명문 54홀(스카이레이크·BRG 킹스아일랜드·치린스타) 풀패키지입니다. 하노이 5성급 3박과 단독 리무진 차량, 54홀 그린피·캐디피·카트가 모두 포함된 1인 평일 기준(14,800,000 VND) 상품입니다.',
+      '한국 출발 밤 비행기 스케줄(1일차 늦은 밤 노이바이 공항 도착 ➔ 4일차 라운딩·마사지·만찬 후 심야 귀국 ➔ 5일차 새벽 한국 도착)에 100% 맞춘 북부 3대 명문 54홀(스카이레이크·BRG 킹스아일랜드·치린스타) 풀패키지입니다. 하노이 5성급 3박과 단독 리무진 차량, 54홀 그린피·캐디피·카트가 모두 포함된 1인 평일 기준(15,700,000 VND) 상품입니다. [Baygolf Inbound 반영 (평일 15,700,000 VND/인 기준)]',
     highlights: [
       '한국인 야간 비행 3박 5일 맞춤 (1일차 심야 픽업 체크인 + 4일차 라운딩·스파·석식 후 심야 공항 샌딩)',
       '북부 3대 명문(스카이레이크 · BRG 킹스아일랜드 · 치린스타) 총 54홀 완전 정복',
@@ -1360,8 +1360,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '중부',
     city: '후에',
-    priceVND: 4400000,
-    priceKRW: vndToKrw(4400000), // 226,000원
+    priceVND: 3950000,
+    priceKRW: vndToKrw(3950000), // 203,000원
     duration: '1박 2일 (18홀 · 심야도착/출국 연계)',
     imageUrl: '/images/golf_stay_play_resort.jpg',
     additionalImages: [
@@ -1378,7 +1378,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산', '대구', '청주'],
     tags: ['스테이앤플레이', '중부골프', '라구나랑코', '앙사나반얀트리'],
     description:
-      '한국 밤 도착/출국 항공 일정과 연계하기 좋은 반얀트리 그룹 5성급 앙사나 랑코 리조트 숙박 + 닉 팔도 설계 라구나 랑코 CC 18홀 결합 상품입니다. 300m 프리폼 수영장과 전용 해변을 누리며, 현지 평일 공식 패키지(4,400,000 VND/인 기준)를 원화로 제공합니다. (반얀트리 풀빌라 및 2~3박 연박 조율 가능)',
+      '한국 밤 도착/출국 항공 일정과 연계하기 좋은 반얀트리 그룹 5성급 앙사나 랑코 리조트 숙박 + 닉 팔도 설계 라구나 랑코 CC 18홀 결합 상품입니다. 300m 프리폼 수영장과 전용 해변을 누리며, 현지 평일 공식 패키지(3,950,000 VND/인 기준)를 원화로 제공합니다. (반얀트리 풀빌라 및 2~3박 연박 조율 가능) [Baygolf Inbound 반영 (평일 3,950,000 VND/인 기준)]',
     highlights: [
       '반얀트리 그룹 5성급 앙사나 랑코 리조트 1박 + 심야 공항 도착 즉시 리조트 직행 숙면 연계',
       '닉 팔도 설계 라구나 랑코 CC 18홀 그린피 + 캐디피 + 2인1카트 올인',
@@ -1426,8 +1426,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '중부',
     city: '호이안',
-    priceVND: 6400000,
-    priceKRW: vndToKrw(6400000), // 329,000원
+    priceVND: 8400000,
+    priceKRW: vndToKrw(8400000), // 432,000원
     duration: '1박 2일 (18홀 · 심야도착/출국 연계)',
     imageUrl: '/images/golf_hoiana_shores.jpg',
     additionalImages: [
@@ -1446,7 +1446,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산', '대구'],
     tags: ['스테이앤플레이', '호이아나리조트', '세계100대코스', 'VIP골프'],
     description:
-      '세계 100대 링크스 코스 호이아나 쇼어스 CC 라운딩과 뉴월드 호이아나 비치 리조트 5성급 숙박이 결합된 VIP 스테이 앤 플레이 상품입니다. 한국 야간 항공편 심야 체크인부터 라운딩 후 6성급 클럽하우스 사우나·비치클럽 휴식·심야 공항 출국까지 매끄럽게 연계할 수 있으며 평일 기준(6,400,000 VND/인) 원화 안내합니다.',
+      '세계 100대 링크스 코스 호이아나 쇼어스 CC 라운딩과 뉴월드 호이아나 비치 리조트 5성급 숙박이 결합된 VIP 스테이 앤 플레이 상품입니다. 한국 야간 항공편 심야 체크인부터 라운딩 후 6성급 클럽하우스 사우나·비치클럽 휴식·심야 공항 출국까지 매끄럽게 연계할 수 있으며 평일 기준(8,400,000 VND/인) 원화 안내합니다. [Baygolf Inbound 반영 (평일 8,400,000 VND/인 기준)]',
     highlights: [
       '세계 100대 코스 호이아나 쇼어스 CC 18홀 VIP 라운딩 포함',
       '뉴월드 호이아나 비치 리조트 5성급 오션뷰 객실 1박 (심야 체크인 지원 + 특급 조식 뷔페)',
@@ -1494,8 +1494,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '중부',
     city: '다낭',
-    priceVND: 18500000,
-    priceKRW: vndToKrw(18500000), // 951,000원
+    priceVND: 18450000,
+    priceKRW: vndToKrw(18450000), // 948,000원
     duration: '3박 5일 (54홀 · 기내 1박)',
     imageUrl: '/images/golf_central_danang_links.jpg',
     additionalImages: [
@@ -1514,7 +1514,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산', '대구', '청주'],
     tags: ['스테이앤플레이', '다낭54홀', '다낭3대명문', 'VIP단독차량', '3박5일'],
     description:
-      '한국 골퍼 선호도 1위 다낭의 3대 명문(바나힐 CC · 레전드 BRG 다낭 · 몽고메리 링크스)을 한국 밤 비행기 스케줄(1일차 늦은 밤 다낭 도착 ➔ 4일차 라운딩·마사지·만찬 후 심야 귀국 ➔ 5일차 새벽 한국 도착)에 완벽히 맞춘 3박 5일 시그니처 골프 패키지입니다. 미케비치 5성급 리조트 3박과 VITRACO 단독 리무진이 포함되며 평일 1인 기준(18,500,000 VND)을 원화로 안내합니다.',
+      '한국 골퍼 선호도 1위 다낭의 3대 명문(바나힐 CC · 레전드 BRG 다낭 · 몽고메리 링크스)을 한국 밤 비행기 스케줄(1일차 늦은 밤 다낭 도착 ➔ 4일차 라운딩·마사지·만찬 후 심야 귀국 ➔ 5일차 새벽 한국 도착)에 완벽히 맞춘 3박 5일 시그니처 골프 패키지입니다. 미케비치 5성급 리조트 3박과 VITRACO 단독 리무진이 포함되며 평일 1인 기준(18,450,000 VND)을 원화로 안내합니다. [Baygolf Inbound 반영 (평일 18,450,000 VND/인 기준)]',
     highlights: [
       '한국인 밤 비행 3박 5일 최적화 (첫날 심야 공항 픽업 체크인 + 마지막 날 심야 출국 샌딩)',
       '다낭 3대 명문(바나힐 · 레전드 BRG · 몽고메리 링크스) 54홀 골든 라인업',
@@ -1674,8 +1674,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '남부',
     city: '붕따우',
-    priceVND: 5600000,
-    priceKRW: vndToKrw(5600000), // 288,000원
+    priceVND: 4450000,
+    priceKRW: vndToKrw(4450000), // 229,000원
     duration: '1박 2일 (18홀 · 심야도착/출국 연계)',
     imageUrl: '/images/golf_south_hotram_bluffs.jpg',
     additionalImages: [
@@ -1692,7 +1692,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산'],
     tags: ['스테이앤플레이', '남부골프', '더블러프스호짬', '인터컨티넨탈'],
     description:
-      '한국 저녁 출발·늦은 밤 호치민 탄손누트 공항 도착 항공편에 맞춰 전용 송영 연계가 가능한 인터컨티넨탈 그랜드 호짬 5성급 숙박 + 세계 100대 코스 더 블러프스 그랜드 호짬 18홀 라운딩 패키지입니다. 2025-2026 평일 기준(5,600,000 VND/인, 2인1실)을 원화로 안내합니다.',
+      '한국 저녁 출발·늦은 밤 호치민 탄손누트 공항 도착 항공편에 맞춰 전용 송영 연계가 가능한 인터컨티넨탈 그랜드 호짬 5성급 숙박 + 세계 100대 코스 더 블러프스 그랜드 호짬 18홀 라운딩 패키지입니다. 2025-2026 평일 기준(4,450,000 VND/인, 2인1실)을 원화로 안내합니다. [Baygolf Baygolf 공시가 반영 (평일 4,450,000 VND/인 기준)]',
     highlights: [
       '세계 100대 오션 링크스 더 블러프스 CC 18홀 + 5성급 인터컨티넨탈 1박 (심야 체크인 대응)',
       '호치민 공항·시내~호짬 리조트 간 전용 셔틀/단독 VIP 차량 연계 가능',
@@ -1740,8 +1740,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '남부',
     city: '푸꾸옥',
-    priceVND: 8200000,
-    priceKRW: vndToKrw(8200000), // 421,000원
+    priceVND: 10100000,
+    priceKRW: vndToKrw(10100000), // 519,000원
     duration: '2박 4일 (36홀 · 기내 1박)',
     imageUrl: '/images/vietnam_golf_resort.jpg',
     additionalImages: [
@@ -1760,7 +1760,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산'],
     tags: ['스테이앤플레이', '푸꾸옥골프', '빈펄리조트', '36홀패키지', '2박4일'],
     description:
-      '한국 출발 야간 비행 스케줄(1일차 늦은 밤 푸꾸옥 공항 도착 ➔ 3일차 2차 라운딩·스파·석식 후 심야 귀국 ➔ 4일차 새벽 한국 도착)에 딱 맞춘 푸꾸옥 빈펄 리조트 & 스파 2박(조식 포함) + 빈펄 골프 푸꾸옥 36홀 휴양 골프 패키지입니다. 평일 1인 기준(8,200,000 VND)을 한국 원화로 투명하게 안내합니다.',
+      '한국 출발 야간 비행 스케줄(1일차 늦은 밤 푸꾸옥 공항 도착 ➔ 3일차 2차 라운딩·스파·석식 후 심야 귀국 ➔ 4일차 새벽 한국 도착)에 딱 맞춘 푸꾸옥 빈펄 리조트 & 스파 2박(조식 포함) + 빈펄 골프 푸꾸옥 36홀 휴양 골프 패키지입니다. 평일 1인 기준(10,100,000 VND)을 한국 원화로 투명하게 안내합니다. [Baygolf Baygolf 공시가 반영 (평일 10,100,000 VND/인 기준)]',
     highlights: [
       '한국인 야간 비행 2박 4일 맞춤 (첫날 심야 도착 직행 체크인 + 마지막 날 심야 귀국 연계)',
       '빈펄 리조트 & 스파 푸꾸옥 5성급 2박 + 매일 조식 뷔페 포함',
@@ -1823,8 +1823,8 @@ export const GOLF_PRODUCTS: Product[] = [
     category: '골프투어',
     region: '남부',
     city: '달랏',
-    priceVND: 7900000,
-    priceKRW: vndToKrw(7900000), // 406,000원
+    priceVND: 7800000,
+    priceKRW: vndToKrw(7800000), // 401,000원
     duration: '2박 4일 (36홀 · 기내 1박)',
     imageUrl: '/images/golf_pine_lake.jpg',
     additionalImages: [
@@ -1845,7 +1845,7 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산'],
     tags: ['스테이앤플레이', '달랏골프', '달랏팰리스헤리티지', '피서골프', '2박4일'],
     description:
-      '한국 밤 출발·늦은 밤 도착/귀국 비행 일정에 맞춰 설계된 5성급 달랏 팰리스 헤리티지 호텔 2박 + 100년 명문 달랏 팰리스 CC 36홀 고품격 피서 골프 패키지입니다. 한여름에도 20°C 안팎의 쾌적한 고원 벤트그라스 그린을 만끽하며 평일 1인 기준(7,900,000 VND)을 원화로 안내합니다.',
+      '한국 밤 출발·늦은 밤 도착/귀국 비행 일정에 맞춰 설계된 5성급 달랏 팰리스 헤리티지 호텔 2박 + 100년 명문 달랏 팰리스 CC 36홀 고품격 피서 골프 패키지입니다. 한여름에도 20°C 안팎의 쾌적한 고원 벤트그라스 그린을 만끽하며 평일 1인 기준(7,800,000 VND)을 원화로 안내합니다. [Baygolf Baygolf 공시가 반영 (평일 7,800,000 VND/인 기준)]',
     highlights: [
       '한국인 야간 비행 2박 4일 맞춤 (첫날 늦은 밤 체크인 ➔ 마지막 날 라운딩·만찬 후 심야 귀국)',
       '100년 전통 5성급 달랏 팰리스 헤리티지 호텔 2박 + 클래식 조식 포함',

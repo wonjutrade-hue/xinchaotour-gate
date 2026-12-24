@@ -113,18 +113,35 @@ function mergeProductsPreservingLocal(localList: Product[], incomingList: Produc
 
     const seedProd = INITIAL_PRODUCTS_BY_ID.get(serverProd.id);
     const localHasLegacySchedule = Boolean(seedProd && isLegacyDaytimeItinerary(rawLocalProd));
-    const localProd: Product = localHasLegacySchedule && seedProd
+    const localHasLegacyGolfRate = Boolean(
+      seedProd &&
+      seedProd.category === '골프투어' &&
+      seedProd.description?.includes('[Baygolf') &&
+      !rawLocalProd.description?.includes('[Baygolf')
+    );
+    const localProd: Product = (localHasLegacySchedule || localHasLegacyGolfRate) && seedProd
       ? {
           ...rawLocalProd,
-          title: seedProd.title,
-          subTitle: seedProd.subTitle,
-          duration: seedProd.duration,
-          description: seedProd.description,
-          itinerary: seedProd.itinerary,
-          highlights: seedProd.highlights,
-          included: seedProd.included,
-          departureCities: seedProd.departureCities,
-          updatedAt: seedProd.updatedAt
+          ...(localHasLegacySchedule
+            ? {
+                title: seedProd.title,
+                subTitle: seedProd.subTitle,
+                duration: seedProd.duration,
+                description: seedProd.description,
+                itinerary: seedProd.itinerary,
+                highlights: seedProd.highlights,
+                included: seedProd.included,
+                departureCities: seedProd.departureCities,
+                updatedAt: seedProd.updatedAt
+              }
+            : {}),
+          ...(localHasLegacyGolfRate
+            ? {
+                priceVND: seedProd.priceVND,
+                priceKRW: seedProd.priceKRW,
+                description: seedProd.description
+              }
+            : {})
         }
       : rawLocalProd;
 
@@ -171,7 +188,13 @@ function mergeProductsPreservingLocal(localList: Product[], incomingList: Produc
       // Server is newer; upgrade stale photos, missing price, or legacy daytime itinerary from authoritative seed/local
       const needsPriceRestore = (!serverProd.priceKRW || serverProd.priceKRW <= 0) && localProd.priceKRW > 0;
       const needsPhotoUpgrade = (isServerDummy || serverHasStalePhoto) && Boolean(preferredSeedOrLocalImg && !isLegacyOrMismatchedUrl(preferredSeedOrLocalImg, serverProd.category));
-      if (needsPhotoUpgrade || needsPriceRestore || serverHasLegacySchedule) {
+      const serverHasLegacyGolfRate = Boolean(
+        seedProd &&
+        seedProd.category === '골프투어' &&
+        seedProd.description?.includes('[Baygolf') &&
+        !serverProd.description?.includes('[Baygolf')
+      );
+      if (needsPhotoUpgrade || needsPriceRestore || serverHasLegacySchedule || serverHasLegacyGolfRate) {
         mergedMap.set(serverProd.id, {
           ...serverProd,
           ...(needsPhotoUpgrade
@@ -198,6 +221,13 @@ function mergeProductsPreservingLocal(localList: Product[], incomingList: Produc
                 included: seedProd.included,
                 departureCities: seedProd.departureCities,
                 updatedAt: seedProd.updatedAt
+              }
+            : {}),
+          ...(serverHasLegacyGolfRate && seedProd
+            ? {
+                priceVND: seedProd.priceVND,
+                priceKRW: seedProd.priceKRW,
+                description: seedProd.description
               }
             : {})
         });
@@ -1301,7 +1331,7 @@ export default function App() {
 
                 <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
                   <p className="font-medium">
-                    베트남 현지 공식 VND 요금(18홀 그린피 · 1인 1캐디피 · 2인 1카트 포함 기준)을 한국 원(KRW)으로 환산해 표시합니다.
+                    Baygolf 공식 요금표의 <strong>Only for Inbound Korean / 외국인(Inbound) 평일 요금</strong>(18홀 그린피 · 1인 1캐디피 · 2인 1카트 포함)을 원화로 환산해 표시합니다.
                   </p>
                   <span className="font-bold text-emerald-800 whitespace-nowrap shrink-0 tabular-nums">
                     매매기준율: 100 VND ≈ {appliedRate}원
