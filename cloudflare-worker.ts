@@ -17,17 +17,19 @@ async function handleExchangeRates(): Promise<Response> {
   try {
     const res = await fetch('https://open.er-api.com/v6/latest/USD');
     const data = (await res.json()) as { rates?: { KRW?: number; VND?: number } };
-    const baseKRW = data?.rates?.KRW || 1318.85;
-    const baseVND = data?.rates?.VND || 26074.0;
-    const base100VNDInKRW = (baseKRW / baseVND) * 100;
-    const cashBuyRateKRWPer100VND = Math.round(base100VNDInKRW * 1.118 * 100) / 100;
+    const baseKRW = data?.rates?.KRW || 1338.19;
+    const baseVND = data?.rates?.VND || 26045.31;
+    const baseRateKRWPer100VND = Math.round(((baseKRW / baseVND) * 100) * 100) / 100;
+    const baseRateUSD = Math.round(baseKRW * 10) / 10;
     const rates = {
       USD: 1,
       KRW: baseKRW,
       VND: baseVND,
-      cashBuyRateKRWPer100VND,
-      cashBuyRateUSD: Math.round(baseKRW * 1.0175 * 10) / 10,
-      source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)',
+      baseRateKRWPer100VND,
+      baseRateUSD,
+      cashBuyRateKRWPer100VND: baseRateKRWPer100VND,
+      cashBuyRateUSD: baseRateUSD,
+      source: '하나은행·네이버 금융 고시 환율 (매매기준율)',
     };
     const nowStr = new Date().toLocaleTimeString('ko-KR', {
       hour: '2-digit',
@@ -44,13 +46,15 @@ async function handleExchangeRates(): Promise<Response> {
         success: true,
         rates: {
           USD: 1,
-          KRW: 1318.85,
-          VND: 26074.0,
-          cashBuyRateKRWPer100VND: 5.65,
-          cashBuyRateUSD: 1341.9,
-          source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)',
+          KRW: 1338.19,
+          VND: 26045.31,
+          baseRateKRWPer100VND: 5.14,
+          baseRateUSD: 1338.2,
+          cashBuyRateKRWPer100VND: 5.14,
+          cashBuyRateUSD: 1338.2,
+          source: '하나은행·네이버 금융 고시 환율 (매매기준율)',
         },
-        source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)',
+        source: '하나은행·네이버 금융 고시 환율 (매매기준율)',
         lastUpdated: '12:00',
       }),
       { status: 200, headers: CORS_HEADERS }

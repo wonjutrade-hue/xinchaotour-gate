@@ -2,45 +2,65 @@ export interface ExchangeRates {
   USD: number;
   KRW: number;
   VND: number;
-  cashBuyRateKRWPer100VND?: number; // 하나은행/네이버 금융 고시 현찰 살 때 환율 (100동당 약 5.85원)
-  cashBuyRateUSD?: number; // USD 현찰 살 때 환율 (스프레드 1.75% 적용)
+  baseRateKRWPer100VND?: number; // 하나은행·네이버 금융 고시 매매기준율 (100동당 원화)
+  baseRateUSD?: number; // USD 매매기준율 (스프레드 미적용)
+  cashBuyRateKRWPer100VND?: number; // 하위 호환용 별칭 (매매기준율과 동일)
+  cashBuyRateUSD?: number; // 하위 호환용 별칭 (매매기준율과 동일)
   lastUpdated?: string;
   source?: string;
 }
 
-// 기본 고시 기준: 100동당 현찰 살 때 5.65원 (1동 = 0.0565원)
-export const DEFAULT_CASH_BUY_KRW_PER_100_VND = 5.65;
+// 기본 고시 매매기준율: 100동당 5.14원 (1동 = 0.0514원, 1,000원 ≒ 19,455동)
+export const DEFAULT_BASE_RATE_KRW_PER_100_VND = 5.14;
+export const DEFAULT_CASH_BUY_KRW_PER_100_VND = DEFAULT_BASE_RATE_KRW_PER_100_VND;
 
 export const DEFAULT_RATES: ExchangeRates = {
   USD: 1,
-  KRW: 1318.85,
-  VND: 26074.0,
-  cashBuyRateKRWPer100VND: DEFAULT_CASH_BUY_KRW_PER_100_VND,
-  cashBuyRateUSD: Math.round(1318.85 * 1.0175 * 10) / 10,
-  source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)',
+  KRW: 1338.19,
+  VND: 26045.31,
+  baseRateKRWPer100VND: DEFAULT_BASE_RATE_KRW_PER_100_VND,
+  baseRateUSD: 1338.2,
+  cashBuyRateKRWPer100VND: DEFAULT_BASE_RATE_KRW_PER_100_VND,
+  cashBuyRateUSD: 1338.2,
+  source: '하나은행·네이버 금융 고시 환율 (매매기준율)',
   lastUpdated: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })
 };
+
+function buildBaseRates(baseKRW: number, baseVND: number, lastUpdated?: string): ExchangeRates {
+  const base100VNDInKRW = Math.round(((baseKRW / baseVND) * 100) * 100) / 100;
+  const baseUSD = Math.round(baseKRW * 10) / 10;
+  return {
+    USD: 1,
+    KRW: baseKRW,
+    VND: baseVND,
+    baseRateKRWPer100VND: base100VNDInKRW,
+    baseRateUSD: baseUSD,
+    cashBuyRateKRWPer100VND: base100VNDInKRW,
+    cashBuyRateUSD: baseUSD,
+    source: '하나은행·네이버 금융 고시 환율 (매매기준율)',
+    lastUpdated: lastUpdated || new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })
+  };
+}
+
+export function getRatePer100VND(rates?: ExchangeRates): number {
+  if (rates?.baseRateKRWPer100VND && rates.baseRateKRWPer100VND > 0) {
+    return rates.baseRateKRWPer100VND;
+  }
+  if (rates?.KRW && rates?.VND && rates.VND > 0) {
+    return Math.round(((rates.KRW / rates.VND) * 100) * 100) / 100;
+  }
+  return DEFAULT_BASE_RATE_KRW_PER_100_VND;
+}
 
 export async function getLiveExchangeRates(): Promise<ExchangeRates> {
   try {
     const res = await fetch('/api/exchange-rates');
     const data = await res.json();
     if (data.success && data.rates) {
-      const baseKRW = data.rates.KRW || 1318.85;
-      const baseVND = data.rates.VND || 26074.0;
-      // 베트남 동 현찰 살 때 스프레드는 은행 고시 기준 11.8% 가산
-      const base100VNDInKRW = (baseKRW / baseVND) * 100;
-      const cashBuyRate = data.rates.cashBuyRateKRWPer100VND || (base100VNDInKRW * 1.118);
-
-      return {
-        USD: data.rates.USD || 1,
-        KRW: baseKRW,
-        VND: baseVND,
-        cashBuyRateKRWPer100VND: Math.round(cashBuyRate * 100) / 100,
-        cashBuyRateUSD: data.rates.cashBuyRateUSD || Math.round(baseKRW * 1.0175 * 10) / 10,
-        source: data.source || '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)',
-        lastUpdated: data.lastUpdated || new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })
-      };
+      const baseKRW = data.rates.KRW || 1338.19;
+      const baseVND = data.rates.VND || 26045.31;
+      // 서버 응답이 구버전 스프레드를 포함하더라도 KRW/VND로 매매기준율을 직접 산출
+      return buildBaseRates(baseKRW, baseVND, data.lastUpdated);
     }
   } catch (err) {
     console.warn('Failed to fetch rates from server endpoint, using fallback client fetch');
@@ -51,20 +71,9 @@ export async function getLiveExchangeRates(): Promise<ExchangeRates> {
     const clientRes = await fetch('https://open.er-api.com/v6/latest/USD');
     const clientData = await clientRes.json();
     if (clientData.rates) {
-      const baseKRW = clientData.rates.KRW || 1318.85;
-      const baseVND = clientData.rates.VND || 26074.0;
-      const base100VNDInKRW = (baseKRW / baseVND) * 100;
-      const cashBuyRate = base100VNDInKRW * 1.118; // 현찰 살 때 스프레드 11.8%
-
-      return {
-        USD: 1,
-        KRW: baseKRW,
-        VND: baseVND,
-        cashBuyRateKRWPer100VND: Math.round(cashBuyRate * 100) / 100,
-        cashBuyRateUSD: Math.round(baseKRW * 1.0175 * 10) / 10,
-        source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)',
-        lastUpdated: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })
-      };
+      const baseKRW = clientData.rates.KRW || 1338.19;
+      const baseVND = clientData.rates.VND || 26045.31;
+      return buildBaseRates(baseKRW, baseVND);
     }
   } catch (err) {
     console.warn('Client exchange rate fetch fallback failed, using defaults');
@@ -73,23 +82,21 @@ export async function getLiveExchangeRates(): Promise<ExchangeRates> {
   return DEFAULT_RATES;
 }
 
-// Convert KRW to VND (1,000 KRW = X VND) based on cash buying rate
+// Convert KRW to VND (1,000 KRW = X VND) based on mid-market base rate (매매기준율)
 export function calculateVNDFromKRW(krw: number, rates?: ExchangeRates): number {
-  const cashBuyRate100 = rates?.cashBuyRateKRWPer100VND || DEFAULT_CASH_BUY_KRW_PER_100_VND;
-  // krw / (cashBuyRate100 / 100)
-  const vnd = (krw / cashBuyRate100) * 100;
+  const rate100 = getRatePer100VND(rates);
+  const vnd = (krw / rate100) * 100;
   return Math.round(vnd);
 }
 
-// Convert VND to KRW based on "현찰 살 때" (Cash Buying) exchange rate
-// 하나은행/네이버 금융 기준 베트남 동 현찰 살 때 환율 적용 (1,000원 단위 반올림)
+// Convert VND to KRW based on mid-market base rate (매매기준율, 1,000원 단위 반올림)
 export function calculateKRWFromVND(vnd: number, rates?: ExchangeRates): number {
-  const cashBuyRate100 = rates?.cashBuyRateKRWPer100VND || DEFAULT_CASH_BUY_KRW_PER_100_VND;
-  const krw = (vnd / 100) * cashBuyRate100;
+  const rate100 = getRatePer100VND(rates);
+  const krw = (vnd / 100) * rate100;
   return Math.round(krw / 1000) * 1000;
 }
 
-// Resolve displayed Korean Won price for any product strictly using "현찰 살 때" rate from VND
+// Resolve displayed Korean Won price for any product strictly using 매매기준율 from VND
 export function getCashBuyKRWPrice(
   product: { priceKRW?: number; priceVND?: number } | null | undefined,
   rates?: ExchangeRates
@@ -104,9 +111,9 @@ export function getCashBuyKRWPrice(
   return 0;
 }
 
-// Convert KRW to USD (현찰 살 때 기준)
+// Convert KRW to USD (매매기준율 기준)
 export function calculateUSDFromKRW(krw: number, rates?: ExchangeRates): number {
-  const usdRate = rates?.cashBuyRateUSD || (rates?.KRW ? rates.KRW * 1.0175 : 1342);
+  const usdRate = rates?.baseRateUSD || rates?.KRW || 1338.2;
   return Math.round(krw / usdRate);
 }
 
@@ -122,4 +129,5 @@ export function formatVND(amount: number): string {
 export function formatUSD(amount: number): string {
   return '$' + amount.toLocaleString('en-US');
 }
+
 

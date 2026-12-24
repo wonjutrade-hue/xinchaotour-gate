@@ -1,5 +1,4 @@
 import { Product } from '../types';
-import { getDestinationPhotoPool } from './imageFallback';
 
 export const SIMPLE_PAGE_PRODUCTS_KEY = 'xinchao_simple_page_products_override';
 export const SIMPLE_PAGE_CUSTOMIZED_FLAG = 'xinchao_simple_page_is_customized';
@@ -38,14 +37,6 @@ export function getSimplePageProducts(mainProducts: Product[]): Product[] {
                 additionalImages: mainMatch.additionalImages || p.additionalImages
               };
             }
-          }
-          if (currentPhotos.length < 6) {
-            const pool = getDestinationPhotoPool(p.category, p.city);
-            const enrichedSubs = Array.from(new Set([...(p.additionalImages || []), ...pool])).slice(0, 6);
-            return {
-              ...p,
-              additionalImages: enrichedSubs
-            };
           }
           return p;
         });

@@ -89,45 +89,6 @@ interface AdminModeProps {
   initialTab?: 'products' | 'inquiries' | 'analytics' | 'guide' | 'simple_page' | 'cost_estimates';
 }
 
-// Preset high quality Vietnam travel photos for 1-click selection
-const HIGH_RES_VIETNAM_PRESETS = [
-  { label: '다낭 오션비치 독채 풀빌라', url: '/images/vietnam_beach_villa.jpg', category: '풀빌라' },
-  { label: '시티 프라이빗 대저택 풀빌라', url: '/images/vietnam_city_villa.jpg', category: '풀빌라' },
-  { label: '미케비치 에메랄드 풀빌라', url: '/images/vietnam_beach_villa_1787099211528.jpg', category: '풀빌라' },
-  { label: '다낭 시티 럭셔리 빌라', url: '/images/vietnam_city_villa_1787099231914.jpg', category: '풀빌라' },
-  { label: '미케비치 비치프론트 오션뷰', url: '/images/mykhe_beach.jpg', category: '자유여행' },
-  { label: '다낭 바나힐 골든브릿지', url: '/images/danang_golden_bridge.jpg', category: '추천패키지' },
-  { label: '다낭 용다리 & 시티 야경', url: '/images/danang_city_dragon.jpg', category: '추천패키지' },
-  { label: '나트랑 오션베이 해변', url: '/images/nhatrang_ocean_bay_1787097818318.jpg', category: '자유여행' },
-  { label: '하롱베이 에메랄드 크루즈', url: '/images/halong_emerald_cruise_1787097807698.jpg', category: '추천패키지' },
-  { label: '호이안 올드타운 투본강 유등', url: '/images/hoian_lantern_night_1787097792559.jpg', category: '추천패키지' },
-  { label: '베트남 챔피언십 골프 리조트', url: '/images/vietnam_golf_resort.jpg', category: '골프투어' },
-  { label: '호이아나 쇼어스 명문 골프코스', url: '/images/golf_hoiana_shores.jpg', category: '골프투어' },
-  { label: '사파 판시판 & 계단식 논', url: '/images/sapa_fansipan_terraces_1786458401102.jpg', category: '자유여행' },
-  { label: '달랏 고원 호수 & 플라워', url: '/images/dalat_flower_garden.jpg', category: '자유여행' },
-  { label: '무이네 화이트 샌듄 사막', url: '/images/muine_sand_dunes_1787098437757.jpg', category: '자유여행' },
-  { label: '푸꾸옥 선셋 케이블카', url: '/images/phuquoc_sunset_cablecar_1787098424693.jpg', category: '자유여행' },
-];
-
-const PRESET_PHOTOS = [
-  { label: '다낭 미케비치 독채 풀빌라', url: '/images/villa_danang_mykhe_6bed.jpg', category: '풀빌라' },
-  { label: '럭셔리 오션비치 풀빌라', url: '/images/vietnam_beach_villa.jpg', category: '풀빌라' },
-  { label: '모던 프라이빗 시티 대저택', url: '/images/vietnam_city_villa.jpg', category: '풀빌라' },
-  { label: '하롱베이 5성 럭셔리 크루즈', url: '/images/halong_cruise.jpg', category: '추천패키지' },
-  { label: '하노이 호안끼엠 & 응옥선 사당', url: '/images/hanoi_lake_view.jpg', category: '추천패키지' },
-  { label: '호이안 올드타운 유등 야경', url: '/images/hoian_lantern_night_1787097792559.jpg', category: '추천패키지' },
-  { label: '다낭 바나힐 골든브릿지 & 구름마을', url: '/images/banahills_clouds.jpg', category: '추천패키지' },
-  { label: '다낭 BRG / 몽고메리 명문 골프', url: '/images/golf_central_danang_links.jpg', category: '골프투어' },
-  { label: '호이아나 쇼어스 명문 골프', url: '/images/golf_hoiana_shores.jpg', category: '골프투어' },
-  { label: '달랏 팰리스 고원 소나무 골프', url: '/images/golf_dalat_palace_real.jpg', category: '골프투어' },
-  { label: '푸꾸옥 그랜드월드 & 혼텀 케이블카', url: '/images/phuquoc_grand_world.jpg', category: '자유여행' },
-  { label: '참섬 청정 산호초 스노클링', url: '/images/coral_reef_fish.jpg', category: '자유여행' },
-  { label: '꾸이년 에오조 절벽 & 푸옌 주상절리', url: '/images/quynhon_eogio.jpg', category: '자유여행' },
-  { label: '퐁냐케방 국립공원 천연동굴', url: '/images/phong_nha_cave.jpg', category: '자유여행' },
-  { label: '사파 판시판 정상 구름바다', url: '/images/sapa_fansipan_clouds.jpg', category: '자유여행' },
-  { label: '호치민 중앙우체국 & 사이공 도심', url: '/images/saigon_post_office.jpg', category: '자유여행' },
-];
-
 const POPULAR_TAGS = [
   '#가족여행', '#효도여행', '#노쇼핑', '#노옵션', '#단독차량', '#한국어가이드',
   '#전용풀빌라', '#오션뷰', '#명문골프', '#5성급호텔', '#미식투어', '#전일정식사포함',
@@ -1044,23 +1005,6 @@ export const AdminMode: React.FC<AdminModeProps> = ({
     }
   };
 
-  // Select preset photo for current editing product or start new product
-  const handleSelectPresetPhoto = (photoUrl: string) => {
-    if (editingProduct && isEditorOpen) {
-      setEditingProduct({
-        ...editingProduct,
-        imageUrl: photoUrl
-      });
-      showNotification('📸 대표 사진이 성공적으로 적용되었습니다.');
-    } else {
-      handleCreateNewProduct('추천패키지');
-      setTimeout(() => {
-        setEditingProduct(prev => prev ? { ...prev, imageUrl: photoUrl } : null);
-      }, 50);
-      showNotification('📸 선택한 고화질 사진으로 새 상품 등록을 시작합니다.');
-    }
-  };
-
   // Open Editor to Edit Existing Product
   const handleEditProduct = (product: Product) => {
     // Deep clone to prevent direct state mutation before saving
@@ -1800,7 +1744,7 @@ export const AdminMode: React.FC<AdminModeProps> = ({
               </span>
               {liveKRW > 0 && (
                 <span className="text-slate-400 text-[11px]">
-                  ({formatVND(liveVND)} · 살 때 기준)
+                  ({formatVND(liveVND)} · 매매기준율)
                 </span>
               )}
               <span className="text-amber-400 flex items-center gap-0.5 text-[11px]">
@@ -2672,7 +2616,6 @@ export const AdminMode: React.FC<AdminModeProps> = ({
         {adminTab === 'guide' && (
           <AdminProductGuide
             onLoadTemplate={handleLoadTemplate}
-            onSelectPresetPhoto={handleSelectPresetPhoto}
           />
         )}
 
@@ -2892,53 +2835,27 @@ export const AdminMode: React.FC<AdminModeProps> = ({
                       </div>
                     </div>
 
-                    {/* Quick Preset Selector for 1-click photo choice */}
-                    <div className="space-y-2 pt-1 border-t border-slate-800/80">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-amber-300 flex items-center gap-1.5">
-                          <span>✨ 베트남 추천 고화질 사진에서 1초 선택:</span>
-                        </span>
-                        <span className="text-[11px] text-slate-400">클릭 시 즉시 대표 사진으로 적용</span>
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {HIGH_RES_VIETNAM_PRESETS.slice(0, 8).map((preset, idx) => (
-                          <button
-                            key={idx}
-                            type="button"
-                            onClick={() => {
-                              setEditingProduct(prev => {
-                                if (!prev) return prev;
-                                const old = prev.imageUrl;
-                                const subs = prev.additionalImages || [];
-                                const keepOld = old && old !== preset.url && !subs.includes(old);
-                                return {
-                                  ...prev,
-                                  imageUrl: preset.url,
-                                  additionalImages: keepOld ? [old, ...subs] : subs
-                                };
-                              });
-                              showNotification(`📸 "${preset.label}" 사진이 대표 사진으로 설정되었습니다!`);
-                            }}
-                            className={`px-2.5 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer border ${
-                              editingProduct.imageUrl === preset.url
-                                ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-md scale-102 font-black'
-                                : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700'
-                            }`}
-                          >
-                            <span>{preset.label}</span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
                     {/* Existing Gallery Photos Quick Promote */}
                     {(editingProduct.additionalImages || []).filter(Boolean).length > 0 && (
                       <div className="space-y-2 pt-1 border-t border-slate-800/80">
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
                           <span className="text-xs font-bold text-teal-300 flex items-center gap-1.5">
                             <span>📁 등록된 갤러리 사진 중 대표 사진으로 지정:</span>
                           </span>
-                          <span className="text-[11px] text-slate-400">원하는 사진을 클릭하면 대표 사진으로 바뀝니다</span>
+                          <div className="flex items-center gap-2">
+                            <span className="text-[11px] text-slate-400 hidden sm:inline">원하는 사진을 클릭하면 대표 사진으로 바뀝니다</span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingProduct(prev => prev ? { ...prev, additionalImages: [] } : prev);
+                                showNotification('🧹 이 상품의 갤러리 사진이 모두 비워졌습니다. 실제 사진만 올려주세요.');
+                              }}
+                              className="px-2.5 py-1 rounded-lg bg-rose-950/70 hover:bg-rose-800 text-rose-300 hover:text-white text-[11px] font-bold border border-rose-500/40 flex items-center gap-1 cursor-pointer transition-colors"
+                            >
+                              <Trash2 className="w-3 h-3" />
+                              <span>갤러리 전체 비우기</span>
+                            </button>
+                          </div>
                         </div>
                         <div className="flex flex-wrap gap-2">
                           {(editingProduct.additionalImages || []).filter(Boolean).map((subImg, sIdx) => (
@@ -3519,47 +3436,6 @@ export const AdminMode: React.FC<AdminModeProps> = ({
                           )}
                         </div>
                       </div>
-
-                      {/* Vietnam High-res Presets for 1-Click Set */}
-                      <div>
-                        <div className="text-xs font-bold text-amber-300 flex items-center gap-1 mb-1.5">
-                          <Sparkles className="w-3.5 h-3.5" />
-                          <span>추천 베트남 고화질 사진에서 1초 만에 대표 사진 선택:</span>
-                        </div>
-                        <div className="flex flex-wrap gap-1.5">
-                          {HIGH_RES_VIETNAM_PRESETS.map((preset, pIdx) => {
-                            const isCurrent = editingProduct.imageUrl === preset.url;
-                            return (
-                              <button
-                                key={pIdx}
-                                type="button"
-                                onClick={() => {
-                                  setEditingProduct(prev => {
-                                    if (!prev) return prev;
-                                    const old = prev.imageUrl;
-                                    const subs = prev.additionalImages || [];
-                                    const keepOld = old && old !== preset.url && !subs.includes(old);
-                                    return {
-                                      ...prev,
-                                      imageUrl: preset.url,
-                                      additionalImages: keepOld ? [old, ...subs] : subs
-                                    };
-                                  });
-                                  showNotification(`📸 "${preset.label}" 사진이 대표 사진으로 지정되었습니다!`);
-                                }}
-                                className={`px-2.5 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer border ${
-                                  isCurrent
-                                    ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-md font-black scale-102'
-                                    : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700'
-                                }`}
-                              >
-                                <span>{preset.label}</span>
-                                {isCurrent && <span className="text-[10px] bg-slate-950 text-amber-400 px-1 rounded font-bold">대표</span>}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
                     </div>
                   </div>
 
@@ -3623,16 +3499,31 @@ export const AdminMode: React.FC<AdminModeProps> = ({
 
                   {/* 2. Registered Photos List & Gallery Arrangement */}
                   <div className="space-y-3 pt-2">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
                       <span className="font-bold text-slate-200 text-sm flex items-center gap-2">
                         <span>현재 등록된 사진 목록</span>
                         <span className="text-xs bg-slate-800 text-amber-400 px-2.5 py-0.5 rounded-full font-black border border-slate-700">
                           총 {(editingProduct.additionalImages?.length || 0) + (editingProduct.imageUrl ? 1 : 0)}장
                         </span>
                       </span>
-                      <span className="text-[11px] text-slate-500 hidden sm:inline">
-                        마우스 오버 시 대표 사진 지정, 순서 이동, 삭제가 가능합니다.
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className="text-[11px] text-slate-500 hidden sm:inline">
+                          마우스 오버 시 대표 사진 지정, 순서 이동, 삭제가 가능합니다.
+                        </span>
+                        {(editingProduct.additionalImages?.length || 0) > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditingProduct(prev => prev ? { ...prev, additionalImages: [] } : prev);
+                              showNotification('🧹 추가 갤러리 사진이 모두 삭제되었습니다. 실제 사진만 올려주세요.');
+                            }}
+                            className="px-2.5 py-1 rounded-lg bg-rose-950/70 hover:bg-rose-800 text-rose-300 hover:text-white text-[11px] font-bold border border-rose-500/40 flex items-center gap-1 cursor-pointer transition-colors"
+                          >
+                            <Trash2 className="w-3 h-3" />
+                            <span>추가 갤러리 전체 삭제</span>
+                          </button>
+                        )}
+                      </div>
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
@@ -3771,38 +3662,6 @@ export const AdminMode: React.FC<AdminModeProps> = ({
                         <Plus className="w-6 h-6 group-hover:scale-110 transition-transform" />
                         <span className="text-[11px] font-bold">+ 사진 추가</span>
                       </button>
-                    </div>
-                  </div>
-
-                  {/* 4. 1-Click High Quality Presets */}
-                  <div className="space-y-3 pt-4 border-t border-slate-800">
-                    <span className="font-bold text-slate-300 block text-xs">
-                      ✨ 고화질 베트남 프리셋 사진 원클릭 추가
-                    </span>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
-                      {PRESET_PHOTOS.map((item, idx) => (
-                        <div
-                          key={idx}
-                          onClick={() => {
-                            setEditingProduct(prev => {
-                              if (!prev) return prev;
-                              if (!prev.imageUrl) return { ...prev, imageUrl: item.url };
-                              const subs = prev.additionalImages || [];
-                              if (!subs.includes(item.url)) {
-                                return { ...prev, additionalImages: [...subs, item.url] };
-                              }
-                              return prev;
-                            });
-                            showNotification(`📸 "${item.label}" 사진이 추가되었습니다.`);
-                          }}
-                          className="group relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 hover:border-amber-400 cursor-pointer transition-all aspect-video shadow-sm"
-                        >
-                          <img src={item.url} alt={item.label} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-2">
-                            <span className="text-[10px] font-bold text-white leading-tight truncate">{item.label}</span>
-                          </div>
-                        </div>
-                      ))}
                     </div>
                   </div>
 

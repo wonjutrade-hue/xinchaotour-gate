@@ -42,7 +42,7 @@ import {
 } from 'lucide-react';
 import { ExchangeRates, getCashBuyKRWPrice } from '../lib/exchangeRate';
 import { getKakaoDirectLink, handleOpenKakaoTalkDirect } from '../constants';
-import { getProductFallbackImage, getDestinationPhotoPool } from '../lib/imageFallback';
+import { getProductFallbackImage } from '../lib/imageFallback';
 
 interface ProductDetailPageProps {
   product: Product;
@@ -75,11 +75,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   const subImages = product.additionalImages || (product as any).galleryImages || (product as any).images || [];
   const rawImages = [product.imageUrl, ...subImages].filter((img): img is string => Boolean(img && img.trim().length > 0 && img !== 'VILLA_PHOTO_DATA'));
   const fallbackImg = getProductFallbackImage(product.category, product.city);
-  let allImages = rawImages.length > 0 ? Array.from(new Set(rawImages)) : [fallbackImg];
-  if (allImages.length < 6) {
-    const pool = getDestinationPhotoPool(product.category, product.city);
-    allImages = Array.from(new Set([...allImages, ...pool]));
-  }
+  const allImages = rawImages.length > 0 ? Array.from(new Set(rawImages)) : [fallbackImg];
 
   const validIndex = currentImgIndex >= 0 && currentImgIndex < allImages.length ? currentImgIndex : 0;
   const currentPhoto = allImages[validIndex] || fallbackImg;
@@ -119,7 +115,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
   const displaySubtitle = product.subTitle || (product as any).subtitle || '';
 
-  // Real-time calculated KRW strictly using "현찰 살 때" (Cash Buying) exchange rate from VND
+  // Real-time calculated KRW strictly using mid-market base rate (매매기준율) from VND
   const displayKRW = getCashBuyKRWPrice(product, exchangeRates);
 
   const handleShare = () => {
@@ -257,8 +253,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           )}
         </div>
 
-        {/* 3. AIRBNB-STYLE 5-PHOTO GRID GALLERY */}
-        {allImages.length > 0 ? (
+        {/* 3. GALLERY: 5-PHOTO GRID WHEN >= 5 REAL PHOTOS, CLEAN VIEWER WHEN 1-4 */}
+        {allImages.length >= 5 ? (
           <section className="relative rounded-3xl overflow-hidden shadow-md bg-slate-900">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-2 aspect-video md:aspect-[2.2/1] max-h-[500px]">
               {/* Big Main Image (Col 1-2) */}
@@ -281,22 +277,22 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               {/* Sub-Images 1 & 2 (Col 3) */}
               <div className="hidden md:grid grid-rows-2 gap-2">
                 <div
-                  onClick={() => handleOpenPhotoTour(1 % allImages.length, 'slide')}
+                  onClick={() => handleOpenPhotoTour(1, 'slide')}
                   className="relative group cursor-pointer overflow-hidden bg-slate-900"
                 >
                   <img
-                    src={allImages[1] || allImages[0]}
+                    src={allImages[1]}
                     alt=""
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
                 <div
-                  onClick={() => handleOpenPhotoTour(2 % allImages.length, 'slide')}
+                  onClick={() => handleOpenPhotoTour(2, 'slide')}
                   className="relative group cursor-pointer overflow-hidden bg-slate-900"
                 >
                   <img
-                    src={allImages[2] || allImages[1] || allImages[0]}
+                    src={allImages[2]}
                     alt=""
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -307,22 +303,22 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               {/* Sub-Images 3 & 4 (Col 4) */}
               <div className="hidden md:grid grid-rows-2 gap-2">
                 <div
-                  onClick={() => handleOpenPhotoTour(3 % allImages.length, 'slide')}
+                  onClick={() => handleOpenPhotoTour(3, 'slide')}
                   className="relative group cursor-pointer overflow-hidden bg-slate-900"
                 >
                   <img
-                    src={allImages[3] || allImages[0]}
+                    src={allImages[3]}
                     alt=""
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
                 <div
-                  onClick={() => handleOpenPhotoTour(4 % allImages.length, 'slide')}
+                  onClick={() => handleOpenPhotoTour(4, 'slide')}
                   className="relative group cursor-pointer overflow-hidden bg-slate-900"
                 >
                   <img
-                    src={allImages[4] || allImages[1] || allImages[0]}
+                    src={allImages[4]}
                     alt=""
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -339,6 +335,48 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               <Grid className="w-4 h-4 text-teal-700" />
               <span>사진 {allImages.length}장 모두 보기</span>
             </button>
+          </section>
+        ) : allImages.length > 0 ? (
+          <section className="space-y-2">
+            <div
+              onClick={() => handleOpenPhotoTour(validIndex, 'slide')}
+              className="relative rounded-3xl overflow-hidden shadow-md bg-slate-900 aspect-video max-h-[480px] w-full cursor-pointer group"
+            >
+              <img
+                src={currentPhoto}
+                alt={product.title}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500"
+              />
+              {allImages.length > 1 && (
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleOpenPhotoTour(0, 'grid');
+                  }}
+                  className="absolute bottom-4 right-4 bg-white/95 hover:bg-white text-slate-900 px-4 py-2 rounded-2xl font-black text-xs sm:text-sm shadow-xl flex items-center gap-2 backdrop-blur-md border border-slate-200 cursor-pointer z-10"
+                >
+                  <Grid className="w-4 h-4 text-teal-700" />
+                  <span>사진 {allImages.length}장 보기</span>
+                </button>
+              )}
+            </div>
+            {allImages.length > 1 && (
+              <div className="flex gap-2 overflow-x-auto pb-1">
+                {allImages.map((img, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setCurrentImgIndex(idx)}
+                    className={`relative w-24 h-16 rounded-xl overflow-hidden shrink-0 border-2 cursor-pointer transition ${
+                      validIndex === idx ? 'border-teal-600 shadow-sm' : 'border-transparent opacity-75 hover:opacity-100'
+                    }`}
+                  >
+                    <img src={img} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
           </section>
         ) : (
           <section className="rounded-3xl overflow-hidden shadow-xs bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 p-10 text-center text-white space-y-3 border border-slate-800">
@@ -908,7 +946,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     {isVilla ? '단독 풀빌라 직영 특가' : '실시간 최저가 보장'}
                   </span>
                   <span className="text-[11px] text-amber-700 font-bold bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
-                    현찰 살 때 환율 기준
+                    매매기준율 기준
                   </span>
                 </div>
 

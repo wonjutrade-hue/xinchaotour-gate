@@ -362,14 +362,16 @@ let siteSettings: any = loadStoredSettings();
 let analyticsData: StoredAnalytics = loadStoredAnalytics();
 let lastDataSyncTimestamp = Date.now();
 
-// Live Exchange Rates Cache (현찰 살 때 기준)
+// Live Exchange Rates Cache (매매기준율 기준)
 let cachedRates = {
   USD: 1,
-  KRW: 1318.85,
-  VND: 26074.0,
-  cashBuyRateKRWPer100VND: 5.65,
-  cashBuyRateUSD: 1341.9,
-  source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)'
+  KRW: 1338.19,
+  VND: 26045.31,
+  baseRateKRWPer100VND: 5.14,
+  baseRateUSD: 1338.2,
+  cashBuyRateKRWPer100VND: 5.14,
+  cashBuyRateUSD: 1338.2,
+  source: '하나은행·네이버 금융 고시 환율 (매매기준율)'
 };
 let lastRateFetch = 0;
 
@@ -382,19 +384,21 @@ async function fetchLiveExchangeRates() {
     const res = await fetch('https://open.er-api.com/v6/latest/USD');
     const data: any = await res.json();
     if (data && data.rates) {
-      const baseKRW = data.rates.KRW || 1352.5;
-      const baseVND = data.rates.VND || 25450.0;
-      const base100VNDInKRW = (baseKRW / baseVND) * 100;
-      // 은행 고시 베트남 동 현찰 살 때 환전 스프레드 11.8%
-      const cashBuyRate = base100VNDInKRW * 1.118;
-      
+      const baseKRW = data.rates.KRW || 1338.19;
+      const baseVND = data.rates.VND || 26045.31;
+      // 매매기준율 (스프레드 미적용)
+      const base100VNDInKRW = Math.round(((baseKRW / baseVND) * 100) * 100) / 100;
+      const baseUSD = Math.round(baseKRW * 10) / 10;
+
       cachedRates = {
         USD: 1,
         KRW: baseKRW,
         VND: baseVND,
-        cashBuyRateKRWPer100VND: Math.round(cashBuyRate * 100) / 100,
-        cashBuyRateUSD: Math.round(baseKRW * 1.0175 * 10) / 10,
-        source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)'
+        baseRateKRWPer100VND: base100VNDInKRW,
+        baseRateUSD: baseUSD,
+        cashBuyRateKRWPer100VND: base100VNDInKRW,
+        cashBuyRateUSD: baseUSD,
+        source: '하나은행·네이버 금융 고시 환율 (매매기준율)'
       };
       lastRateFetch = now;
     }

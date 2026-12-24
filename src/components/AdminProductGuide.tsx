@@ -226,18 +226,6 @@ export const AdminProductGuide: React.FC<AdminProductGuideProps> = ({
           <MapPin className="w-4 h-4" />
           <span>3. 주요 7대 도시별 핵심 키워드</span>
         </button>
-
-        <button
-          onClick={() => setActiveGuideTab('photos')}
-          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center gap-2 transition-all cursor-pointer ${
-            activeGuideTab === 'photos'
-              ? 'bg-amber-400 text-slate-950 shadow-md'
-              : 'text-slate-400 hover:text-white hover:bg-slate-800'
-          }`}
-        >
-          <ImageIcon className="w-4 h-4" />
-          <span>4. 저작권 안심 고화질 사진관 ({COPYRIGHT_FREE_PHOTO_LIBRARY.length})</span>
-        </button>
       </div>
 
       {/* ===================================================================== */}
@@ -529,89 +517,6 @@ export const AdminProductGuide: React.FC<AdminProductGuideProps> = ({
               </div>
             </div>
           ))}
-        </div>
-      )}
-
-      {/* ===================================================================== */}
-      {/* TAB 4: Safe Copyright-free Photo Library                              */}
-      {/* ===================================================================== */}
-      {activeGuideTab === 'photos' && (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-slate-300">
-              아래 사진들은 Unsplash 상업용 무료 라이선스로 저작권 침해 없이 안전하게 상품 메인 및 갤러리에 사용할 수 있습니다.
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {COPYRIGHT_FREE_PHOTO_LIBRARY.map((photo, pIdx) => (
-              <div 
-                key={pIdx}
-                className="group bg-slate-800 border border-slate-700 rounded-2xl overflow-hidden shadow-lg flex flex-col hover:border-amber-400/60 transition-all"
-              >
-                <div className="relative h-44 overflow-hidden bg-slate-950">
-                  <img
-                    src={photo.url}
-                    alt={photo.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                  <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-                    <span className="bg-slate-950/80 backdrop-blur-xs text-amber-300 text-[10px] font-black px-2 py-0.5 rounded-full border border-amber-400/30">
-                      {photo.city}
-                    </span>
-                    <span className="bg-slate-950/80 backdrop-blur-xs text-teal-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-teal-400/30">
-                      {photo.theme}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="p-3.5 flex-1 flex flex-col justify-between space-y-3">
-                  <div>
-                    <h5 className="font-black text-white text-xs leading-snug">{photo.title}</h5>
-                    <div className="flex flex-wrap gap-1 mt-1.5">
-                      {photo.tags.map((t, idx) => (
-                        <span key={idx} className="text-[9px] bg-slate-900 text-slate-400 px-1.5 py-0.5 rounded">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2 pt-2 border-t border-slate-700/60">
-                    <button
-                      onClick={() => handleCopy(photo.url)}
-                      className="flex-1 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-750 text-slate-300 hover:text-white font-bold text-xs flex items-center justify-center gap-1 transition-all cursor-pointer"
-                      title="사진 URL 복사"
-                    >
-                      {copiedUrl === photo.url ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-emerald-400" />
-                          <span className="text-emerald-400">복사완료!</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5" />
-                          <span>URL 복사</span>
-                        </>
-                      )}
-                    </button>
-
-                    {onSelectPresetPhoto && (
-                      <button
-                        onClick={() => onSelectPresetPhoto(photo.url)}
-                        className="py-1.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs flex items-center justify-center gap-1 transition-all cursor-pointer"
-                        title="이 사진으로 상품 등록 시작"
-                      >
-                        <Sparkles className="w-3.5 h-3.5" />
-                        <span>선택</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       )}
 

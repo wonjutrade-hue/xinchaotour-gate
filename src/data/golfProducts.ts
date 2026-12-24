@@ -2,9 +2,9 @@ import type { Product } from '../types';
 
 // Vietnam 2025-2026 Golf Courses (5 per region) & Stay & Play Packages (3 per region)
 // All KRW prices converted from real Vietnam VND green-fee / Stay & Play rates
-// Standard bank cash-buying basis: 100 VND ≈ 5.85 KRW (rounded to nearest 1,000 KRW)
+// Standard mid-market base rate (매매기준율) basis: 100 VND ≈ 5.14 KRW (rounded to nearest 1,000 KRW)
 
-const vndToKrw = (vnd: number): number => Math.round(((vnd / 100) * 5.85) / 1000) * 1000;
+const vndToKrw = (vnd: number): number => Math.round(((vnd / 100) * 5.14) / 1000) * 1000;
 
 export const GOLF_PRODUCTS: Product[] = [
   // =========================================================================
@@ -18,7 +18,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '북부',
     city: '하노이',
     priceVND: 2800000,
-    priceKRW: vndToKrw(2800000), // 164,000원
+    priceKRW: vndToKrw(2800000), // 144,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_north_hanoi_lake.jpg',
     additionalImages: [
@@ -98,7 +98,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '북부',
     city: '하노이',
     priceVND: 2200000,
-    priceKRW: vndToKrw(2200000), // 129,000원
+    priceKRW: vndToKrw(2200000), // 113,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/vietnam_golf_resort.jpg',
     additionalImages: [
@@ -170,7 +170,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '북부',
     city: '하노이',
     priceVND: 2150000,
-    priceKRW: vndToKrw(2150000), // 126,000원
+    priceKRW: vndToKrw(2150000), // 111,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_north_hanoi_lake.jpg',
     additionalImages: [
@@ -234,7 +234,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '북부',
     city: '닌빈',
     priceVND: 1650000,
-    priceKRW: vndToKrw(1650000), // 97,000원
+    priceKRW: vndToKrw(1650000), // 85,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_pine_lake.jpg',
     additionalImages: [
@@ -303,7 +303,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '북부',
     city: '하롱베이',
     priceVND: 2100000,
-    priceKRW: vndToKrw(2100000), // 123,000원
+    priceKRW: vndToKrw(2100000), // 108,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_north_halong_bay.jpg',
     additionalImages: [
@@ -372,7 +372,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '중부',
     city: '다낭',
     priceVND: 3350000,
-    priceKRW: vndToKrw(3350000), // 196,000원
+    priceKRW: vndToKrw(3350000), // 172,000원
     duration: '18홀 라운딩 (주간/야간 선택)',
     imageUrl: '/images/golf_central_bana_hills.jpg',
     additionalImages: [
@@ -437,7 +437,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '중부',
     city: '다낭',
     priceVND: 4100000,
-    priceKRW: vndToKrw(4100000), // 240,000원
+    priceKRW: vndToKrw(4100000), // 211,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_central_danang_links.jpg',
     additionalImages: [
@@ -502,7 +502,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '중부',
     city: '다낭',
     priceVND: 3400000,
-    priceKRW: vndToKrw(3400000), // 199,000원
+    priceKRW: vndToKrw(3400000), // 175,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/vietnam_golf_resort_1787099191979.jpg',
     additionalImages: [
@@ -568,7 +568,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '중부',
     city: '호이안',
     priceVND: 5500000,
-    priceKRW: vndToKrw(5500000), // 322,000원
+    priceKRW: vndToKrw(5500000), // 283,000원
     duration: '18홀 라운딩 (VIP 올인)',
     imageUrl: '/images/golf_hoiana_shores.jpg',
     additionalImages: [
@@ -637,7 +637,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '중부',
     city: '후에',
     priceVND: 3200000,
-    priceKRW: vndToKrw(3200000), // 187,000원
+    priceKRW: vndToKrw(3200000), // 164,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/vietnam_golf_resort_1787099191979.jpg',
     additionalImages: [
@@ -707,7 +707,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '남부',
     city: '붕따우',
     priceVND: 4800000,
-    priceKRW: vndToKrw(4800000), // 281,000원
+    priceKRW: vndToKrw(4800000), // 247,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_south_hotram_bluffs.jpg',
     additionalImages: [
@@ -772,7 +772,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '남부',
     city: '호치민',
     priceVND: 2550000,
-    priceKRW: vndToKrw(2550000), // 149,000원
+    priceKRW: vndToKrw(2550000), // 131,000원
     duration: '18홀 라운딩 (주간/야간)',
     imageUrl: '/images/vietnam_golf_resort.jpg',
     additionalImages: [
@@ -837,7 +837,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '남부',
     city: '호치민',
     priceVND: 2600000,
-    priceKRW: vndToKrw(2600000), // 152,000원
+    priceKRW: vndToKrw(2600000), // 134,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_north_hanoi_lake.jpg',
     additionalImages: [
@@ -901,7 +901,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '남부',
     city: '푸꾸옥',
     priceVND: 2200000,
-    priceKRW: vndToKrw(2200000), // 129,000원
+    priceKRW: vndToKrw(2200000), // 113,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/vietnam_golf_resort_1787099191979.jpg',
     additionalImages: [
@@ -970,7 +970,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '남부',
     city: '달랏',
     priceVND: 2150000,
-    priceKRW: vndToKrw(2150000), // 126,000원
+    priceKRW: vndToKrw(2150000), // 111,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_dalat_palace_real.jpg',
     additionalImages: [
@@ -1043,7 +1043,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '북부',
     city: '하롱베이',
     priceVND: 2650000,
-    priceKRW: vndToKrw(2650000), // 155,000원
+    priceKRW: vndToKrw(2650000), // 136,000원
     duration: '1박 2일 (18홀 · 심야도착/출국 연계)',
     imageUrl: '/images/golf_north_halong_bay.jpg',
     additionalImages: [
@@ -1116,7 +1116,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '북부',
     city: '하노이',
     priceVND: 3850000,
-    priceKRW: vndToKrw(3850000), // 225,000원
+    priceKRW: vndToKrw(3850000), // 198,000원
     duration: '1박 2일 (18홀 · 심야도착/출국 연계)',
     imageUrl: '/images/golf_stay_play_resort.jpg',
     additionalImages: [
@@ -1182,7 +1182,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '북부',
     city: '하노이',
     priceVND: 14800000,
-    priceKRW: vndToKrw(14800000), // 866,000원
+    priceKRW: vndToKrw(14800000), // 761,000원
     duration: '3박 5일 (54홀 · 기내 1박)',
     imageUrl: '/images/golf_north_hanoi_lake.jpg',
     additionalImages: [
@@ -1276,7 +1276,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '중부',
     city: '후에',
     priceVND: 4400000,
-    priceKRW: vndToKrw(4400000), // 257,000원
+    priceKRW: vndToKrw(4400000), // 226,000원
     duration: '1박 2일 (18홀 · 심야도착/출국 연계)',
     imageUrl: '/images/golf_stay_play_resort.jpg',
     additionalImages: [
@@ -1342,7 +1342,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '중부',
     city: '호이안',
     priceVND: 6400000,
-    priceKRW: vndToKrw(6400000), // 374,000원
+    priceKRW: vndToKrw(6400000), // 329,000원
     duration: '1박 2일 (18홀 · 심야도착/출국 연계)',
     imageUrl: '/images/golf_hoiana_shores.jpg',
     additionalImages: [
@@ -1410,7 +1410,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '중부',
     city: '다낭',
     priceVND: 18500000,
-    priceKRW: vndToKrw(18500000), // 1,082,000원
+    priceKRW: vndToKrw(18500000), // 951,000원
     duration: '3박 5일 (54홀 · 기내 1박)',
     imageUrl: '/images/golf_central_danang_links.jpg',
     additionalImages: [
@@ -1505,7 +1505,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '남부',
     city: '붕따우',
     priceVND: 5600000,
-    priceKRW: vndToKrw(5600000), // 328,000원
+    priceKRW: vndToKrw(5600000), // 288,000원
     duration: '1박 2일 (18홀 · 심야도착/출국 연계)',
     imageUrl: '/images/golf_south_hotram_bluffs.jpg',
     additionalImages: [
@@ -1571,7 +1571,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '남부',
     city: '푸꾸옥',
     priceVND: 8200000,
-    priceKRW: vndToKrw(8200000), // 480,000원
+    priceKRW: vndToKrw(8200000), // 421,000원
     duration: '2박 4일 (36홀 · 기내 1박)',
     imageUrl: '/images/vietnam_golf_resort.jpg',
     additionalImages: [
@@ -1654,7 +1654,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '남부',
     city: '달랏',
     priceVND: 7900000,
-    priceKRW: vndToKrw(7900000), // 462,000원
+    priceKRW: vndToKrw(7900000), // 406,000원
     duration: '2박 4일 (36홀 · 기내 1박)',
     imageUrl: '/images/golf_pine_lake.jpg',
     additionalImages: [

@@ -110,7 +110,7 @@ export interface CostBreakdownGroupTier {
 
 export interface TourCostBreakdown {
   baseCondition: string;
-  exchangeRateBasis: number; // KRW per 100 VND (e.g. 5.85)
+  exchangeRateBasis: number; // KRW per 100 VND mid-market base rate (e.g. 5.14)
   totalPerPersonVND: number;
   totalPerPersonKRW: number;
   excelFileName: string;
