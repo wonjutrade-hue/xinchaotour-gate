@@ -3,7 +3,7 @@ import { trackVisitorEvent } from './lib/analytics';
 
 export const COMPANY_PHONE = '010-5365-6019';
 export const COMPANY_PHONE_TEL = 'tel:010-5365-6019';
-export const DEFAULT_KAKAO_LINK = 'https://open.kakao.com/o/s7OOoshf';
+export const DEFAULT_KAKAO_LINK = 'https://open.kakao.com/o/soRor6wi';
 export const DEFAULT_KAKAO_CHANNEL = 'https://pf.kakao.com/_xincaotour';
 export const KAKAO_ID = 'wonjutrade';
 
@@ -11,8 +11,8 @@ export const getKakaoDirectLink = (): string => {
   if (typeof window !== 'undefined') {
     const saved = localStorage.getItem('kakao_direct_link');
     if (saved && saved.trim().startsWith('http')) {
-      // If old default is cached, migrate to new link
-      if (saved.includes('sxeekUBi')) {
+      // If old default is cached, migrate to new 1:1 chat link
+      if (saved.includes('sxeekUBi') || saved.includes('s7OOoshf')) {
         localStorage.setItem('kakao_direct_link', DEFAULT_KAKAO_LINK);
         return DEFAULT_KAKAO_LINK;
       }

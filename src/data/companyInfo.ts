@@ -38,7 +38,7 @@ export const COMPANY_INFO: CompanyInfo = {
   phoneTel: 'tel:010-5365-6019',
   email: 'wonjutrade@hanmail.net',
   kakaoId: 'wonjutrade',
-  kakaoLink: 'https://open.kakao.com/o/s7OOoshf',
+  kakaoLink: 'https://open.kakao.com/o/soRor6wi',
   kakaoChannel: 'https://pf.kakao.com/_xincaotour',
   officeAddress: '394B Điện Biên Phủ, Phường Thanh Khê, Thành phố Đà Nẵng, Việt Nam',
   address: '394B Điện Biên Phủ, Phường Thanh Khê, Thành phố Đà Nẵng, Việt Nam',

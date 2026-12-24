@@ -119,7 +119,7 @@ CREATE TABLE IF NOT EXISTS public.site_settings (
   phone_tel TEXT DEFAULT 'tel:010-5365-6019',
   email TEXT DEFAULT 'wonjutrade@hanmail.net',
   kakao_id TEXT DEFAULT 'wonjutrade',
-  kakao_link TEXT DEFAULT 'https://open.kakao.com/o/sxeekUBi',
+  kakao_link TEXT DEFAULT 'https://open.kakao.com/o/soRor6wi',
   kakao_channel TEXT DEFAULT 'https://pf.kakao.com/_xincaotour',
   address TEXT DEFAULT '강원도 원주시 / 베트남 다낭시 손짜구 현지 직영 라운지',
   vietnam_office TEXT DEFAULT 'Da Nang, Son Tra / Hanoi, Hoan Kiem Local Branch',
