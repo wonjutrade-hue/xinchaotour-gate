@@ -2,9 +2,9 @@ import type { Product } from '../types';
 
 // Vietnam 2025-2026 Golf Courses (5 per region) & Stay & Play Packages (3 per region)
 // All KRW prices converted from real Vietnam VND green-fee / Stay & Play rates
-// Standard mid-market base rate (매매기준율) basis: 100 VND ≈ 5.14 KRW (rounded to nearest 1,000 KRW)
+// Standard bank cash-buying basis (현찰 살 때): 100 VND ≈ 5.74 KRW (rounded to nearest 1,000 KRW)
 
-const vndToKrw = (vnd: number): number => Math.round(((vnd / 100) * 5.14) / 1000) * 1000;
+const vndToKrw = (vnd: number): number => Math.round(((vnd / 100) * 5.74) / 1000) * 1000;
 
 export const GOLF_PRODUCTS: Product[] = [
   // =========================================================================
@@ -18,7 +18,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '북부',
     city: '하노이',
     priceVND: 2950000,
-    priceKRW: vndToKrw(2950000), // 152,000원
+    priceKRW: vndToKrw(2950000), // 169,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_north_hanoi_lake.jpg',
     additionalImages: [
@@ -98,7 +98,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '북부',
     city: '하노이',
     priceVND: 3100000,
-    priceKRW: vndToKrw(3100000), // 159,000원
+    priceKRW: vndToKrw(3100000), // 178,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/vietnam_golf_resort.jpg',
     additionalImages: [
@@ -170,7 +170,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '북부',
     city: '하노이',
     priceVND: 2000000,
-    priceKRW: vndToKrw(2000000), // 103,000원
+    priceKRW: vndToKrw(2000000), // 115,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_north_hanoi_lake.jpg',
     additionalImages: [
@@ -234,7 +234,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '북부',
     city: '닌빈',
     priceVND: 1750000,
-    priceKRW: vndToKrw(1750000), // 90,000원
+    priceKRW: vndToKrw(1750000), // 100,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_pine_lake.jpg',
     additionalImages: [
@@ -303,7 +303,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '북부',
     city: '하롱베이',
     priceVND: 2500000,
-    priceKRW: vndToKrw(2500000), // 128,000원
+    priceKRW: vndToKrw(2500000), // 144,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_north_halong_bay.jpg',
     additionalImages: [
@@ -372,7 +372,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '중부',
     city: '다낭',
     priceVND: 3550000,
-    priceKRW: vndToKrw(3550000), // 182,000원
+    priceKRW: vndToKrw(3550000), // 204,000원
     duration: '18홀 라운딩 (주간/야간 선택)',
     imageUrl: '/images/golf_central_bana_hills.jpg',
     additionalImages: [
@@ -437,7 +437,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '중부',
     city: '다낭',
     priceVND: 3550000,
-    priceKRW: vndToKrw(3550000), // 182,000원
+    priceKRW: vndToKrw(3550000), // 204,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_central_danang_links.jpg',
     additionalImages: [
@@ -502,7 +502,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '중부',
     city: '다낭',
     priceVND: 3700000,
-    priceKRW: vndToKrw(3700000), // 190,000원
+    priceKRW: vndToKrw(3700000), // 212,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/vietnam_golf_resort_1787099191979.jpg',
     additionalImages: [
@@ -568,7 +568,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '중부',
     city: '호이안',
     priceVND: 7500000,
-    priceKRW: vndToKrw(7500000), // 386,000원
+    priceKRW: vndToKrw(7500000), // 431,000원
     duration: '18홀 라운딩 (VIP 올인)',
     imageUrl: '/images/golf_hoiana_shores.jpg',
     additionalImages: [
@@ -637,7 +637,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '중부',
     city: '후에',
     priceVND: 2750000,
-    priceKRW: vndToKrw(2750000), // 141,000원
+    priceKRW: vndToKrw(2750000), // 158,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/vietnam_golf_resort_1787099191979.jpg',
     additionalImages: [
@@ -707,7 +707,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '남부',
     city: '붕따우',
     priceVND: 3650000,
-    priceKRW: vndToKrw(3650000), // 188,000원
+    priceKRW: vndToKrw(3650000), // 210,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_south_hotram_bluffs.jpg',
     additionalImages: [
@@ -772,7 +772,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '남부',
     city: '호치민',
     priceVND: 2550000,
-    priceKRW: vndToKrw(2550000), // 131,000원
+    priceKRW: vndToKrw(2550000), // 146,000원
     duration: '18홀 라운딩 (주간/야간)',
     imageUrl: '/images/vietnam_golf_resort.jpg',
     additionalImages: [
@@ -837,7 +837,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '남부',
     city: '호치민',
     priceVND: 2300000,
-    priceKRW: vndToKrw(2300000), // 118,000원
+    priceKRW: vndToKrw(2300000), // 132,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_north_hanoi_lake.jpg',
     additionalImages: [
@@ -901,7 +901,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '남부',
     city: '푸꾸옥',
     priceVND: 3150000,
-    priceKRW: vndToKrw(3150000), // 162,000원
+    priceKRW: vndToKrw(3150000), // 181,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/vietnam_golf_resort_1787099191979.jpg',
     additionalImages: [
@@ -970,7 +970,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '남부',
     city: '달랏',
     priceVND: 2100000,
-    priceKRW: vndToKrw(2100000), // 108,000원
+    priceKRW: vndToKrw(2100000), // 121,000원
     duration: '18홀 라운딩 (당일)',
     imageUrl: '/images/golf_dalat_palace_real.jpg',
     additionalImages: [
@@ -1043,7 +1043,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '북부',
     city: '하롱베이',
     priceVND: 3050000,
-    priceKRW: vndToKrw(3050000), // 157,000원
+    priceKRW: vndToKrw(3050000), // 175,000원
     duration: '1박 2일 (18홀 · 심야도착/출국 연계)',
     imageUrl: '/images/golf_north_halong_bay.jpg',
     additionalImages: [
@@ -1116,7 +1116,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '북부',
     city: '하노이',
     priceVND: 4000000,
-    priceKRW: vndToKrw(4000000), // 206,000원
+    priceKRW: vndToKrw(4000000), // 230,000원
     duration: '1박 2일 (18홀 · 심야도착/출국 연계)',
     imageUrl: '/images/golf_stay_play_resort.jpg',
     additionalImages: [
@@ -1182,7 +1182,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '북부',
     city: '하노이',
     priceVND: 15700000,
-    priceKRW: vndToKrw(15700000), // 807,000원
+    priceKRW: vndToKrw(15700000), // 901,000원
     duration: '3박 5일 (54홀 · 기내 1박)',
     imageUrl: '/images/golf_north_hanoi_lake.jpg',
     additionalImages: [
@@ -1272,7 +1272,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '북부',
     city: '하노이',
     priceVND: 14050000,
-    priceKRW: vndToKrw(14050000), // 722,000원
+    priceKRW: vndToKrw(14050000), // 806,000원
     duration: '2박 3일 (54홀 · Combo 1)',
     imageUrl: '/images/golf_stay_play_resort.jpg',
     additionalImages: [
@@ -1291,9 +1291,9 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산', '대구'],
     tags: ['스테이앤플레이', '북부골프', 'Combo1', '윈덤스카이레이크', '54홀패키지'],
     description:
-      '하노이 최상위 명문 3개 코스(Day 1: King\'s Island Golf Resort · Day 2: Sky Lake Resort & Golf Club · Day 3: Legend Hill Country Club)와 5성급 Wyndham Sky Lake Resort & Villa 숙박을 결합한 북부 스테이 앤 플레이 Combo 1 상품입니다. [1인 요금 안내] 평일(Weekday): 14,050,000 VND (매매기준율 약 722,000원) / 주말(Weekend): 17,850,000 VND (매매기준율 약 917,000원).',
+      '하노이 최상위 명문 3개 코스(Day 1: King\'s Island Golf Resort · Day 2: Sky Lake Resort & Golf Club · Day 3: Legend Hill Country Club)와 5성급 Wyndham Sky Lake Resort & Villa 숙박을 결합한 북부 스테이 앤 플레이 Combo 1 상품입니다. [1인 요금 안내] 평일(Weekday): 14,050,000 VND (현찰 살 때 약 806,000원) / 주말(Weekend): 17,850,000 VND (현찰 살 때 약 1,025,000원).',
     highlights: [
-      '평일(Weekday) 14,050,000 VND/인 (약 722,000원) · 주말(Weekend) 17,850,000 VND/인 (약 917,000원)',
+      '평일(Weekday) 14,050,000 VND/인 (약 806,000원) · 주말(Weekend) 17,850,000 VND/인 (약 1,025,000원)',
       'Day 1 King\'s Island · Day 2 Sky Lake · Day 3 Legend Hill 총 54홀 명문 릴레이',
       'Wyndham Sky Lake Resort & Villa 5성급 리조트 숙박 (2인 1실 · 조식 포함)'
     ],
@@ -1307,7 +1307,7 @@ export const GOLF_PRODUCTS: Product[] = [
       '국제선 왕복 항공권',
       '캐디팁 (18홀당 400,000~500,000 VND 현지 직접 지불)',
       '공항·골프장 전용 차량 송영 및 중·석식 (맞춤 추가 가능)',
-      '주말 이용 시 주말 요금 적용 (17,850,000 VND/인 · 약 917,000원) 및 싱글룸 차지'
+      '주말 이용 시 주말 요금 적용 (17,850,000 VND/인 · 약 1,025,000원) 및 싱글룸 차지'
     ],
     itinerary: [
       {
@@ -1361,7 +1361,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '중부',
     city: '후에',
     priceVND: 3950000,
-    priceKRW: vndToKrw(3950000), // 203,000원
+    priceKRW: vndToKrw(3950000), // 227,000원
     duration: '1박 2일 (18홀 · 심야도착/출국 연계)',
     imageUrl: '/images/golf_stay_play_resort.jpg',
     additionalImages: [
@@ -1427,7 +1427,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '중부',
     city: '호이안',
     priceVND: 8400000,
-    priceKRW: vndToKrw(8400000), // 432,000원
+    priceKRW: vndToKrw(8400000), // 482,000원
     duration: '1박 2일 (18홀 · 심야도착/출국 연계)',
     imageUrl: '/images/golf_hoiana_shores.jpg',
     additionalImages: [
@@ -1495,7 +1495,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '중부',
     city: '다낭',
     priceVND: 18450000,
-    priceKRW: vndToKrw(18450000), // 948,000원
+    priceKRW: vndToKrw(18450000), // 1,059,000원
     duration: '3박 5일 (54홀 · 기내 1박)',
     imageUrl: '/images/golf_central_danang_links.jpg',
     additionalImages: [
@@ -1586,7 +1586,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '중부',
     city: '다낭',
     priceVND: 12770000,
-    priceKRW: vndToKrw(12770000), // 656,000원
+    priceKRW: vndToKrw(12770000), // 733,000원
     duration: '2박 3일 (54홀 · Combo 2)',
     imageUrl: '/images/golf_central_bana_hills.jpg',
     additionalImages: [
@@ -1605,9 +1605,9 @@ export const GOLF_PRODUCTS: Product[] = [
     departureCities: ['인천', '부산', '대구', '청주'],
     tags: ['스테이앤플레이', '중부골프', 'Combo2', '무엉탄럭셔리다낭', '54홀패키지'],
     description:
-      '다낭·호이안 대표 명문 3개 코스(Day 1: Montgomerie Links Golf Club · Day 2: BaNa Hills Golf Club · Day 3: Vinpearl Golf Nam Hội An)와 미케비치 앞 5성급 Mường Thanh Luxury Đà Nẵng 호텔 숙박을 결합한 중부 스테이 앤 플레이 Combo 2 상품입니다. [1인 요금 안내] 평일(Weekday): 12,770,000 VND (매매기준율 약 656,000원) / 주말(Weekend): 14,400,000 VND (매매기준율 약 740,000원).',
+      '다낭·호이안 대표 명문 3개 코스(Day 1: Montgomerie Links Golf Club · Day 2: BaNa Hills Golf Club · Day 3: Vinpearl Golf Nam Hội An)와 미케비치 앞 5성급 Mường Thanh Luxury Đà Nẵng 호텔 숙박을 결합한 중부 스테이 앤 플레이 Combo 2 상품입니다. [1인 요금 안내] 평일(Weekday): 12,770,000 VND (현찰 살 때 약 733,000원) / 주말(Weekend): 14,400,000 VND (현찰 살 때 약 827,000원).',
     highlights: [
-      '평일(Weekday) 12,770,000 VND/인 (약 656,000원) · 주말(Weekend) 14,400,000 VND/인 (약 740,000원)',
+      '평일(Weekday) 12,770,000 VND/인 (약 733,000원) · 주말(Weekend) 14,400,000 VND/인 (약 827,000원)',
       'Day 1 Montgomerie Links · Day 2 BaNa Hills · Day 3 Vinpearl Nam Hội An 총 54홀',
       '미케비치 오션프론트 5성급 Mường Thanh Luxury Đà Nẵng 호텔 숙박 (2인 1실 · 조식 포함)'
     ],
@@ -1621,7 +1621,7 @@ export const GOLF_PRODUCTS: Product[] = [
       '국제선 왕복 항공권',
       '캐디팁 (18홀당 400,000~500,000 VND 현지 직접 지불)',
       '공항·골프장 전용 차량 송영 및 중·석식 (맞춤 추가 가능)',
-      '주말 이용 시 주말 요금 적용 (14,400,000 VND/인 · 약 740,000원) 및 싱글룸 차지'
+      '주말 이용 시 주말 요금 적용 (14,400,000 VND/인 · 약 827,000원) 및 싱글룸 차지'
     ],
     itinerary: [
       {
@@ -1675,7 +1675,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '남부',
     city: '붕따우',
     priceVND: 4450000,
-    priceKRW: vndToKrw(4450000), // 229,000원
+    priceKRW: vndToKrw(4450000), // 255,000원
     duration: '1박 2일 (18홀 · 심야도착/출국 연계)',
     imageUrl: '/images/golf_south_hotram_bluffs.jpg',
     additionalImages: [
@@ -1741,7 +1741,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '남부',
     city: '푸꾸옥',
     priceVND: 10100000,
-    priceKRW: vndToKrw(10100000), // 519,000원
+    priceKRW: vndToKrw(10100000), // 580,000원
     duration: '2박 4일 (36홀 · 기내 1박)',
     imageUrl: '/images/vietnam_golf_resort.jpg',
     additionalImages: [
@@ -1824,7 +1824,7 @@ export const GOLF_PRODUCTS: Product[] = [
     region: '남부',
     city: '달랏',
     priceVND: 7800000,
-    priceKRW: vndToKrw(7800000), // 401,000원
+    priceKRW: vndToKrw(7800000), // 448,000원
     duration: '2박 4일 (36홀 · 기내 1박)',
     imageUrl: '/images/golf_pine_lake.jpg',
     additionalImages: [

@@ -7,7 +7,7 @@ import {
 import { ALL_TOUR_COST_BREAKDOWNS } from '../data/allTourCostBreakdowns';
 import { buildTourEstimateWorkbook } from './tourEstimateExcel';
 import {
-  DEFAULT_BASE_RATE_KRW_PER_100_VND,
+  DEFAULT_CASH_BUY_KRW_PER_100_VND,
   ExchangeRates,
   getCashBuyKRWPrice,
   getRatePer100VND
@@ -279,7 +279,7 @@ export function getConfidentialBreakdownForProduct(
   breakdown: TourCostBreakdown;
   isExactPreset: boolean;
 } {
-  const rateBasis = rates ? getRatePer100VND(rates) : DEFAULT_BASE_RATE_KRW_PER_100_VND;
+  const rateBasis = rates ? getRatePer100VND(rates) : DEFAULT_CASH_BUY_KRW_PER_100_VND;
 
   if (ALL_TOUR_COST_BREAKDOWNS[product.id]) {
     return {
@@ -312,7 +312,7 @@ export function getConfidentialBreakdownForProduct(
   const items = buildProportionalItems(product, targetKRW, rateBasis);
   const baseCondition =
     liveKRW > 0
-      ? `매매기준율 기준가 ${targetKRW.toLocaleString()}원 (${targetVND.toLocaleString()} VND) 내부 원가 산출서`
+      ? `현찰 살 때 기준가 ${targetKRW.toLocaleString()}원 (${targetVND.toLocaleString()} VND) 내부 원가 산출서`
       : `가격문의 상품 기준 내부 참고용 예상 산출서 (기준가 ${targetKRW.toLocaleString()}원 추정)`;
 
   return {
@@ -385,9 +385,9 @@ export function buildTourEstimateEmailContent(
     `상품명: ${product.title}`,
     `상품 ID: ${product.id}`,
     `카테고리/지역: ${product.category} / ${product.region} (${product.city})`,
-    `홈페이지 표시 전체가 (매매기준율 기준): ${displayedKRW > 0 ? `${displayedKRW.toLocaleString()}원` : '가격 문의'}`,
+    `홈페이지 표시 전체가 (현찰 살 때 기준): ${displayedKRW > 0 ? `${displayedKRW.toLocaleString()}원` : '가격 문의'}`,
     `산출 기준: ${breakdown.baseCondition}`,
-    `적용 환율 (매매기준율): 100 VND ≈ ${breakdown.exchangeRateBasis.toFixed(2)} KRW`,
+    `적용 환율 (현찰 살 때): 100 VND ≈ ${breakdown.exchangeRateBasis.toFixed(2)} KRW`,
     `1인 총 예상가 합계: ${breakdown.totalPerPersonKRW.toLocaleString()}원 (${breakdown.totalPerPersonVND.toLocaleString()} VND)`,
     '',
     '[항목별 세부 내역]',
@@ -493,17 +493,17 @@ export function buildAllProductsWorkbookBase64(
   fileName: string;
   summaryRowsCount: number;
 } {
-  const rateBasis = rates ? getRatePer100VND(rates) : DEFAULT_BASE_RATE_KRW_PER_100_VND;
+  const rateBasis = rates ? getRatePer100VND(rates) : DEFAULT_CASH_BUY_KRW_PER_100_VND;
   const wb = XLSX.utils.book_new();
   const summarySheet: Array<Array<string | number>> = [
-    ['신차오투어 전체 여행상품 항목별 예상 원가/가격 요약표 (관리자 대외비 · 매매기준율 환율 기준)'],
-    ['생성 일시', new Date().toLocaleString('ko-KR'), '적용 환율 (매매기준율)', `100 VND ≈ ${rateBasis.toFixed(2)} KRW`],
+    ['신차오투어 전체 여행상품 항목별 예상 원가/가격 요약표 (관리자 대외비 · 현찰 살 때 환율 기준)'],
+    ['생성 일시', new Date().toLocaleString('ko-KR'), '적용 환율 (현찰 살 때)', `100 VND ≈ ${rateBasis.toFixed(2)} KRW`],
     [],
     ['상품 ID', '카테고리', '지역', '도시', '상품명', '홈페이지 표시가격 (원)', '내부 산출 기준가 (원)', '내부 산출 (VND)', '산출 근거 구분']
   ];
 
   const itemizedSheet: Array<Array<string | number>> = [
-    ['신차오투어 전체 상품 항목별 세부 내역 (매매기준율 환율 기준)'],
+    ['신차오투어 전체 상품 항목별 세부 내역 (현찰 살 때 환율 기준)'],
     [],
     ['상품명', '카테고리', '도시', '항목 구분', '적용 일정', '세부 항목명', '산출 근거', '예상 (VND)', '예상 (KRW)', '비고']
   ];

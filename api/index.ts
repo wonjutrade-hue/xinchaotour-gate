@@ -24,15 +24,17 @@ app.get('/api/exchange-rates', async (req: Request, res: Response) => {
     const baseVND = data?.rates?.VND || 26045.31;
     const baseRateKRWPer100VND = Math.round(((baseKRW / baseVND) * 100) * 100) / 100;
     const baseRateUSD = Math.round(baseKRW * 10) / 10;
+    const cashBuyRateKRWPer100VND = Math.round(((baseKRW / baseVND) * 100 * 1.118) * 100) / 100;
+    const cashBuyRateUSD = Math.round((baseKRW * 1.0175) * 10) / 10;
     const rates = {
       USD: 1,
       KRW: baseKRW,
       VND: baseVND,
       baseRateKRWPer100VND,
       baseRateUSD,
-      cashBuyRateKRWPer100VND: baseRateKRWPer100VND,
-      cashBuyRateUSD: baseRateUSD,
-      source: '하나은행·네이버 금융 고시 환율 (매매기준율)'
+      cashBuyRateKRWPer100VND,
+      cashBuyRateUSD,
+      source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)'
     };
     const nowStr = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
     res.json({ success: true, rates, source: rates.source, lastUpdated: nowStr });
@@ -45,11 +47,11 @@ app.get('/api/exchange-rates', async (req: Request, res: Response) => {
         VND: 26045.31,
         baseRateKRWPer100VND: 5.14,
         baseRateUSD: 1338.2,
-        cashBuyRateKRWPer100VND: 5.14,
-        cashBuyRateUSD: 1338.2,
-        source: '하나은행·네이버 금융 고시 환율 (매매기준율)'
+        cashBuyRateKRWPer100VND: 5.74,
+        cashBuyRateUSD: 1361.6,
+        source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)'
       },
-      source: '하나은행·네이버 금융 고시 환율 (매매기준율)',
+      source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)',
       lastUpdated: '12:00'
     });
   }
@@ -93,8 +95,8 @@ app.post('/api/products/sync', (req: Request, res: Response) => {
         .map((item: Product & { costBreakdown?: unknown }) => {
           const clean = { ...item };
           delete clean.costBreakdown;
-          if (clean.priceKRW >= 10000000 && clean.priceVND > 0) {
-            clean.priceKRW = Math.round(((clean.priceVND / 100) * 5.14) / 1000) * 1000;
+          if (clean.priceVND > 0) {
+            clean.priceKRW = Math.round(((clean.priceVND / 100) * 5.74) / 1000) * 1000;
           }
           return clean;
         });

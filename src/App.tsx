@@ -1271,7 +1271,7 @@ export default function App() {
               Boolean(p.golfSpecs?.stayAndPlayHotel) || p.travelTheme === '스테이 앤 플레이';
             const courseCount = regionScopedGolf.filter(p => !isStayPlayItem(p)).length;
             const stayPlayCount = regionScopedGolf.filter(isStayPlayItem).length;
-            const appliedRate = (exchangeRates.baseRateKRWPer100VND || 5.14).toFixed(2);
+            const appliedRate = (exchangeRates.cashBuyRateKRWPer100VND || 5.74).toFixed(2);
 
             return (
               <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
@@ -1334,7 +1334,7 @@ export default function App() {
                     Baygolf 공식 요금표의 <strong>Only for Inbound Korean / 외국인(Inbound) 평일 요금</strong>(18홀 그린피 · 1인 1캐디피 · 2인 1카트 포함)을 원화로 환산해 표시합니다.
                   </p>
                   <span className="font-bold text-emerald-800 whitespace-nowrap shrink-0 tabular-nums">
-                    매매기준율: 100 VND ≈ {appliedRate}원
+                    현찰 살 때: 100 VND ≈ {appliedRate}원
                   </span>
                 </div>
               </div>

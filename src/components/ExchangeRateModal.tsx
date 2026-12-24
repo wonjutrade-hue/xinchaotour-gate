@@ -26,10 +26,10 @@ export const ExchangeRateModal: React.FC<ExchangeRateModalProps> = ({
   const liveVND = calculateVNDFromKRW(krwInput, rates);
   const liveUSD = calculateUSDFromKRW(krwInput, rates);
 
-  // KRW from VND based on mid-market base rate (매매기준율)
+  // KRW from VND based on cash buying rate (현찰 살 때)
   const krwFromVnd = calculateKRWFromVND(vndInput, rates);
   const rate100 = getRatePer100VND(rates);
-  const usdBase = rates.baseRateUSD || Math.round(rates.KRW * 10) / 10;
+  const usdCashBuy = rates.cashBuyRateUSD || Math.round((rates.KRW * 1.0175) * 10) / 10;
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn">
@@ -43,7 +43,7 @@ export const ExchangeRateModal: React.FC<ExchangeRateModalProps> = ({
             <div>
               <h3 className="font-extrabold text-base">하나은행·네이버 금융 환율 연동</h3>
               <p className="text-[11px] text-amber-300 font-bold">
-                적용 기준: 매매기준율 (100동당 약 {rate100.toFixed(2)}원)
+                적용 기준: 현찰 살 때 (100동당 약 {rate100.toFixed(2)}원)
               </p>
             </div>
           </div>
@@ -59,12 +59,12 @@ export const ExchangeRateModal: React.FC<ExchangeRateModalProps> = ({
         <div className="p-5 space-y-5">
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
-              <span className="text-[10px] font-bold text-slate-400 block uppercase">매매기준율</span>
+              <span className="text-[10px] font-bold text-slate-400 block uppercase">현찰 살 때</span>
               <p className="text-base font-black text-slate-900 mt-1">
                 100 ₫ = <span className="text-teal-700">{rate100.toFixed(2)}원</span>
               </p>
               <p className="text-[11px] text-slate-500 mt-0.5">
-                $1 = {usdBase.toLocaleString()}원
+                $1 = {usdCashBuy.toLocaleString()}원
               </p>
             </div>
 

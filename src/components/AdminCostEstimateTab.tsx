@@ -402,7 +402,7 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
         const htmlBody = `
           <div style="font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;max-width:900px;margin:0 auto;color:#0f172a;">
             <div style="background:#0f172a;color:#fff;padding:18px 22px;border-radius:10px 10px 0 0;">
-              <div style="font-size:12px;color:#fbbf24;font-weight:700;">신차오투어 관리자 대외비 (손님 비공개) · 매매기준율 기준</div>
+              <div style="font-size:12px;color:#fbbf24;font-weight:700;">신차오투어 관리자 대외비 (손님 비공개) · 현찰 살 때 환율 기준</div>
               <h2 style="margin:4px 0 0;font-size:18px;">전체 ${summaryRowsCount}개 여행상품 예상 가격 요약 & 항목별 산출서</h2>
             </div>
             <div style="border:1px solid #cbd5e1;border-top:none;padding:20px;border-radius:0 0 10px 10px;background:#fff;">
@@ -424,7 +424,7 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
         `;
 
         const textBody = [
-          `신차오투어 전체 ${summaryRowsCount}개 여행상품 항목별 예상가격 통합 산출서 (관리자 대외비 · 매매기준율 기준)`,
+          `신차오투어 전체 ${summaryRowsCount}개 여행상품 항목별 예상가격 통합 산출서 (관리자 대외비 · 현찰 살 때 환율 기준)`,
           `첨부 파일: ${fileName}`,
           '',
           ...products.map((p, idx) => {
@@ -753,7 +753,7 @@ export const AdminCostEstimateTab: React.FC<AdminCostEstimateTabProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
                   <div className="text-[11px] font-bold text-slate-400">
-                    홈페이지 고객 노출가 (매매기준율)
+                    홈페이지 고객 노출가 (현찰 살 때 기준)
                   </div>
                   <div className="text-lg font-black text-white mt-0.5">
                     {(() => {

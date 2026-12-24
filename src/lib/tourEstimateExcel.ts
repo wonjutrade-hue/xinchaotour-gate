@@ -6,7 +6,7 @@ export function buildTourEstimateWorkbook(
   breakdown: TourCostBreakdown
 ): XLSX.WorkBook {
   const wb = XLSX.utils.book_new();
-  const rate = breakdown.exchangeRateBasis || 5.14;
+  const rate = breakdown.exchangeRateBasis || 5.74;
 
   // ========================================================================
   // Sheet 1: 1_항목별_예상가격표 (Itemized Cost Table with Live SUM Formulas)

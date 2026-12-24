@@ -136,7 +136,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
   const displaySubtitle = product.subTitle || (product as any).subtitle || '';
 
-  // Real-time calculated KRW strictly using mid-market base rate (매매기준율) from VND
+  // Real-time calculated KRW strictly using cash buying rate (현찰 살 때) from VND
   const displayKRW = getCashBuyKRWPrice(product, exchangeRates);
 
   return (
@@ -1010,7 +1010,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     {product.category === '골프투어' ? '성인 1인 기준 (베트남동 원화 환산)' : '성인 1인 기준 견적'}
                   </span>
                   <span className="text-[10px] bg-emerald-100 text-emerald-800 font-black px-2 py-0.5 rounded-md">
-                    매매기준율 적용
+                    현찰 살 때 환율 적용
                   </span>
                 </div>
                 <div className="text-2xl sm:text-3xl font-black text-emerald-800 flex flex-wrap items-baseline gap-2 tabular-nums">
@@ -1029,8 +1029,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   {displayKRW > 0 ? (
                     <span>
                       {product.category === '골프투어'
-                        ? `(매매기준율 100동당 ${(exchangeRates?.baseRateKRWPer100VND || 5.14).toFixed(2)}원 기준 · 주말/성수기 변동 가능)`
-                        : `(매매기준율 100동당 ${(exchangeRates?.baseRateKRWPer100VND || 5.14).toFixed(2)}원 기준 · 인원/옵션에 따라 맞춤 견적)`}
+                        ? `(현찰 살 때 100동당 ${(exchangeRates?.cashBuyRateKRWPer100VND || 5.74).toFixed(2)}원 기준 · 주말/성수기 변동 가능)`
+                        : `(현찰 살 때 100동당 ${(exchangeRates?.cashBuyRateKRWPer100VND || 5.74).toFixed(2)}원 기준 · 인원/옵션에 따라 맞춤 견적)`}
                     </span>
                   ) : (
                     <span>(일정 및 인원에 따른 맞춤 견적 상담 가능)</span>
