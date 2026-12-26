@@ -1,9 +1,10 @@
 import React from 'react';
 import { Product } from '../types';
-import { Star, MapPin, Calendar, CheckCircle2, ArrowRight, MessageCircle, Send, ShieldCheck, Users, Waves, Sparkles } from 'lucide-react';
+import { Star, MapPin, Calendar, CheckCircle2, ArrowRight, MessageCircle, Send, ShieldCheck, Users, Waves, Sparkles, Globe, ExternalLink } from 'lucide-react';
 import { ExchangeRates, getCashBuyKRWPrice } from '../lib/exchangeRate';
 import { getKakaoDirectLink, handleOpenKakaoTalkDirect } from '../constants';
 import { getDisplayProductImage, getProductFallbackImage } from '../lib/imageFallback';
+import { resolveGolfOfficialWebsite, getGolfWebsiteDomain } from '../lib/golfWebsites';
 
 interface ProductCardProps {
   product: Product;
@@ -29,6 +30,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const isStayAndPlay =
     product.category === '골프투어' &&
     (Boolean(product.golfSpecs?.stayAndPlayHotel) || product.travelTheme === '스테이 앤 플레이');
+  const golfOfficialUrl =
+    product.category === '골프투어' ? resolveGolfOfficialWebsite(product) : undefined;
+  const golfCourseCount = product.golfSpecs?.courseDetails?.length || product.golfSpecs?.golfCourseNames?.length || 1;
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
@@ -160,7 +164,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
           {/* Golf Specific Spec Summary */}
           {product.golfSpecs && (
-            <div className="space-y-1 pt-1 text-[11px] font-semibold bg-emerald-50/70 text-emerald-950 p-2.5 rounded-xl border border-emerald-200/70">
+            <div className="space-y-1.5 pt-1 text-[11px] font-semibold bg-emerald-50/70 text-emerald-950 p-2.5 rounded-xl border border-emerald-200/70">
               {isStayAndPlay && product.golfSpecs.stayAndPlayHotel ? (
                 <>
                   <div className="truncate font-bold text-slate-900">
@@ -178,6 +182,22 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                   <span className="text-emerald-300">•</span>
                   <span className="text-emerald-800">1인1캐디 + 2인1카트</span>
                 </div>
+              )}
+              {golfOfficialUrl && (
+                <a
+                  href={golfOfficialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold text-teal-800 hover:text-teal-950 bg-white hover:bg-teal-50 border border-emerald-200/90 px-2 py-0.5 rounded-md transition-colors w-fit max-w-full"
+                  title={`${getGolfWebsiteDomain(golfOfficialUrl)} 공식 홈페이지 새 창으로 열기`}
+                >
+                  <Globe className="w-3 h-3 text-teal-600 shrink-0" />
+                  <span className="truncate">
+                    {golfCourseCount > 1 ? '대표 골프장 공식 홈페이지' : '골프장 공식 홈페이지'}
+                  </span>
+                  <ExternalLink className="w-2.5 h-2.5 opacity-60 shrink-0" />
+                </a>
               )}
             </div>
           )}

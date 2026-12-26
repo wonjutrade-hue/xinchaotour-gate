@@ -4653,9 +4653,13 @@
             "드라이빙 레인지",
             "사우나/락커",
             "레스토랑"
-          ]
+          ],
+          "websiteUrl": "https://skylakegolfclub.vn/",
+          "officialWebsiteUrl": "https://skylakegolfclub.vn/"
         }
-      ]
+      ],
+      "officialWebsiteUrl": "https://skylakegolfclub.vn/",
+      "websiteUrl": "https://skylakegolfclub.vn/"
     },
     "itinerary": [
       {
@@ -4669,7 +4673,9 @@
     "travelTheme": "북부 명문 골프장",
     "vehicleInfo": "하노이 시내/공항 왕복 단독 리무진 추가 예약 가능",
     "guideInfo": "한국어 전담 부킹 매니저 실시간 케어",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://skylakegolfclub.vn/",
+    "websiteUrl": "https://skylakegolfclub.vn/"
   },
   {
     "id": "golf-north-kings-island",
@@ -4738,9 +4744,13 @@
           "difficulty": "중 ~ 중상",
           "location": "하노이 선떠이 동모 (Son Tay, Hanoi)",
           "grassType": "TifDwarf / Novotek",
-          "description": "호수와 산악이 조화를 이루는 베트남 북부 골프의 상징적인 54홀 리조트입니다."
+          "description": "호수와 산악이 조화를 이루는 베트남 북부 골프의 상징적인 54홀 리조트입니다.",
+          "websiteUrl": "http://brgkingsislandgolf.vn/",
+          "officialWebsiteUrl": "http://brgkingsislandgolf.vn/"
         }
-      ]
+      ],
+      "officialWebsiteUrl": "http://brgkingsislandgolf.vn/",
+      "websiteUrl": "http://brgkingsislandgolf.vn/"
     },
     "itinerary": [
       {
@@ -4752,7 +4762,9 @@
       }
     ],
     "travelTheme": "북부 명문 골프장",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "http://brgkingsislandgolf.vn/",
+    "websiteUrl": "http://brgkingsislandgolf.vn/"
   },
   {
     "id": "golf-north-chilinh",
@@ -4819,9 +4831,13 @@
           "difficulty": "상",
           "location": "하이즈엉 치린 (Chi Linh, Hai Duong)",
           "grassType": "Bermuda / Wintergreen",
-          "description": "자연 호수와 계곡을 품은 북부 최고의 전략적 27홀 챔피언십 골프장입니다."
+          "description": "자연 호수와 계곡을 품은 북부 최고의 전략적 27홀 챔피언십 골프장입니다.",
+          "websiteUrl": "https://chilinhgolf.com/",
+          "officialWebsiteUrl": "https://chilinhgolf.com/"
         }
-      ]
+      ],
+      "officialWebsiteUrl": "https://chilinhgolf.com/",
+      "websiteUrl": "https://chilinhgolf.com/"
     },
     "itinerary": [
       {
@@ -4833,7 +4849,9 @@
       }
     ],
     "travelTheme": "북부 명문 골프장",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://chilinhgolf.com/",
+    "websiteUrl": "https://chilinhgolf.com/"
   },
   {
     "id": "golf-north-trangan",
@@ -4899,9 +4917,13 @@
           "difficulty": "중",
           "location": "닌빈 뇨꽌 (Nho Quan, Ninh Binh)",
           "grassType": "Champion Bermuda / Zeon Zoysia",
-          "description": "청정 소나무 숲과 잔잔한 호수가 펼쳐진 닌빈 대표 36홀 리조트형 구장입니다."
+          "description": "청정 소나무 숲과 잔잔한 호수가 펼쳐진 닌빈 대표 36홀 리조트형 구장입니다.",
+          "websiteUrl": "https://trangangolf.com/",
+          "officialWebsiteUrl": "https://trangangolf.com/"
         }
-      ]
+      ],
+      "officialWebsiteUrl": "https://trangangolf.com/",
+      "websiteUrl": "https://trangangolf.com/"
     },
     "itinerary": [
       {
@@ -4913,7 +4935,9 @@
       }
     ],
     "travelTheme": "북부 명문 골프장",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://trangangolf.com/",
+    "websiteUrl": "https://trangangolf.com/"
   },
   {
     "id": "golf-north-flc-halong",
@@ -4982,9 +5006,13 @@
           "difficulty": "중상",
           "location": "꽝닌성 하롱시 (Ha Long, Quang Ninh)",
           "grassType": "Platinum Paspalum",
-          "description": "하롱베이의 장엄한 바다와 기암괴석을 파노라마로 품은 베트남 대표 절경 골프장입니다."
+          "description": "하롱베이의 장엄한 바다와 기암괴석을 파노라마로 품은 베트남 대표 절경 골프장입니다.",
+          "websiteUrl": "https://flchalong.com.vn/",
+          "officialWebsiteUrl": "https://flchalong.com.vn/"
         }
-      ]
+      ],
+      "officialWebsiteUrl": "https://flchalong.com.vn/",
+      "websiteUrl": "https://flchalong.com.vn/"
     },
     "itinerary": [
       {
@@ -4996,7 +5024,9 @@
       }
     ],
     "travelTheme": "북부 명문 골프장",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://flchalong.com.vn/",
+    "websiteUrl": "https://flchalong.com.vn/"
   },
   {
     "id": "golf-central-banahills",
@@ -5066,9 +5096,13 @@
           "difficulty": "중상",
           "location": "다낭 호아방 바나산 기슭",
           "grassType": "TifEagle Bermuda / Celebration",
-          "description": "다낭의 울창한 산자락과 호수를 따라 드라마틱한 고저차를 즐기는 최정상급 구장입니다."
+          "description": "다낭의 울창한 산자락과 호수를 따라 드라마틱한 고저차를 즐기는 최정상급 구장입니다.",
+          "websiteUrl": "https://banahillsgolf.com/",
+          "officialWebsiteUrl": "https://banahillsgolf.com/"
         }
-      ]
+      ],
+      "officialWebsiteUrl": "https://banahillsgolf.com/",
+      "websiteUrl": "https://banahillsgolf.com/"
     },
     "itinerary": [
       {
@@ -5080,7 +5114,9 @@
       }
     ],
     "travelTheme": "중부 명문 골프장",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://banahillsgolf.com/",
+    "websiteUrl": "https://banahillsgolf.com/"
   },
   {
     "id": "golf-central-brg-danang",
@@ -5150,9 +5186,13 @@
           "difficulty": "중상",
           "location": "다낭 응우하인선 해안대로",
           "grassType": "Platinum Paspalum",
-          "description": "다낭 해안 사구와 수변 벌크헤드가 공존하는 중부 베트남 대표 36홀 레전드 코스입니다."
+          "description": "다낭 해안 사구와 수변 벌크헤드가 공존하는 중부 베트남 대표 36홀 레전드 코스입니다.",
+          "websiteUrl": "https://dananggolfclub.com/",
+          "officialWebsiteUrl": "https://dananggolfclub.com/"
         }
-      ]
+      ],
+      "officialWebsiteUrl": "https://dananggolfclub.com/",
+      "websiteUrl": "https://dananggolfclub.com/"
     },
     "itinerary": [
       {
@@ -5164,7 +5204,9 @@
       }
     ],
     "travelTheme": "중부 명문 골프장",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://dananggolfclub.com/",
+    "websiteUrl": "https://dananggolfclub.com/"
   },
   {
     "id": "golf-central-montgomerie",
@@ -5232,9 +5274,13 @@
           "difficulty": "중",
           "location": "다낭-호이안 해안대로 (디엔반)",
           "grassType": "Paspalum",
-          "description": "부드러운 해풍과 모래언덕, 오행산 실루엣이 어우러진 다낭 클래식 링크스입니다."
+          "description": "부드러운 해풍과 모래언덕, 오행산 실루엣이 어우러진 다낭 클래식 링크스입니다.",
+          "websiteUrl": "https://montgomerielinks.com/",
+          "officialWebsiteUrl": "https://montgomerielinks.com/"
         }
-      ]
+      ],
+      "officialWebsiteUrl": "https://montgomerielinks.com/",
+      "websiteUrl": "https://montgomerielinks.com/"
     },
     "itinerary": [
       {
@@ -5246,7 +5292,9 @@
       }
     ],
     "travelTheme": "중부 명문 골프장",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://montgomerielinks.com/",
+    "websiteUrl": "https://montgomerielinks.com/"
   },
   {
     "id": "golf-central-hoiana-shores",
@@ -5315,9 +5363,13 @@
           "difficulty": "상",
           "location": "호이안 남부 호이아나 복합리조트 단지",
           "grassType": "TifEagle / Zeon Zoysia",
-          "description": "스코틀랜드 정통 링크스의 감성을 베트남 에메랄드 해안에 완벽 구현한 최정상 코스입니다."
+          "description": "스코틀랜드 정통 링크스의 감성을 베트남 에메랄드 해안에 완벽 구현한 최정상 코스입니다.",
+          "websiteUrl": "https://hoiana.com/golf/",
+          "officialWebsiteUrl": "https://hoiana.com/golf/"
         }
-      ]
+      ],
+      "officialWebsiteUrl": "https://hoiana.com/golf/",
+      "websiteUrl": "https://hoiana.com/golf/"
     },
     "itinerary": [
       {
@@ -5329,7 +5381,9 @@
       }
     ],
     "travelTheme": "중부 명문 골프장",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://hoiana.com/golf/",
+    "websiteUrl": "https://hoiana.com/golf/"
   },
   {
     "id": "golf-central-laguna-langco",
@@ -5397,9 +5451,13 @@
           "difficulty": "중상",
           "location": "투아티엔후에 랑코 만 (Lang Co Bay)",
           "grassType": "Zoysia / TifEagle",
-          "description": "닉 팔도의 걸작으로 꼽히는 산·논·바다 조화의 프리미엄 18홀 코스입니다."
+          "description": "닉 팔도의 걸작으로 꼽히는 산·논·바다 조화의 프리미엄 18홀 코스입니다.",
+          "websiteUrl": "https://www.lagunalangco.com/en/golf/",
+          "officialWebsiteUrl": "https://www.lagunalangco.com/en/golf/"
         }
-      ]
+      ],
+      "officialWebsiteUrl": "https://www.lagunalangco.com/en/golf/",
+      "websiteUrl": "https://www.lagunalangco.com/en/golf/"
     },
     "itinerary": [
       {
@@ -5411,7 +5469,9 @@
       }
     ],
     "travelTheme": "중부 명문 골프장",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://www.lagunalangco.com/en/golf/",
+    "websiteUrl": "https://www.lagunalangco.com/en/golf/"
   },
   {
     "id": "golf-south-bluffs-hotram",
@@ -5479,9 +5539,13 @@
           "difficulty": "상",
           "location": "바리아붕따우 호짬 해안",
           "grassType": "SeaIsle 2000 Paspalum",
-          "description": "해풍과 천연 사구가 어우러진 베트남 남부 부동의 1위 챔피언십 링크스입니다."
+          "description": "해풍과 천연 사구가 어우러진 베트남 남부 부동의 1위 챔피언십 링크스입니다.",
+          "websiteUrl": "https://thebluffshotram.com/",
+          "officialWebsiteUrl": "https://thebluffshotram.com/"
         }
-      ]
+      ],
+      "officialWebsiteUrl": "https://thebluffshotram.com/",
+      "websiteUrl": "https://thebluffshotram.com/"
     },
     "itinerary": [
       {
@@ -5493,7 +5557,9 @@
       }
     ],
     "travelTheme": "남부 명문 골프장",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://thebluffshotram.com/",
+    "websiteUrl": "https://thebluffshotram.com/"
   },
   {
     "id": "golf-south-tansonnhat",
@@ -5561,9 +5627,13 @@
           "difficulty": "중",
           "location": "호치민 고밥군 (Go Vap, HCMC)",
           "grassType": "Paspalum Platinum / TifEagle",
-          "description": "호치민 도심 속 최상급 잔디 관리와 야간 조명을 갖춘 36홀 인기 구장입니다."
+          "description": "호치민 도심 속 최상급 잔디 관리와 야간 조명을 갖춘 36홀 인기 구장입니다.",
+          "websiteUrl": "https://tansonnhatgolf.vn/",
+          "officialWebsiteUrl": "https://tansonnhatgolf.vn/"
         }
-      ]
+      ],
+      "officialWebsiteUrl": "https://tansonnhatgolf.vn/",
+      "websiteUrl": "https://tansonnhatgolf.vn/"
     },
     "itinerary": [
       {
@@ -5575,7 +5645,9 @@
       }
     ],
     "travelTheme": "남부 명문 골프장",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://tansonnhatgolf.vn/",
+    "websiteUrl": "https://tansonnhatgolf.vn/"
   },
   {
     "id": "golf-south-longthanh",
@@ -5642,9 +5714,13 @@
           "difficulty": "중상",
           "location": "동나이성 비엔호아 (호치민 근교)",
           "grassType": "Paspalum / TifDwarf",
-          "description": "호치민 근교에서 가장 오랜 전통과 품격을 인정받는 36홀 파크랜드 명문입니다."
+          "description": "호치민 근교에서 가장 오랜 전통과 품격을 인정받는 36홀 파크랜드 명문입니다.",
+          "websiteUrl": "https://longthanhgolfresort.com/",
+          "officialWebsiteUrl": "https://longthanhgolfresort.com/"
         }
-      ]
+      ],
+      "officialWebsiteUrl": "https://longthanhgolfresort.com/",
+      "websiteUrl": "https://longthanhgolfresort.com/"
     },
     "itinerary": [
       {
@@ -5656,7 +5732,9 @@
       }
     ],
     "travelTheme": "남부 명문 골프장",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://longthanhgolfresort.com/",
+    "websiteUrl": "https://longthanhgolfresort.com/"
   },
   {
     "id": "golf-south-vinpearl-phuquoc",
@@ -5724,9 +5802,13 @@
           "difficulty": "중",
           "location": "푸꾸옥 북부 바이 다이 해변",
           "grassType": "Seashore Paspalum",
-          "description": "원시 열대숲과 에메랄드빛 바다가 공존하는 푸꾸옥 대표 휴양 골프장입니다."
+          "description": "원시 열대숲과 에메랄드빛 바다가 공존하는 푸꾸옥 대표 휴양 골프장입니다.",
+          "websiteUrl": "https://vinpearl.com/en/vinpearl-golf-phu-quoc",
+          "officialWebsiteUrl": "https://vinpearl.com/en/vinpearl-golf-phu-quoc"
         }
-      ]
+      ],
+      "officialWebsiteUrl": "https://vinpearl.com/en/vinpearl-golf-phu-quoc",
+      "websiteUrl": "https://vinpearl.com/en/vinpearl-golf-phu-quoc"
     },
     "itinerary": [
       {
@@ -5738,7 +5820,9 @@
       }
     ],
     "travelTheme": "남부 명문 골프장",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://vinpearl.com/en/vinpearl-golf-phu-quoc",
+    "websiteUrl": "https://vinpearl.com/en/vinpearl-golf-phu-quoc"
   },
   {
     "id": "golf-south-dalat-palace",
@@ -5804,9 +5888,13 @@
           "difficulty": "중상",
           "location": "달랏 시내 쑤언흐엉 호수 옆",
           "grassType": "Bentgrass (그린·티·페어웨이)",
-          "description": "베트남 마지막 황제 바오다이도 즐겼던 100년 전통의 고원 명문 구장입니다."
+          "description": "베트남 마지막 황제 바오다이도 즐겼던 100년 전통의 고원 명문 구장입니다.",
+          "websiteUrl": "https://dalatpalacegolf.vn/",
+          "officialWebsiteUrl": "https://dalatpalacegolf.vn/"
         }
-      ]
+      ],
+      "officialWebsiteUrl": "https://dalatpalacegolf.vn/",
+      "websiteUrl": "https://dalatpalacegolf.vn/"
     },
     "itinerary": [
       {
@@ -5818,7 +5906,9 @@
       }
     ],
     "travelTheme": "남부 명문 골프장",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://dalatpalacegolf.vn/",
+    "websiteUrl": "https://dalatpalacegolf.vn/"
   },
   {
     "id": "golf-sp-north-flc-halong",
@@ -5899,10 +5989,14 @@
       "caddieTipInfo": "1인 400,000~500,000 VND",
       "golfCourseNames": [
         "FLC 하롱베이 골프 클럽"
-      ]
+      ],
+      "officialWebsiteUrl": "https://flchalong.com.vn/",
+      "websiteUrl": "https://flchalong.com.vn/"
     },
     "travelTheme": "스테이 앤 플레이",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://flchalong.com.vn/",
+    "websiteUrl": "https://flchalong.com.vn/"
   },
   {
     "id": "golf-sp-north-skylake",
@@ -5979,10 +6073,14 @@
       "caddieTipInfo": "1인 400,000~500,000 VND",
       "golfCourseNames": [
         "스카이레이크 리조트 & 골프 클럽"
-      ]
+      ],
+      "officialWebsiteUrl": "https://skylakegolfclub.vn/",
+      "websiteUrl": "https://skylakegolfclub.vn/"
     },
     "travelTheme": "스테이 앤 플레이",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://skylakegolfclub.vn/",
+    "websiteUrl": "https://skylakegolfclub.vn/"
   },
   {
     "id": "golf-sp-north-hanoi-3n54",
@@ -6086,10 +6184,43 @@
         "스카이레이크 CC",
         "BRG 킹스 아일랜드 CC",
         "치린 스타 CC"
+      ],
+      "officialWebsiteUrl": "https://skylakegolfclub.vn/",
+      "websiteUrl": "https://skylakegolfclub.vn/",
+      "courseDetails": [
+        {
+          "name": "Sky Lake Resort & Golf Club",
+          "holes": 18,
+          "designer": "안문환 (Bori Golf)",
+          "description": "반선 호수와 카르스트 산맥 조망 36홀 챔피언십 코스",
+          "location": "하노이 쯔엉미",
+          "websiteUrl": "https://skylakegolfclub.vn/",
+          "officialWebsiteUrl": "https://skylakegolfclub.vn/"
+        },
+        {
+          "name": "BRG Kings Island Golf Resort",
+          "holes": 18,
+          "designer": "Robert McFarland",
+          "description": "동모 호수를 보트로 건너는 54홀 명문 리조트",
+          "location": "하노이 선떠이",
+          "websiteUrl": "http://brgkingsislandgolf.vn/",
+          "officialWebsiteUrl": "http://brgkingsislandgolf.vn/"
+        },
+        {
+          "name": "Chi Linh Star Golf & Country Club",
+          "holes": 18,
+          "designer": "IGCS 호주",
+          "description": "베트남에서 가장 아름다운 계곡과 호수를 낀 27홀 인터내셔널 코스",
+          "location": "하이즈엉 치린",
+          "websiteUrl": "https://chilinhgolf.com/",
+          "officialWebsiteUrl": "https://chilinhgolf.com/"
+        }
       ]
     },
     "travelTheme": "스테이 앤 플레이",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://skylakegolfclub.vn/",
+    "websiteUrl": "https://skylakegolfclub.vn/"
   },
   {
     "id": "golf-sp-north-wyndham-combo1",
@@ -6181,10 +6312,43 @@
         "King's Island Golf Resort (Day 1)",
         "Sky Lake Resort & Golf Club (Day 2)",
         "Legend Hill Country Club (Day 3)"
+      ],
+      "officialWebsiteUrl": "https://skylakegolfclub.vn/",
+      "websiteUrl": "https://skylakegolfclub.vn/",
+      "courseDetails": [
+        {
+          "name": "King's Island Golf Resort (Day 1)",
+          "holes": 18,
+          "designer": "Robert McFarland & Pacific Coast Design",
+          "description": "하노이 동모 호수를 보트로 건너 들어가는 54홀(레이크사이드·마운틴뷰·킹스코스) 명문 리조트입니다.",
+          "location": "하노이 선떠이 (Son Tay, Hanoi)",
+          "websiteUrl": "http://brgkingsislandgolf.vn/",
+          "officialWebsiteUrl": "http://brgkingsislandgolf.vn/"
+        },
+        {
+          "name": "Sky Lake Resort & Golf Club (Day 2)",
+          "holes": 18,
+          "designer": "안문환 (Bori Golf)",
+          "description": "반선 호수와 카르스트 석회암 산맥이 어우러진 북부 최고 명문 36홀 챔피언십 코스입니다.",
+          "location": "하노이 쯔엉미 (Chuong My, Hanoi)",
+          "websiteUrl": "https://skylakegolfclub.vn/",
+          "officialWebsiteUrl": "https://skylakegolfclub.vn/"
+        },
+        {
+          "name": "Legend Hill Country Club (Day 3)",
+          "holes": 18,
+          "designer": "Nicklaus Design (잭 니클라우스)",
+          "description": "베트남 최초 트윈 그린(Twin Greens) 시스템을 도입한 잭 니클라우스 시그니처 챔피언십 코스입니다.",
+          "location": "하노이 삭선 (Soc Son, Hanoi)",
+          "websiteUrl": "https://brggolf.vn/legend-hill/",
+          "officialWebsiteUrl": "https://brggolf.vn/legend-hill/"
+        }
       ]
     },
     "travelTheme": "스테이 앤 플레이",
-    "updatedAt": "2026-12-25T14:12:07.406Z"
+    "updatedAt": "2026-12-26T04:25:35.298Z",
+    "officialWebsiteUrl": "https://skylakegolfclub.vn/",
+    "websiteUrl": "https://skylakegolfclub.vn/"
   },
   {
     "id": "golf-sp-central-laguna",
@@ -6262,10 +6426,14 @@
       "caddieTipInfo": "1인 400,000~500,000 VND",
       "golfCourseNames": [
         "라구나 랑코 골프 클럽"
-      ]
+      ],
+      "officialWebsiteUrl": "https://www.lagunalangco.com/en/golf/",
+      "websiteUrl": "https://www.lagunalangco.com/en/golf/"
     },
     "travelTheme": "스테이 앤 플레이",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://www.lagunalangco.com/en/golf/",
+    "websiteUrl": "https://www.lagunalangco.com/en/golf/"
   },
   {
     "id": "golf-sp-central-hoiana",
@@ -6344,10 +6512,14 @@
       "caddieTipInfo": "1인 500,000 VND",
       "golfCourseNames": [
         "호이아나 쇼어스 골프 클럽"
-      ]
+      ],
+      "officialWebsiteUrl": "https://hoiana.com/golf/",
+      "websiteUrl": "https://hoiana.com/golf/"
     },
     "travelTheme": "스테이 앤 플레이",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://hoiana.com/golf/",
+    "websiteUrl": "https://hoiana.com/golf/"
   },
   {
     "id": "golf-sp-central-danang-3n54",
@@ -6453,10 +6625,43 @@
         "바나힐 CC",
         "레전드(BRG) 다낭 CC",
         "몽고메리 링크스"
+      ],
+      "officialWebsiteUrl": "https://banahillsgolf.com/",
+      "websiteUrl": "https://banahillsgolf.com/",
+      "courseDetails": [
+        {
+          "name": "Ba Na Hills Golf Club",
+          "holes": 18,
+          "designer": "Luke Donald",
+          "description": "루크 도널드 설계 아시아 최고 산악형 코스 및 전 홀 야간 나이트 조명 완비",
+          "location": "다낭 호아방",
+          "websiteUrl": "https://banahillsgolf.com/",
+          "officialWebsiteUrl": "https://banahillsgolf.com/"
+        },
+        {
+          "name": "Legend Danang Golf Resort (BRG Danang)",
+          "holes": 18,
+          "designer": "Greg Norman & Jack Nicklaus",
+          "description": "그렉 노먼 듄스 코스 & 잭 니클라우스 벌크헤드 코스 더블 시그니처 36홀",
+          "location": "다낭 오행산구 해안",
+          "websiteUrl": "https://dananggolfclub.com/",
+          "officialWebsiteUrl": "https://dananggolfclub.com/"
+        },
+        {
+          "name": "Montgomerie Links Vietnam",
+          "holes": 18,
+          "designer": "Colin Montgomerie",
+          "description": "자연 모래 언덕과 카수아리나 소나무가 어우러진 링크스 스타일 코스",
+          "location": "다낭-호이안 경계",
+          "websiteUrl": "https://montgomerielinks.com/",
+          "officialWebsiteUrl": "https://montgomerielinks.com/"
+        }
       ]
     },
     "travelTheme": "스테이 앤 플레이",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://banahillsgolf.com/",
+    "websiteUrl": "https://banahillsgolf.com/"
   },
   {
     "id": "golf-sp-central-muongthanh-combo2",
@@ -6549,10 +6754,43 @@
         "Montgomerie Links Golf Club (Day 1)",
         "BaNa Hills Golf Club (Day 2)",
         "Vinpearl Golf Nam Hội An (Day 3)"
+      ],
+      "officialWebsiteUrl": "https://montgomerielinks.com/",
+      "websiteUrl": "https://montgomerielinks.com/",
+      "courseDetails": [
+        {
+          "name": "Montgomerie Links Golf Club (Day 1)",
+          "holes": 18,
+          "designer": "Colin Montgomerie",
+          "description": "라이더컵 전설 콜린 몽고메리가 설계한 다낭 대표 세미-링크스 해안 18홀 코스입니다.",
+          "location": "다낭-호이안 해안 도로",
+          "websiteUrl": "https://montgomerielinks.com/",
+          "officialWebsiteUrl": "https://montgomerielinks.com/"
+        },
+        {
+          "name": "Ba Na Hills Golf Club (Day 2)",
+          "holes": 18,
+          "designer": "Luke Donald & IMG",
+          "description": "세계 랭킹 1위 출신 루크 도널드가 설계한 아시아 베스트 골프장 다수 수상 명문 코스입니다.",
+          "location": "다낭 호아방 바나산 기슭",
+          "websiteUrl": "https://banahillsgolf.com/",
+          "officialWebsiteUrl": "https://banahillsgolf.com/"
+        },
+        {
+          "name": "Vinpearl Golf Nam Hội An (Day 3)",
+          "holes": 18,
+          "designer": "IMG Worldwide",
+          "description": "순백의 백사장 벙커와 자연 지형을 살린 해변 링크스 스타일의 5성급 럭셔리 코스입니다.",
+          "location": "남호이안 빈펄 리조트 단지",
+          "websiteUrl": "https://vinpearl.com/en/vinpearl-golf-nam-hoi-an",
+          "officialWebsiteUrl": "https://vinpearl.com/en/vinpearl-golf-nam-hoi-an"
+        }
       ]
     },
     "travelTheme": "스테이 앤 플레이",
-    "updatedAt": "2026-12-25T14:12:07.406Z"
+    "updatedAt": "2026-12-26T04:25:35.298Z",
+    "officialWebsiteUrl": "https://montgomerielinks.com/",
+    "websiteUrl": "https://montgomerielinks.com/"
   },
   {
     "id": "golf-sp-south-hotram",
@@ -6628,10 +6866,14 @@
       "caddieTipInfo": "1인 500,000 VND",
       "golfCourseNames": [
         "더 블러프스 그랜드 호짬"
-      ]
+      ],
+      "officialWebsiteUrl": "https://thebluffshotram.com/",
+      "websiteUrl": "https://thebluffshotram.com/"
     },
     "travelTheme": "스테이 앤 플레이",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://thebluffshotram.com/",
+    "websiteUrl": "https://thebluffshotram.com/"
   },
   {
     "id": "golf-sp-south-phuquoc",
@@ -6725,10 +6967,14 @@
       "caddieTipInfo": "회당 400,000~500,000 VND",
       "golfCourseNames": [
         "빈펄 골프 푸꾸옥"
-      ]
+      ],
+      "officialWebsiteUrl": "https://vinpearl.com/en/vinpearl-golf-phu-quoc",
+      "websiteUrl": "https://vinpearl.com/en/vinpearl-golf-phu-quoc"
     },
     "travelTheme": "스테이 앤 플레이",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://vinpearl.com/en/vinpearl-golf-phu-quoc",
+    "websiteUrl": "https://vinpearl.com/en/vinpearl-golf-phu-quoc"
   },
   {
     "id": "golf-sp-south-dalat",
@@ -6818,9 +7064,13 @@
       "caddieTipInfo": "회당 400,000 VND",
       "golfCourseNames": [
         "달랏 팰리스 골프 클럽"
-      ]
+      ],
+      "officialWebsiteUrl": "https://dalatpalacegolf.vn/",
+      "websiteUrl": "https://dalatpalacegolf.vn/"
     },
     "travelTheme": "스테이 앤 플레이",
-    "updatedAt": "2026-12-08T18:25:41.720Z"
+    "updatedAt": "2026-12-08T18:25:41.720Z",
+    "officialWebsiteUrl": "https://dalatpalacegolf.vn/",
+    "websiteUrl": "https://dalatpalacegolf.vn/"
   }
 ]

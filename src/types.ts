@@ -44,6 +44,8 @@ export interface GolfCourseDetail {
   location?: string;
   grassType?: string;
   facilities?: string[];
+  websiteUrl?: string;
+  officialWebsiteUrl?: string;
 }
 
 export interface VillaSpecs {
@@ -85,6 +87,8 @@ export interface GolfSpecs {
   caddieTipInfo?: string;
   golfCourseNames: string[];
   courseDetails?: GolfCourseDetail[];
+  websiteUrl?: string;
+  officialWebsiteUrl?: string;
 }
 
 export interface CostBreakdownItem {
@@ -151,6 +155,8 @@ export interface Product {
   address?: string;
   googleMapUrl?: string;
   airbnbUrl?: string;
+  websiteUrl?: string;
+  officialWebsiteUrl?: string;
   externalBookingUrl?: string;
   createdAt?: string;
   updatedAt?: string;

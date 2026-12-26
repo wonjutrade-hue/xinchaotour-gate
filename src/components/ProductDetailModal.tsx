@@ -28,12 +28,14 @@ import {
   Award,
   ThumbsUp,
   Copy,
-  Link2
+  Link2,
+  Globe
 } from 'lucide-react';
 import { ExchangeRates, getCashBuyKRWPrice } from '../lib/exchangeRate';
 import { COMPANY_INFO } from '../data/companyInfo';
 import { getKakaoDirectLink, handleOpenKakaoTalkDirect } from '../constants';
 import { getProductFallbackImage } from '../lib/imageFallback';
+import { resolveGolfOfficialWebsite, getGolfWebsiteDomain } from '../lib/golfWebsites';
 
 interface ProductDetailModalProps {
   product: Product | null;
@@ -138,6 +140,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
   // Real-time calculated KRW strictly using base exchange rate (매매기준율) from VND
   const displayKRW = getCashBuyKRWPrice(product, exchangeRates);
+  const resolvedGolfUrl =
+    product.category === '골프투어' ? resolveGolfOfficialWebsite(product) : undefined;
+  const isMultiCourseGolf =
+    (product.golfSpecs?.courseDetails?.length || 0) > 1 ||
+    (product.golfSpecs?.golfCourseNames?.length || 0) > 1;
 
   return (
     <div 
@@ -589,7 +596,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             {/* 2. Special Golf Specs (Stay & Play) */}
             {product.golfSpecs && (
               <div className="bg-gradient-to-br from-emerald-50 to-teal-50/50 border-2 border-emerald-200/80 p-6 sm:p-7 rounded-3xl space-y-5 shadow-xs">
-                <div className="flex items-center justify-between border-b border-emerald-200/60 pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200/60 pb-3">
                   <h3 className="font-black text-emerald-950 text-base sm:text-lg flex items-center gap-2">
                     <span className="text-xl">⛳</span>
                     <span>
@@ -598,9 +605,24 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         : `명문 골프장 라운딩 구성 (${product.golfSpecs.holes}홀)`}
                     </span>
                   </h3>
-                  <span className="bg-emerald-700 text-white font-black text-xs px-3 py-1 rounded-xl shadow-xs">
-                    총 {product.golfSpecs.totalRounds || Math.round(product.golfSpecs.holes / 18)}회 라운딩
-                  </span>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    {resolvedGolfUrl && (
+                      <a
+                        href={resolvedGolfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 bg-white hover:bg-emerald-700 hover:text-white text-emerald-800 border border-emerald-300 font-bold text-xs px-3 py-1 rounded-xl shadow-2xs transition-colors"
+                        title={`${getGolfWebsiteDomain(resolvedGolfUrl)} 공식 홈페이지 새 창으로 열기`}
+                      >
+                        <Globe className="w-3.5 h-3.5 shrink-0" />
+                        <span>{isMultiCourseGolf ? '대표 골프장 홈페이지' : '공식 홈페이지'}</span>
+                        <ExternalLink className="w-3 h-3 opacity-70 shrink-0" />
+                      </a>
+                    )}
+                    <span className="bg-emerald-700 text-white font-black text-xs px-3 py-1 rounded-xl shadow-xs">
+                      총 {product.golfSpecs.totalRounds || Math.round(product.golfSpecs.holes / 18)}회 라운딩
+                    </span>
+                  </div>
                 </div>
 
                 {/* Stay & Play Hotel Info */}
@@ -643,31 +665,55 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   <div className="space-y-3 pt-2">
                     <span className="text-xs font-black text-emerald-950 block">🏌️‍♂️ 방문 명문 골프장 상세 코스 소개:</span>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                      {product.golfSpecs.courseDetails.map((course, idx) => (
-                        <div key={idx} className="bg-white p-4 rounded-2xl border border-emerald-100 text-xs space-y-2 shadow-xs">
-                          <div className="flex items-center justify-between font-bold text-slate-900">
-                            <span className="font-black text-sm text-emerald-950">{course.name}</span>
-                            <span className="text-[11px] bg-emerald-100 text-emerald-800 font-black px-2 py-0.5 rounded-lg">{course.holes}홀</span>
-                          </div>
-                          <div className="flex flex-wrap gap-2 text-[11px] text-slate-600">
-                            {course.designer && <span className="bg-slate-100 px-2 py-0.5 rounded">디자이너: {course.designer}</span>}
-                            {course.difficulty && <span className="bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-bold">난이도: {course.difficulty}</span>}
-                            {course.grassType && <span className="bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded">잔디: {course.grassType}</span>}
-                          </div>
-                          {course.description && (
-                            <p className="text-xs text-slate-600 leading-relaxed pt-1">{course.description}</p>
-                          )}
-                          {course.facilities && course.facilities.length > 0 && (
-                            <div className="flex flex-wrap gap-1 pt-1">
-                              {course.facilities.map((fac, fIdx) => (
-                                <span key={fIdx} className="text-[10px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md font-medium">
-                                  ✓ {fac}
-                                </span>
-                              ))}
+                      {product.golfSpecs.courseDetails.map((course, idx) => {
+                        const courseUrl =
+                          course.officialWebsiteUrl ||
+                          course.websiteUrl ||
+                          resolveGolfOfficialWebsite(course.name) ||
+                          resolvedGolfUrl;
+                        return (
+                          <div key={idx} className="bg-white p-4 rounded-2xl border border-emerald-100 text-xs space-y-2 shadow-xs flex flex-col justify-between">
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between font-bold text-slate-900 gap-2">
+                                <span className="font-black text-sm text-emerald-950">{course.name}</span>
+                                <span className="text-[11px] bg-emerald-100 text-emerald-800 font-black px-2 py-0.5 rounded-lg shrink-0">{course.holes}홀</span>
+                              </div>
+                              <div className="flex flex-wrap gap-2 text-[11px] text-slate-600">
+                                {course.designer && <span className="bg-slate-100 px-2 py-0.5 rounded">디자이너: {course.designer}</span>}
+                                {course.difficulty && <span className="bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-bold">난이도: {course.difficulty}</span>}
+                                {course.grassType && <span className="bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded">잔디: {course.grassType}</span>}
+                              </div>
+                              {course.description && (
+                                <p className="text-xs text-slate-600 leading-relaxed pt-1">{course.description}</p>
+                              )}
+                              {course.facilities && course.facilities.length > 0 && (
+                                <div className="flex flex-wrap gap-1 pt-1">
+                                  {course.facilities.map((fac, fIdx) => (
+                                    <span key={fIdx} className="text-[10px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md font-medium">
+                                      ✓ {fac}
+                                    </span>
+                                  ))}
+                                </div>
+                              )}
                             </div>
-                          )}
-                        </div>
-                      ))}
+                            {courseUrl && (
+                              <div className="pt-2 border-t border-slate-100 mt-1">
+                                <a
+                                  href={courseUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-teal-800 hover:text-white bg-emerald-50 hover:bg-emerald-700 border border-emerald-200 px-2.5 py-1.5 rounded-xl transition-colors w-full justify-center"
+                                  title={`${course.name} 공식 홈페이지 새 창으로 열기`}
+                                >
+                                  <Globe className="w-3.5 h-3.5 shrink-0" />
+                                  <span className="truncate">공식 홈페이지 바로가기 ({getGolfWebsiteDomain(courseUrl)})</span>
+                                  <ExternalLink className="w-3 h-3 opacity-70 shrink-0" />
+                                </a>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 )}
@@ -1071,6 +1117,22 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   <MessageCircle className="w-5 h-5 fill-[#191919]" />
                   <span>카카오톡 1:1 맞춤 상담하기</span>
                 </a>
+
+                {resolvedGolfUrl && (
+                  <a
+                    href={resolvedGolfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-3 px-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-extrabold text-xs flex items-center justify-center gap-2 transition-colors"
+                    title={`${getGolfWebsiteDomain(resolvedGolfUrl)} 공식 홈페이지 새 창으로 열기`}
+                  >
+                    <Globe className="w-4 h-4 text-emerald-700 shrink-0" />
+                    <span className="truncate">
+                      {isMultiCourseGolf ? '대표 골프장 공식 홈페이지' : '골프장 공식 홈페이지 바로가기'}
+                    </span>
+                    <ExternalLink className="w-3.5 h-3.5 opacity-60 shrink-0" />
+                  </a>
+                )}
 
                 {product.externalBookingUrl && (
                   <a
