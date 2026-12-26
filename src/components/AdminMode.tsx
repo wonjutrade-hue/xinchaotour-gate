@@ -1744,7 +1744,7 @@ export const AdminMode: React.FC<AdminModeProps> = ({
               </span>
               {liveKRW > 0 && (
                 <span className="text-slate-400 text-[11px]">
-                  ({formatVND(liveVND)} · 살 때 기준)
+                  ({formatVND(liveVND)} · 매매기준율)
                 </span>
               )}
               <span className="text-amber-400 flex items-center gap-0.5 text-[11px]">

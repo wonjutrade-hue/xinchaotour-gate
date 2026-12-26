@@ -22,7 +22,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const cardImageUrl = getDisplayProductImage(product);
   const fallbackUrl = getProductFallbackImage(product.category, product.city);
 
-  // Real-time calculated KRW strictly using cash buying rate (현찰 살 때) from VND
+  // Real-time calculated KRW strictly using base exchange rate (매매기준율) from VND
   const displayKRW = getCashBuyKRWPrice(product, exchangeRates);
 
   const hasKoreanGuide = product.included?.some(i => i.includes('한국어')) || product.tags?.some(t => t.includes('한국어'));
@@ -205,12 +205,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <div className="text-right">
               <div className="text-[10px] text-slate-500 font-medium">
                 {product.category === '풀빌라'
-                  ? '1박 기준 · 현찰 살 때'
+                  ? '1박 기준 · 매매기준율'
                   : isStayAndPlay
-                    ? '스테이&플레이 1인 · 현찰 살 때'
+                    ? '스테이&플레이 1인 · 매매기준율'
                     : product.category === '골프투어'
-                      ? '18홀 올인 1인 · 현찰 살 때'
-                      : '1인 예상 경비 · 현찰 살 때'}
+                      ? '18홀 올인 1인 · 매매기준율'
+                      : '1인 예상 경비 · 매매기준율'}
               </div>
               <div className="text-lg font-black text-slate-900 tabular-nums">
                 {displayKRW > 0 ? (

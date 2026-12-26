@@ -34,7 +34,7 @@ app.get('/api/exchange-rates', async (req: Request, res: Response) => {
       baseRateUSD,
       cashBuyRateKRWPer100VND,
       cashBuyRateUSD,
-      source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)'
+      source: '하나은행·네이버 금융 고시 환율 (매매기준율 기준)'
     };
     const nowStr = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
     res.json({ success: true, rates, source: rates.source, lastUpdated: nowStr });
@@ -49,9 +49,9 @@ app.get('/api/exchange-rates', async (req: Request, res: Response) => {
         baseRateUSD: 1338.2,
         cashBuyRateKRWPer100VND: 5.74,
         cashBuyRateUSD: 1361.6,
-        source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)'
+        source: '하나은행·네이버 금융 고시 환율 (매매기준율 기준)'
       },
-      source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)',
+      source: '하나은행·네이버 금융 고시 환율 (매매기준율 기준)',
       lastUpdated: '12:00'
     });
   }
@@ -96,7 +96,7 @@ app.post('/api/products/sync', (req: Request, res: Response) => {
           const clean = { ...item };
           delete clean.costBreakdown;
           if (clean.priceVND > 0) {
-            clean.priceKRW = Math.round(((clean.priceVND / 100) * 5.74) / 1000) * 1000;
+            clean.priceKRW = Math.round(((clean.priceVND / 100) * 5.14) / 1000) * 1000;
           }
           return clean;
         });

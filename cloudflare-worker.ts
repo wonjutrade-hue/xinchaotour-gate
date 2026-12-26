@@ -31,7 +31,7 @@ async function handleExchangeRates(): Promise<Response> {
       baseRateUSD,
       cashBuyRateKRWPer100VND,
       cashBuyRateUSD,
-      source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)',
+      source: '하나은행·네이버 금융 고시 환율 (매매기준율 기준)',
     };
     const nowStr = new Date().toLocaleTimeString('ko-KR', {
       hour: '2-digit',
@@ -54,9 +54,9 @@ async function handleExchangeRates(): Promise<Response> {
           baseRateUSD: 1338.2,
           cashBuyRateKRWPer100VND: 5.74,
           cashBuyRateUSD: 1361.6,
-          source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)',
+          source: '하나은행·네이버 금융 고시 환율 (매매기준율 기준)',
         },
-        source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)',
+        source: '하나은행·네이버 금융 고시 환율 (매매기준율 기준)',
         lastUpdated: '12:00',
       }),
       { status: 200, headers: CORS_HEADERS }

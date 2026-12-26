@@ -43,8 +43,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const kakaoUrl = getKakaoDirectLink();
 
-  const cashBuyRate100 = exchangeRates.cashBuyRateKRWPer100VND || (exchangeRates.KRW && exchangeRates.VND ? Math.round(((exchangeRates.KRW / exchangeRates.VND) * 100 * 1.118) * 100) / 100 : 5.74);
-  const vndPerThousandKRW = Math.round((1000 / cashBuyRate100) * 100);
+  const baseRate100 = exchangeRates.baseRateKRWPer100VND || (exchangeRates.KRW && exchangeRates.VND ? Math.round(((exchangeRates.KRW / exchangeRates.VND) * 100) * 100) / 100 : 5.14);
+  const vndPerThousandKRW = Math.round((1000 / baseRate100) * 100);
 
   const navItems: { key: NavPage; label: string; badge?: string }[] = [
     { key: 'free_travel', label: '자유여행' },
@@ -86,10 +86,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               onClick={onOpenRateCalculator}
               className="hidden md:inline-flex items-center gap-1 text-slate-300 hover:text-emerald-300 transition cursor-pointer font-bold bg-white/5 px-2 py-0.5 rounded-md border border-white/10 shrink-0 whitespace-nowrap"
-              title="실시간 베트남 동(VND) 현찰 살 때 환율 계산기 열기"
+              title="실시간 베트남 동(VND) 매매기준율 환율 계산기 열기"
             >
               <DollarSign className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-              <span>1,000원 ≒ <strong className="text-amber-300">{vndPerThousandKRW.toLocaleString()}동</strong> <span className="hidden 2xl:inline">(현찰 살 때 100동당 {cashBuyRate100.toFixed(2)}원)</span></span>
+              <span>1,000원 ≒ <strong className="text-amber-300">{vndPerThousandKRW.toLocaleString()}동</strong> <span className="hidden 2xl:inline">(매매기준율 100동당 {baseRate100.toFixed(2)}원)</span></span>
             </button>
 
             {/* Live Flights Trigger Button */}

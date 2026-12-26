@@ -184,18 +184,18 @@ function loadStoredProducts(): Product[] {
       const p = { ...rawP } as Product & { costBreakdown?: unknown };
       delete p.costBreakdown;
       if (p.priceVND > 0) {
-        p.priceKRW = Math.round(((p.priceVND / 100) * cachedRates.cashBuyRateKRWPer100VND) / 1000) * 1000;
+        p.priceKRW = Math.round(((p.priceVND / 100) * cachedRates.baseRateKRWPer100VND) / 1000) * 1000;
       }
       if (p.category !== '풀빌라' && p.category !== '골프투어') {
         return { ...p, category: '자유여행' as Category, priceKRW: p.priceKRW || 0, priceVND: p.priceVND || 0 };
       }
       if (p.id === 'prod-danang-villa-napoli-12bed' && (!p.priceVND || p.priceVND < 20000000)) {
         const vnd = 25303030;
-        return { ...p, priceVND: vnd, priceKRW: Math.round(((vnd / 100) * cachedRates.cashBuyRateKRWPer100VND) / 1000) * 1000 };
+        return { ...p, priceVND: vnd, priceKRW: Math.round(((vnd / 100) * cachedRates.baseRateKRWPer100VND) / 1000) * 1000 };
       }
       if (p.id === 'prod-danang-villa-pearl-10bed' && (!p.priceVND || p.priceVND < 18000000)) {
         const vnd = 20993266;
-        return { ...p, priceVND: vnd, priceKRW: Math.round(((vnd / 100) * cachedRates.cashBuyRateKRWPer100VND) / 1000) * 1000 };
+        return { ...p, priceVND: vnd, priceKRW: Math.round(((vnd / 100) * cachedRates.baseRateKRWPer100VND) / 1000) * 1000 };
       }
       return p;
     });
@@ -210,15 +210,15 @@ function saveStoredProducts(prods: Product[]) {
         const p = { ...rawP } as Product & { costBreakdown?: unknown };
         delete p.costBreakdown;
         if (p.priceVND > 0) {
-          p.priceKRW = Math.round(((p.priceVND / 100) * cachedRates.cashBuyRateKRWPer100VND) / 1000) * 1000;
+          p.priceKRW = Math.round(((p.priceVND / 100) * cachedRates.baseRateKRWPer100VND) / 1000) * 1000;
         }
         if (p.id === 'prod-danang-villa-napoli-12bed' && (!p.priceVND || p.priceVND < 20000000)) {
           const vnd = 25303030;
-          return { ...p, priceVND: vnd, priceKRW: Math.round(((vnd / 100) * cachedRates.cashBuyRateKRWPer100VND) / 1000) * 1000 };
+          return { ...p, priceVND: vnd, priceKRW: Math.round(((vnd / 100) * cachedRates.baseRateKRWPer100VND) / 1000) * 1000 };
         }
         if (p.id === 'prod-danang-villa-pearl-10bed' && (!p.priceVND || p.priceVND < 18000000)) {
           const vnd = 20993266;
-          return { ...p, priceVND: vnd, priceKRW: Math.round(((vnd / 100) * cachedRates.cashBuyRateKRWPer100VND) / 1000) * 1000 };
+          return { ...p, priceVND: vnd, priceKRW: Math.round(((vnd / 100) * cachedRates.baseRateKRWPer100VND) / 1000) * 1000 };
         }
         return p;
       });
@@ -369,7 +369,7 @@ function getKSTDateInfo(d = new Date()): { dateStr: string; hour: number; yearMo
   }
 }
 
-// Live Exchange Rates Cache (하나은행·네이버 금융 현찰 살 때 기준)
+// Live Exchange Rates Cache (하나은행·네이버 금융 매매기준율 기준)
 let cachedRates = {
   USD: 1,
   KRW: 1338.19,
@@ -378,7 +378,7 @@ let cachedRates = {
   baseRateUSD: 1338.2,
   cashBuyRateKRWPer100VND: 5.74,
   cashBuyRateUSD: 1361.6,
-  source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)'
+  source: '하나은행·네이버 금융 고시 환율 (매매기준율 기준)'
 };
 let lastRateFetch = 0;
 
@@ -414,7 +414,7 @@ async function fetchLiveExchangeRates() {
         baseRateUSD: baseUSD,
         cashBuyRateKRWPer100VND: cashBuy100VNDInKRW,
         cashBuyRateUSD: cashBuyUSD,
-        source: '하나은행·네이버 금융 고시 환율 (현찰 살 때 기준)'
+        source: '하나은행·네이버 금융 고시 환율 (매매기준율 기준)'
       };
       lastRateFetch = now;
     }
