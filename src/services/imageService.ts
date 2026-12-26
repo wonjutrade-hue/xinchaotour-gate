@@ -1,4 +1,5 @@
 import { supabase, isSupabaseConfigured, SUPABASE_BUCKET_NAME } from '../lib/supabase';
+import { getAdminAuthHeaders } from '../lib/adminAuth';
 
 export interface UploadResult {
   url: string;
@@ -103,7 +104,7 @@ export const imageService = {
 
       const res = await fetch('/api/upload-images', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ images: [dataUrl] })
       });
 
@@ -171,7 +172,7 @@ export const imageService = {
         try {
           const res = await fetch('/api/upload-images', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
             body: JSON.stringify({ images: toUpload })
           });
           if (res.ok) {
@@ -225,7 +226,7 @@ export const imageService = {
       try {
         await fetch('/api/delete-image', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
           body: JSON.stringify({ url: imageUrl })
         });
       } catch (e) {

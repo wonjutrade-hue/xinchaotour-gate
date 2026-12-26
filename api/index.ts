@@ -2,6 +2,7 @@ import express, { Request, Response } from 'express';
 import { INITIAL_PRODUCTS } from '../src/data/seedProducts.js';
 import { Product, ConsultationRequest, VisitorLog, DailyVisitorStat, AnalyticsSummary } from '../src/types.js';
 import { fetchLiveFlightData } from '../src/services/flightBackend.js';
+import { registerAdminAuthRoutes, requireAdminAuth, isRequestAuthenticated } from '../src/lib/serverAdminAuth.js';
 
 let products: Product[] = [];
 let inquiries: ConsultationRequest[] = [];
@@ -13,8 +14,31 @@ let analyticsReferrers: Record<string, number> = {};
 let analyticsPageViews: Record<string, number> = {};
 let analyticsProductViews: Record<string, { title: string; views: number }> = {};
 
+function getKSTDateInfo(d = new Date()): { dateStr: string; hour: number; yearMonth: string } {
+  try {
+    const formatter = new Intl.DateTimeFormat('ko-KR', {
+      timeZone: 'Asia/Seoul',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      hour12: false
+    });
+    const parts = formatter.formatToParts(d);
+    const y = parts.find(p => p.type === 'year')?.value || '2026';
+    const m = parts.find(p => p.type === 'month')?.value || '01';
+    const day = parts.find(p => p.type === 'day')?.value || '01';
+    const h = parseInt(parts.find(p => p.type === 'hour')?.value || '0', 10);
+    return { dateStr: `${y}-${m}-${day}`, hour: h, yearMonth: `${y}-${m}` };
+  } catch {
+    const iso = d.toISOString();
+    return { dateStr: iso.substring(0, 10), hour: d.getUTCHours(), yearMonth: iso.substring(0, 7) };
+  }
+}
+
 const app = express();
 app.use(express.json({ limit: '10mb' }));
+registerAdminAuthRoutes(app);
 
 app.get('/api/exchange-rates', async (req: Request, res: Response) => {
   try {
@@ -77,16 +101,17 @@ app.get('/api/products', (req: Request, res: Response) => {
 });
 
 app.get('/api/sync', (req: Request, res: Response) => {
+  const isAdmin = isRequestAuthenticated(req);
   res.json({
     success: true,
     productsCount: products.length,
     products,
-    inquiriesCount: inquiries.length,
-    inquiries
+    inquiriesCount: isAdmin ? inquiries.length : 0,
+    inquiries: isAdmin ? inquiries : []
   });
 });
 
-app.post('/api/products/sync', (req: Request, res: Response) => {
+app.post('/api/products/sync', requireAdminAuth, (req: Request, res: Response) => {
   try {
     const { products: newProducts } = req.body;
     if (Array.isArray(newProducts)) {
@@ -109,13 +134,12 @@ app.post('/api/products/sync', (req: Request, res: Response) => {
   }
 });
 
-app.post('/api/upload-images', (req: Request, res: Response) => {
+app.post('/api/upload-images', requireAdminAuth, (req: Request, res: Response) => {
   try {
     const { images } = req.body;
     if (!images || !Array.isArray(images)) {
       return res.status(400).json({ success: false, error: 'images array required' });
     }
-    // In serverless environment without writable disk, return compressed base64 / data URLs directly
     res.json({
       success: true,
       count: images.length,
@@ -126,16 +150,16 @@ app.post('/api/upload-images', (req: Request, res: Response) => {
   }
 });
 
-app.post('/api/delete-image', (req: Request, res: Response) => {
+app.post('/api/delete-image', requireAdminAuth, (req: Request, res: Response) => {
   res.json({ success: true });
 });
 
-app.post('/api/products/clear', (req: Request, res: Response) => {
+app.post('/api/products/clear', requireAdminAuth, (req: Request, res: Response) => {
   products = [];
   res.json({ success: true, count: 0, products: [] });
 });
 
-app.post('/api/products/clear-photos', (req: Request, res: Response) => {
+app.post('/api/products/clear-photos', requireAdminAuth, (req: Request, res: Response) => {
   products = products.map(p => ({
     ...p,
     imageUrl: '',
@@ -144,7 +168,7 @@ app.post('/api/products/clear-photos', (req: Request, res: Response) => {
   res.json({ success: true, count: products.length, products });
 });
 
-app.post('/api/products', (req: Request, res: Response) => {
+app.post('/api/products', requireAdminAuth, (req: Request, res: Response) => {
   try {
     const newProduct: Product = {
       ...req.body,
@@ -158,7 +182,7 @@ app.post('/api/products', (req: Request, res: Response) => {
   }
 });
 
-app.put('/api/products/:id', (req: Request, res: Response) => {
+app.put('/api/products/:id', requireAdminAuth, (req: Request, res: Response) => {
   const { id } = req.params;
   const index = products.findIndex(p => p.id === id);
   if (index === -1) {
@@ -168,18 +192,18 @@ app.put('/api/products/:id', (req: Request, res: Response) => {
   res.json({ success: true, product: products[index] });
 });
 
-app.delete('/api/products/:id', (req: Request, res: Response) => {
+app.delete('/api/products/:id', requireAdminAuth, (req: Request, res: Response) => {
   const { id } = req.params;
   products = products.filter(p => p.id !== id);
   res.json({ success: true, message: 'Product deleted' });
 });
 
-app.post('/api/products/reset', (req: Request, res: Response) => {
+app.post('/api/products/reset', requireAdminAuth, (req: Request, res: Response) => {
   products = [];
   res.json({ success: true, products: [] });
 });
 
-app.get('/api/inquiries', (req: Request, res: Response) => {
+app.get('/api/inquiries', requireAdminAuth, (req: Request, res: Response) => {
   res.json({ success: true, inquiries });
 });
 
@@ -198,23 +222,31 @@ app.post('/api/inquiries', (req: Request, res: Response) => {
   }
 });
 
+function safeMetricKey(raw: unknown, fallback: string, maxLen = 120): string {
+  if (typeof raw !== 'string') return fallback;
+  const trimmed = raw.trim().slice(0, maxLen);
+  if (!trimmed || trimmed === '__proto__' || trimmed === 'constructor' || trimmed === 'prototype') {
+    return fallback;
+  }
+  return trimmed;
+}
+
 app.post('/api/analytics/record', (req: Request, res: Response) => {
   try {
-    const {
-      action = 'page_view',
-      page = '홈',
-      productId,
-      productTitle,
-      device = 'desktop',
-      browser = 'Chrome',
-      os = 'Windows',
-      referrer = '직접 접속',
-      sessionId = `ses-${Date.now()}`
-    } = req.body;
+    const body = req.body || {};
+    const allowedActions = new Set(['page_view', 'product_view', 'tab_change', 'kakao_click', 'phone_click', 'inquiry_submit']);
+    const action = allowedActions.has(body.action) ? body.action : 'page_view';
+    const page = safeMetricKey(body.page, '홈', 160);
+    const productId = typeof body.productId === 'string' ? safeMetricKey(body.productId, '', 100) || undefined : undefined;
+    const productTitle = typeof body.productTitle === 'string' ? safeMetricKey(body.productTitle, '', 160) || undefined : undefined;
+    const device = body.device === 'mobile' || body.device === 'tablet' ? body.device : 'desktop';
+    const browser = safeMetricKey(body.browser, 'Chrome', 60);
+    const os = safeMetricKey(body.os, '기타', 40);
+    const referrer = safeMetricKey(body.referrer, '직접 접속', 120);
+    const sessionId = safeMetricKey(body.sessionId, `ses-${Date.now()}`, 80);
 
     const now = new Date();
-    const dateStr = now.toISOString().substring(0, 10);
-    const hour = now.getHours();
+    const { dateStr, hour } = getKSTDateInfo(now);
 
     const logEntry: VisitorLog = {
       id: `log-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
@@ -277,10 +309,9 @@ app.post('/api/analytics/record', (req: Request, res: Response) => {
 app.get('/api/analytics/stats', (req: Request, res: Response) => {
   try {
     const now = new Date();
-    const todayStr = now.toISOString().substring(0, 10);
-    const thisMonthStr = now.toISOString().substring(0, 7);
+    const { dateStr: todayStr, yearMonth: thisMonthStr } = getKSTDateInfo(now);
     const yesterday = new Date(now.getTime() - 86400000);
-    const yesterdayStr = yesterday.toISOString().substring(0, 10);
+    const { dateStr: yesterdayStr } = getKSTDateInfo(yesterday);
 
     const todayStat = analyticsDailyStats[todayStr] || { date: todayStr, uv: 0, pv: 0, kakaoClicks: 0, phoneClicks: 0, inquiries: 0 };
     const yesterdayStat = analyticsDailyStats[yesterdayStr] || { date: yesterdayStr, uv: 0, pv: 0, kakaoClicks: 0, phoneClicks: 0, inquiries: 0 };
@@ -316,6 +347,8 @@ app.get('/api/analytics/stats', (req: Request, res: Response) => {
       .sort((a, b) => b.views - a.views)
       .slice(0, 10);
 
+    const isAdmin = isRequestAuthenticated(req);
+    res.setHeader('Cache-Control', 'no-store');
     const summary: AnalyticsSummary = {
       todayUV: todayStat.uv,
       todayPV: todayStat.pv,
@@ -327,13 +360,13 @@ app.get('/api/analytics/stats', (req: Request, res: Response) => {
       totalKakaoClicks: totalKakao,
       totalPhoneClicks: totalPhone,
       totalInquiries: totalInq,
-      dailyStats: dailyStatsArray,
-      hourlyDistribution,
-      deviceBreakdown: analyticsDevices,
-      referrerBreakdown: analyticsReferrers,
-      popularPages,
-      popularProducts,
-      recentLogs: analyticsLogs.slice(0, 50)
+      dailyStats: isAdmin ? dailyStatsArray : [],
+      hourlyDistribution: isAdmin ? hourlyDistribution : new Array(24).fill(0),
+      deviceBreakdown: isAdmin ? analyticsDevices : { mobile: 0, desktop: 0, tablet: 0 },
+      referrerBreakdown: isAdmin ? analyticsReferrers : {},
+      popularPages: isAdmin ? popularPages : [],
+      popularProducts: isAdmin ? popularProducts : [],
+      recentLogs: isAdmin ? analyticsLogs.slice(0, 50) : []
     };
 
     res.json({ success: true, summary });
@@ -342,7 +375,7 @@ app.get('/api/analytics/stats', (req: Request, res: Response) => {
   }
 });
 
-app.post('/api/analytics/reset', (req: Request, res: Response) => {
+app.post('/api/analytics/reset', requireAdminAuth, (req: Request, res: Response) => {
   analyticsLogs = [];
   analyticsDailyStats = {};
   analyticsSessions = {};

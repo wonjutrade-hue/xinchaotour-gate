@@ -48,6 +48,7 @@ import {
 import { INITIAL_PRODUCTS } from './data/seedProducts';
 import { getDisplayProductImage, isLegacyOrMismatchedUrl } from './lib/imageFallback';
 import { trackVisitorEvent } from './lib/analytics';
+import { isAdminLoggedIn, logoutAdmin, purgeLegacyAdminStorage } from './lib/adminAuth';
 
 const PRODUCTS_CACHE_KEY = 'xinchao_products_cache_master_v12';
 const CURRENT_CATALOG_REVISION = '2026_12_08_korean_night_flight_v5';
@@ -488,17 +489,17 @@ export default function App() {
       setAdminTargetTab('products');
     }
 
-    try {
-      const isAuth = localStorage.getItem('xinchao_admin_auth') === 'true';
-      if (isAuth) {
-        setIsAdminMode(true);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        setIsAdminLoginOpen(true);
-      }
-    } catch (e) {
+    if (isAdminLoggedIn()) {
+      setIsAdminMode(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
       setIsAdminLoginOpen(true);
     }
+  };
+
+  const handleLogoutAdmin = async () => {
+    await logoutAdmin();
+    setIsAdminMode(false);
   };
 
   const handleSaveInquiries = (updatedInquiries: ConsultationRequest[]) => {
@@ -667,9 +668,10 @@ export default function App() {
 
     if (showLoading && products.length === 0) setIsLoadingProducts(true);
     try {
+      const canFetchInquiries = isAdminLoggedIn();
       const [fetchedProducts, fetchedInquiries] = await Promise.all([
         productService.getProducts({ status: 'published' }),
-        inquiryService.getInquiries()
+        canFetchInquiries ? inquiryService.getInquiries() : Promise.resolve(null)
       ]);
 
       if (Array.isArray(fetchedProducts)) {
@@ -679,8 +681,8 @@ export default function App() {
               const { merged, localWasNewer } = mergeProductsPreservingLocal(currentProducts, fetchedProducts);
               saveProductsToIndexedDB(merged).catch(console.warn);
               setStoredJson(PRODUCTS_CACHE_KEY, merged);
-              if (localWasNewer) {
-                // If local had newer edits or photos, sync them back to server immediately
+              if (localWasNewer && isAdminLoggedIn()) {
+                // Only authenticated admins sync local edits back to server
                 productService.syncAllProducts(merged).catch(console.warn);
               }
               return merged;
@@ -696,7 +698,9 @@ export default function App() {
               setProducts(fallbackLocal);
               await saveProductsToIndexedDB(fallbackLocal);
               setStoredJson(PRODUCTS_CACHE_KEY, fallbackLocal);
-              productService.syncAllProducts(fallbackLocal).catch(console.warn);
+              if (isAdminLoggedIn()) {
+                productService.syncAllProducts(fallbackLocal).catch(console.warn);
+              }
             }
           }
         }
@@ -770,6 +774,7 @@ export default function App() {
         setIsLoadingProducts(false);
       }
     };
+    purgeLegacyAdminStorage();
     initLocalData();
     trackVisitorEvent('page_view', '신짜오투어 홈페이지 메인');
 
@@ -964,7 +969,7 @@ export default function App() {
     return 0;
   });
 
-  if (isAdminMode) {
+  if (isAdminMode && isAdminLoggedIn()) {
     return (
       <AdminMode
         products={products}
@@ -973,6 +978,7 @@ export default function App() {
         onSaveProducts={persistProducts}
         onSaveInquiries={handleSaveInquiries}
         onExitAdmin={() => setIsAdminMode(false)}
+        onLogoutAdmin={handleLogoutAdmin}
         onForceSync={() => syncAllDataFromServer(true)}
         isSyncing={isLoadingProducts}
         initialTab={adminTargetTab}
@@ -1801,6 +1807,12 @@ export default function App() {
           onSuccess={() => {
             setIsAdminLoginOpen(false);
             setIsAdminMode(true);
+            inquiryService.getInquiries().then((list) => {
+              if (Array.isArray(list) && list.length > 0) {
+                setInquiries(list);
+                saveInquiriesToIndexedDB(list).catch(() => {});
+              }
+            }).catch(() => {});
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
         />

@@ -12,6 +12,23 @@ interface AdminVisitorAnalyticsProps {
   onNotify?: (msg: string) => void;
 }
 
+function getTodayKST(): string {
+  try {
+    const parts = new Intl.DateTimeFormat('ko-KR', {
+      timeZone: 'Asia/Seoul',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).formatToParts(new Date());
+    const y = parts.find(p => p.type === 'year')?.value || '2026';
+    const m = parts.find(p => p.type === 'month')?.value || '01';
+    const d = parts.find(p => p.type === 'day')?.value || '01';
+    return `${y}-${m}-${d}`;
+  } catch {
+    return new Date().toISOString().substring(0, 10);
+  }
+}
+
 export const AdminVisitorAnalytics: React.FC<AdminVisitorAnalyticsProps> = ({ onNotify }) => {
   const [summary, setSummary] = useState<AnalyticsSummary | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -53,6 +70,8 @@ export const AdminVisitorAnalytics: React.FC<AdminVisitorAnalyticsProps> = ({ on
       if (ok) {
         if (onNotify) onNotify('🧹 통계 데이터가 초기화되었습니다.');
         loadData();
+      } else if (onNotify) {
+        onNotify('⚠️ 통계 초기화 권한이 없거나 세션이 만료되었습니다. 다시 로그인해 주세요.');
       }
     }
   };
@@ -77,7 +96,7 @@ export const AdminVisitorAnalytics: React.FC<AdminVisitorAnalyticsProps> = ({ on
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `신짜오투어_방문통계_${new Date().toISOString().substring(0, 10)}.csv`;
+    a.download = `신짜오투어_방문통계_${getTodayKST()}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     if (onNotify) onNotify('📥 방문 통계 엑셀 CSV 파일이 다운로드되었습니다.');
@@ -344,7 +363,7 @@ export const AdminVisitorAnalytics: React.FC<AdminVisitorAnalyticsProps> = ({ on
                   const uvHeight = Math.max(8, Math.round((item.uv / maxUVInDaily) * 100));
                   const pvHeight = Math.max(8, Math.round((item.pv / maxPVInDaily) * 100));
                   const dateShort = item.date.substring(5); // MM-DD
-                  const isToday = item.date === new Date().toISOString().substring(0, 10);
+                  const isToday = item.date === getTodayKST();
 
                   return (
                     <div key={item.date || idx} className="flex-1 min-w-[28px] flex flex-col items-center gap-1 h-full justify-end group relative">

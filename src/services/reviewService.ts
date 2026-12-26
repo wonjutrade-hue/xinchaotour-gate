@@ -1,4 +1,5 @@
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import { getAdminAuthHeaders } from '../lib/adminAuth';
 import { ReviewItem, INITIAL_REVIEWS } from '../data/reviews';
 import { DbReviewRow } from '../types/database';
 
@@ -96,7 +97,10 @@ export const reviewService = {
     }
 
     try {
-      await fetch(`/api/reviews/${id}`, { method: 'DELETE' });
+      await fetch(`/api/reviews/${id}`, {
+        method: 'DELETE',
+        headers: getAdminAuthHeaders()
+      });
     } catch (e) {
       // ignore
     }

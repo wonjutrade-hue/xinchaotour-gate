@@ -1,4 +1,5 @@
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import { getAdminAuthHeaders } from '../lib/adminAuth';
 import { CompanyInfo, COMPANY_INFO } from '../data/companyInfo';
 import { DbSiteSettingsRow } from '../types/database';
 
@@ -88,7 +89,7 @@ export const settingsService = {
     try {
       await fetch('/api/settings', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ settings: info })
       });
     } catch (e) {

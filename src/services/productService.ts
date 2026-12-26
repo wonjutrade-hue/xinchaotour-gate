@@ -1,4 +1,5 @@
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import { getAdminAuthHeaders } from '../lib/adminAuth';
 import { Product } from '../types';
 import { 
   DbProductRow, 
@@ -219,7 +220,7 @@ export const productService = {
     try {
       await fetch('/api/products', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify(newProduct)
       });
     } catch (serverErr) {
@@ -267,7 +268,7 @@ export const productService = {
     try {
       await fetch(`/api/products/${id}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify(updated)
       });
     } catch (serverErr) {
@@ -305,7 +306,8 @@ export const productService = {
     // 3. Server API Delete
     try {
       await fetch(`/api/products/${id}`, {
-        method: 'DELETE'
+        method: 'DELETE',
+        headers: getAdminAuthHeaders()
       });
     } catch (serverErr) {
       // ignore
@@ -350,7 +352,7 @@ export const productService = {
     try {
       const res = await fetch('/api/products/sync', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ products })
       });
       return res.ok;
@@ -375,7 +377,10 @@ export const productService = {
     }
 
     try {
-      const res = await fetch('/api/products/clear', { method: 'POST' });
+      const res = await fetch('/api/products/clear', {
+        method: 'POST',
+        headers: getAdminAuthHeaders()
+      });
       return res.ok;
     } catch (e) {
       return true;

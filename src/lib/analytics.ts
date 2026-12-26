@@ -1,8 +1,13 @@
-import { AnalyticsSummary, VisitorAction, VisitorLog } from '../types';
+import { AnalyticsSummary, VisitorAction } from '../types';
+import { getAdminAuthHeaders } from './adminAuth';
 
 const SESSION_KEY = 'xinchao_analytics_session_id';
 const VISITOR_ID_KEY = 'xinchao_analytics_visitor_id';
-const LOCAL_ANALYTICS_KEY = 'xinchao_analytics_local_cache';
+export const ANALYTICS_UPDATED_EVENT = 'xinchao:analytics-updated';
+
+// Deduplicate identical events fired back-to-back (e.g. React StrictMode double mount)
+let lastTrackedSignature = '';
+let lastTrackedAt = 0;
 
 export function getOrCreateSessionId(): string {
   try {
@@ -12,7 +17,7 @@ export function getOrCreateSessionId(): string {
       sessionStorage.setItem(SESSION_KEY, sid);
     }
     return sid;
-  } catch (e) {
+  } catch {
     return `ses-${Date.now()}`;
   }
 }
@@ -25,7 +30,7 @@ export function getOrCreateVisitorId(): string {
       localStorage.setItem(VISITOR_ID_KEY, vid);
     }
     return vid;
-  } catch (e) {
+  } catch {
     return `usr-${Date.now()}`;
   }
 }
@@ -92,7 +97,7 @@ export function getCleanReferrer(): string {
   try {
     const url = new URL(ref);
     return url.hostname;
-  } catch (e) {
+  } catch {
     return '외부 사이트';
   }
 }
@@ -104,6 +109,14 @@ export async function trackVisitorEvent(
   extra?: { productId?: string; productTitle?: string }
 ): Promise<void> {
   try {
+    const now = Date.now();
+    const signature = `${action}|${page}|${extra?.productId || ''}`;
+    if (signature === lastTrackedSignature && now - lastTrackedAt < 1500) {
+      return;
+    }
+    lastTrackedSignature = signature;
+    lastTrackedAt = now;
+
     const { device, browser, os } = getDeviceInfo();
     const sessionId = getOrCreateSessionId();
     const referrer = getCleanReferrer();
@@ -121,24 +134,31 @@ export async function trackVisitorEvent(
       timestamp: new Date().toISOString()
     };
 
-    // Send to backend analytics API
-    fetch('/api/analytics/record', {
+    const res = await fetch('/api/analytics/record', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
       keepalive: true
-    }).catch(e => {
-      // offline or silent fail
     });
-  } catch (err) {
-    // silent catch
+
+    if (res.ok && typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent(ANALYTICS_UPDATED_EVENT));
+    }
+  } catch {
+    // offline or silent fail
   }
 }
 
 export async function fetchAnalyticsSummary(): Promise<AnalyticsSummary | null> {
   try {
-    const res = await fetch('/api/analytics/stats');
-    if (!res.ok) throw new Error('Failed to fetch stats');
+    const res = await fetch('/api/analytics/stats', {
+      headers: getAdminAuthHeaders({ Accept: 'application/json' }),
+      cache: 'no-store'
+    });
+    const contentType = res.headers.get('content-type') || '';
+    if (!res.ok || !contentType.includes('application/json')) {
+      return null;
+    }
     const data = await res.json();
     if (data && data.success && data.summary) {
       return data.summary;
@@ -151,10 +171,20 @@ export async function fetchAnalyticsSummary(): Promise<AnalyticsSummary | null> 
 
 export async function resetAnalyticsStats(): Promise<boolean> {
   try {
-    const res = await fetch('/api/analytics/reset', { method: 'POST' });
+    const res = await fetch('/api/analytics/reset', {
+      method: 'POST',
+      headers: getAdminAuthHeaders({ Accept: 'application/json' })
+    });
+    const contentType = res.headers.get('content-type') || '';
+    if (!res.ok || !contentType.includes('application/json')) {
+      return false;
+    }
     const data = await res.json();
+    if (data.success && typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent(ANALYTICS_UPDATED_EVENT));
+    }
     return Boolean(data.success);
-  } catch (e) {
+  } catch {
     return false;
   }
 }

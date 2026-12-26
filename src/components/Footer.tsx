@@ -3,7 +3,7 @@ import { PhoneCall, MessageCircle, Palmtree, Users, TrendingUp, BarChart2, Exter
 import { COMPANY_PHONE, COMPANY_PHONE_TEL, getKakaoDirectLink, handleOpenKakaoTalkDirect } from '../constants';
 import { COMPANY_INFO, PARTNER_COMPANY_INFO } from '../data/companyInfo';
 import { NavPage } from './Navbar';
-import { fetchAnalyticsSummary } from '../lib/analytics';
+import { fetchAnalyticsSummary, ANALYTICS_UPDATED_EVENT } from '../lib/analytics';
 import { BrandLogoLockup } from './BrandLogoLockup';
 
 interface FooterProps {
@@ -19,14 +19,26 @@ export const Footer: React.FC<FooterProps> = ({
   const [visitorStats, setVisitorStats] = useState<{ todayUV: number; totalUV: number } | null>(null);
 
   useEffect(() => {
-    fetchAnalyticsSummary().then(res => {
-      if (res) {
-        setVisitorStats({
-          todayUV: res.todayUV,
-          totalUV: res.totalUV
-        });
-      }
-    }).catch(() => {});
+    let active = true;
+    const loadStats = () => {
+      fetchAnalyticsSummary()
+        .then(res => {
+          if (active && res) {
+            setVisitorStats({
+              todayUV: res.todayUV,
+              totalUV: res.totalUV
+            });
+          }
+        })
+        .catch(() => {});
+    };
+
+    loadStats();
+    window.addEventListener(ANALYTICS_UPDATED_EVENT, loadStats);
+    return () => {
+      active = false;
+      window.removeEventListener(ANALYTICS_UPDATED_EVENT, loadStats);
+    };
   }, []);
   return (
     <footer className="bg-slate-950 text-slate-400 pt-16 pb-12 border-t border-slate-800">
@@ -324,11 +336,11 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="flex items-center gap-2 bg-slate-900/90 border border-slate-800 px-3.5 py-1.5 rounded-xl text-slate-300 text-xs">
               <BarChart2 className="w-3.5 h-3.5 text-amber-400" />
               <span className="text-[11px]">
-                오늘 방문자: <strong className="text-amber-300 font-bold">{visitorStats ? visitorStats.todayUV.toLocaleString() : '1'}</strong>명
+                오늘 방문자: <strong className="text-amber-300 font-bold">{visitorStats ? visitorStats.todayUV.toLocaleString() : '—'}</strong>{visitorStats ? '명' : ''}
               </span>
               <span className="text-slate-600">|</span>
               <span className="text-[11px]">
-                전체 누적: <strong className="text-teal-300 font-bold">{visitorStats ? visitorStats.totalUV.toLocaleString() : '1'}</strong>명
+                전체 누적: <strong className="text-teal-300 font-bold">{visitorStats ? visitorStats.totalUV.toLocaleString() : '—'}</strong>{visitorStats ? '명' : ''}
               </span>
             </div>
 

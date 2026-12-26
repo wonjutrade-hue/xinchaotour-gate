@@ -1,4 +1,5 @@
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import { getAdminAuthHeaders } from '../lib/adminAuth';
 import { ConsultationRequest } from '../types';
 import { DbInquiryRow } from '../types/database';
 
@@ -62,7 +63,9 @@ export const inquiryService = {
     }
 
     try {
-      const res = await fetch('/api/inquiries');
+      const res = await fetch('/api/inquiries', {
+        headers: getAdminAuthHeaders()
+      });
       if (res.ok) {
         const json = await res.json();
         if (json && Array.isArray(json.inquiries)) {
@@ -144,7 +147,7 @@ export const inquiryService = {
     try {
       await fetch(`/api/inquiries/${id}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ status })
       });
       return true;
@@ -166,7 +169,10 @@ export const inquiryService = {
     }
 
     try {
-      await fetch(`/api/inquiries/${id}`, { method: 'DELETE' });
+      await fetch(`/api/inquiries/${id}`, {
+        method: 'DELETE',
+        headers: getAdminAuthHeaders()
+      });
     } catch (e) {
       // ignore
     }

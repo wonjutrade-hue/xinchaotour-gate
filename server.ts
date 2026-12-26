@@ -7,6 +7,7 @@ import { Product, Category, ConsultationRequest, VisitorLog, DailyVisitorStat, A
 import { COMPANY_INFO } from './src/data/companyInfo.js';
 import { INITIAL_REVIEWS } from './src/data/reviews.js';
 import { fetchLiveFlightData } from './src/services/flightBackend.js';
+import { registerAdminAuthRoutes, requireAdminAuth, isRequestAuthenticated } from './src/lib/serverAdminAuth.js';
 
 // Persisted stores
 const PRODUCTS_FILE_PATH = path.join(process.cwd(), 'stored_products.json');
@@ -435,8 +436,11 @@ async function startServer() {
   app.use('/uploads', express.static(UPLOADS_DIR));
   app.use('/images', express.static(path.join(process.cwd(), 'public/images')));
 
-  // 0. Batch Upload Images
-  app.post('/api/upload-images', (req: Request, res: Response) => {
+  // Register Server-Side Admin Authentication Routes (/api/admin/*)
+  registerAdminAuthRoutes(app);
+
+  // 0. Batch Upload Images (Admin only)
+  app.post('/api/upload-images', requireAdminAuth, (req: Request, res: Response) => {
     try {
       const { images } = req.body;
       if (!Array.isArray(images) || images.length === 0) {
@@ -445,6 +449,7 @@ async function startServer() {
 
       const savedUrls: string[] = [];
       const timestamp = Date.now();
+      const resolvedUploadsDir = path.resolve(UPLOADS_DIR);
 
       images.forEach((item: any, idx: number) => {
         const rawData = typeof item === 'string' ? item : item.dataUrl;
@@ -462,12 +467,14 @@ async function startServer() {
         }
 
         let ext = matches[1].toLowerCase().replace('jpeg', 'jpg');
-        if (ext === 'svg+xml') ext = 'svg';
-        if (!['jpg', 'png', 'webp', 'gif', 'svg'].includes(ext)) ext = 'jpg';
+        if (!['jpg', 'png', 'webp', 'gif'].includes(ext)) ext = 'jpg';
 
         const buffer = Buffer.from(matches[2].trim(), 'base64');
         const filename = `photo_${timestamp}_${idx}_${Math.random().toString(36).substring(2, 8)}.${ext}`;
-        const targetPath = path.join(UPLOADS_DIR, filename);
+        const targetPath = path.resolve(resolvedUploadsDir, filename);
+        if (!targetPath.startsWith(resolvedUploadsDir + path.sep)) {
+          return;
+        }
 
         fs.writeFileSync(targetPath, buffer);
         savedUrls.push(`/uploads/${filename}`);
@@ -480,24 +487,25 @@ async function startServer() {
       });
     } catch (err: any) {
       console.error('[Server] Failed to upload images:', err);
-      res.status(500).json({ success: false, error: err.message });
+      res.status(500).json({ success: false, error: '이미지 업로드 중 오류가 발생했습니다.' });
     }
   });
 
-  // 0-B. Delete image
-  app.post('/api/delete-image', (req: Request, res: Response) => {
+  // 0-B. Delete image (Admin only, strict path confinement)
+  app.post('/api/delete-image', requireAdminAuth, (req: Request, res: Response) => {
     try {
-      const { url } = req.body;
+      const { url } = req.body || {};
       if (url && typeof url === 'string' && url.startsWith('/uploads/')) {
         const filename = path.basename(url);
-        const filePath = path.join(UPLOADS_DIR, filename);
-        if (fs.existsSync(filePath)) {
+        const resolvedUploadsDir = path.resolve(UPLOADS_DIR);
+        const filePath = path.resolve(resolvedUploadsDir, filename);
+        if (filePath.startsWith(resolvedUploadsDir + path.sep) && fs.existsSync(filePath)) {
           fs.unlinkSync(filePath);
         }
       }
       res.json({ success: true });
     } catch (e: any) {
-      res.status(500).json({ success: false, error: e.message });
+      res.status(500).json({ success: false, error: '이미지 삭제 중 오류가 발생했습니다.' });
     }
   });
 
@@ -544,20 +552,23 @@ async function startServer() {
     res.setHeader('Pragma', 'no-cache');
     res.setHeader('Expires', '0');
     products = loadStoredProducts();
-    inquiries = loadStoredInquiries();
+    const isAdmin = isRequestAuthenticated(req);
+    if (isAdmin) {
+      inquiries = loadStoredInquiries();
+    }
     lastDataSyncTimestamp = Date.now();
     res.json({
       success: true,
       timestamp: lastDataSyncTimestamp,
       productsCount: products.length,
       products,
-      inquiriesCount: inquiries.length,
-      inquiries
+      inquiriesCount: isAdmin ? inquiries.length : 0,
+      inquiries: isAdmin ? inquiries : []
     });
   });
 
-  // 2. Add Product
-  app.post('/api/products', (req: Request, res: Response) => {
+  // 2. Add Product (Admin only)
+  app.post('/api/products', requireAdminAuth, (req: Request, res: Response) => {
     try {
       const newProduct: Product = {
         ...req.body,
@@ -573,8 +584,8 @@ async function startServer() {
     }
   });
 
-  // 3. Update or Upsert Product
-  app.put('/api/products/:id', (req: Request, res: Response) => {
+  // 3. Update or Upsert Product (Admin only)
+  app.put('/api/products/:id', requireAdminAuth, (req: Request, res: Response) => {
     const { id } = req.params;
     const nowIso = new Date().toISOString();
     const index = products.findIndex(p => p.id === id);
@@ -601,8 +612,8 @@ async function startServer() {
     res.json({ success: true, product: products[index] });
   });
 
-  // 4. Delete Product
-  app.delete('/api/products/:id', (req: Request, res: Response) => {
+  // 4. Delete Product (Admin only)
+  app.delete('/api/products/:id', requireAdminAuth, (req: Request, res: Response) => {
     const { id } = req.params;
     products = products.filter(p => p.id !== id);
     saveStoredProducts(products);
@@ -610,16 +621,16 @@ async function startServer() {
     res.json({ success: true, message: 'Product deleted' });
   });
 
-  // 4-B. Clear All Products
-  app.post('/api/products/clear', (req: Request, res: Response) => {
+  // 4-B. Clear All Products (Admin only)
+  app.post('/api/products/clear', requireAdminAuth, (req: Request, res: Response) => {
     products = [];
     saveStoredProducts([]);
     lastDataSyncTimestamp = Date.now();
     res.json({ success: true, count: 0, products: [] });
   });
 
-  // 4-C. Sync Products (Safely merge and save, protecting rich photo collections)
-  app.post('/api/products/sync', (req: Request, res: Response) => {
+  // 4-C. Sync Products (Admin only - safely merge and save, protecting rich photo collections)
+  app.post('/api/products/sync', requireAdminAuth, (req: Request, res: Response) => {
     try {
       const { products: newProducts } = req.body;
       if (Array.isArray(newProducts)) {
@@ -698,8 +709,8 @@ async function startServer() {
     }
   });
 
-  // 4-D. Clear All Photos (Retains product descriptions, zeroes images)
-  app.post('/api/products/clear-photos', (req: Request, res: Response) => {
+  // 4-D. Clear All Photos (Admin only)
+  app.post('/api/products/clear-photos', requireAdminAuth, (req: Request, res: Response) => {
     products = products.map(p => ({
       ...p,
       imageUrl: '',
@@ -710,20 +721,21 @@ async function startServer() {
     res.json({ success: true, count: products.length, products });
   });
 
-  // 5. Bulk Reset to Initial Seed Data (Admin triggered only)
-  app.post('/api/products/reset', (req: Request, res: Response) => {
+  // 5. Bulk Reset to Initial Seed Data (Admin only)
+  app.post('/api/products/reset', requireAdminAuth, (req: Request, res: Response) => {
     products = [...SAMPLE_PRODUCTS];
     saveStoredProducts(products);
     lastDataSyncTimestamp = Date.now();
     res.json({ success: true, products });
   });
 
-  // 7. Get Inquiries
-  app.get('/api/inquiries', (req: Request, res: Response) => {
+  // 7. Get Inquiries (Admin only — contains customer contact PII)
+  app.get('/api/inquiries', requireAdminAuth, (req: Request, res: Response) => {
+    inquiries = loadStoredInquiries();
     res.json({ success: true, inquiries });
   });
 
-  // 8. Submit Inquiry
+  // 8. Submit Inquiry (Public customer form)
   app.post('/api/inquiries', (req: Request, res: Response) => {
     try {
       const newInquiry: ConsultationRequest = {
@@ -741,8 +753,8 @@ async function startServer() {
     }
   });
 
-  // 9. Update Inquiry Status
-  app.put('/api/inquiries/:id', (req: Request, res: Response) => {
+  // 9. Update Inquiry Status (Admin only)
+  app.put('/api/inquiries/:id', requireAdminAuth, (req: Request, res: Response) => {
     const { id } = req.params;
     const { status } = req.body;
     const inq = inquiries.find(i => i.id === id);
@@ -755,8 +767,8 @@ async function startServer() {
     res.json({ success: true, inquiry: inq });
   });
 
-  // 9-B. Delete Inquiry
-  app.delete('/api/inquiries/:id', (req: Request, res: Response) => {
+  // 9-B. Delete Inquiry (Admin only)
+  app.delete('/api/inquiries/:id', requireAdminAuth, (req: Request, res: Response) => {
     const { id } = req.params;
     inquiries = inquiries.filter(i => i.id !== id);
     saveStoredInquiries(inquiries);
@@ -775,7 +787,7 @@ async function startServer() {
     res.json({ success: true, review: newRev });
   });
 
-  app.delete('/api/reviews/:id', (req: Request, res: Response) => {
+  app.delete('/api/reviews/:id', requireAdminAuth, (req: Request, res: Response) => {
     reviews = reviews.filter(r => r.id !== req.params.id);
     saveStoredReviews(reviews);
     res.json({ success: true });
@@ -786,26 +798,35 @@ async function startServer() {
     res.json({ success: true, settings: siteSettings });
   });
 
-  app.post('/api/settings', (req: Request, res: Response) => {
+  app.post('/api/settings', requireAdminAuth, (req: Request, res: Response) => {
     siteSettings = { ...siteSettings, ...req.body.settings };
     saveStoredSettings(siteSettings);
     res.json({ success: true, settings: siteSettings });
   });
 
+  const safeMetricKey = (raw: unknown, fallback: string, maxLen = 120): string => {
+    if (typeof raw !== 'string') return fallback;
+    const trimmed = raw.trim().slice(0, maxLen);
+    if (!trimmed || trimmed === '__proto__' || trimmed === 'constructor' || trimmed === 'prototype') {
+      return fallback;
+    }
+    return trimmed;
+  };
+
   // 12. Visitor Analytics - Record Hit
   app.post('/api/analytics/record', (req: Request, res: Response) => {
     try {
-      const {
-        action = 'page_view',
-        page = '홈',
-        productId,
-        productTitle,
-        device = 'desktop',
-        browser = 'Chrome',
-        os = 'Windows',
-        referrer = '직접 접속',
-        sessionId = `ses-${Date.now()}`
-      } = req.body;
+      const body = req.body || {};
+      const allowedActions = new Set(['page_view', 'product_view', 'tab_change', 'kakao_click', 'phone_click', 'inquiry_submit']);
+      const action = allowedActions.has(body.action) ? body.action : 'page_view';
+      const page = safeMetricKey(body.page, '홈', 160);
+      const productId = typeof body.productId === 'string' ? safeMetricKey(body.productId, '', 100) || undefined : undefined;
+      const productTitle = typeof body.productTitle === 'string' ? safeMetricKey(body.productTitle, '', 160) || undefined : undefined;
+      const device = body.device === 'mobile' || body.device === 'tablet' ? body.device : 'desktop';
+      const browser = safeMetricKey(body.browser, 'Chrome', 60);
+      const os = safeMetricKey(body.os, '기타', 40);
+      const referrer = safeMetricKey(body.referrer, '직접 접속', 120);
+      const sessionId = safeMetricKey(body.sessionId, `ses-${Date.now()}`, 80);
 
       const now = new Date();
       const { dateStr, hour } = getKSTDateInfo(now);
@@ -962,6 +983,9 @@ async function startServer() {
         .sort((a, b) => b.views - a.views)
         .slice(0, 10);
 
+      const isAdmin = isRequestAuthenticated(req);
+      res.setHeader('Cache-Control', 'no-store');
+
       const summary: AnalyticsSummary = {
         todayUV: todayStat.uv,
         todayPV: todayStat.pv,
@@ -973,13 +997,13 @@ async function startServer() {
         totalKakaoClicks,
         totalPhoneClicks,
         totalInquiries,
-        dailyStats: dailyStatsArray,
-        hourlyDistribution,
-        deviceBreakdown: analyticsData.deviceCounts,
-        referrerBreakdown: analyticsData.referrerCounts,
-        popularPages,
-        popularProducts,
-        recentLogs: analyticsData.recentLogs.slice(0, 50)
+        dailyStats: isAdmin ? dailyStatsArray : [],
+        hourlyDistribution: isAdmin ? hourlyDistribution : new Array(24).fill(0),
+        deviceBreakdown: isAdmin ? analyticsData.deviceCounts : { mobile: 0, desktop: 0, tablet: 0 },
+        referrerBreakdown: isAdmin ? analyticsData.referrerCounts : {},
+        popularPages: isAdmin ? popularPages : [],
+        popularProducts: isAdmin ? popularProducts : [],
+        recentLogs: isAdmin ? analyticsData.recentLogs.slice(0, 50) : []
       };
 
       res.json({ success: true, summary });
@@ -988,8 +1012,8 @@ async function startServer() {
     }
   });
 
-  // 15. Reset Analytics (Admin)
-  app.post('/api/analytics/reset', (req: Request, res: Response) => {
+  // 15. Reset Analytics (Admin only)
+  app.post('/api/analytics/reset', requireAdminAuth, (req: Request, res: Response) => {
     analyticsData = getInitialAnalytics();
     saveStoredAnalytics(analyticsData);
     res.json({ success: true, message: 'Analytics reset successfully' });

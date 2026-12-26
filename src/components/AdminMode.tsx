@@ -75,6 +75,12 @@ import { SimplePageManagerTab } from './SimplePageManagerTab';
 import { AdminCostEstimateTab } from './AdminCostEstimateTab';
 import { ALL_COMPREHENSIVE_PRODUCTS, INITIAL_PRODUCTS } from '../data/seedProducts';
 import { productService } from '../services/productService';
+import {
+  getAdminAuthHeaders,
+  changeAdminPassword,
+  canChangeAdminPasswordInApp,
+  logoutAdmin,
+} from '../lib/adminAuth';
 
 interface AdminModeProps {
   products: Product[];
@@ -83,6 +89,7 @@ interface AdminModeProps {
   onSaveProducts: (products: Product[]) => void;
   onSaveInquiries: (inquiries: ConsultationRequest[]) => void;
   onExitAdmin: () => void;
+  onLogoutAdmin?: () => void;
   onPreviewProduct: (product: Product) => void;
   onForceSync?: () => Promise<void> | void;
   isSyncing?: boolean;
@@ -450,6 +457,7 @@ export const AdminMode: React.FC<AdminModeProps> = ({
   onSaveProducts,
   onSaveInquiries,
   onExitAdmin,
+  onLogoutAdmin,
   onPreviewProduct,
   onForceSync,
   isSyncing = false,
@@ -462,6 +470,14 @@ export const AdminMode: React.FC<AdminModeProps> = ({
   const [filterRegion, setFilterRegion] = useState<string>('전체');
   const [viewMode, setViewMode] = useState<'category' | 'region' | 'all'>('category');
   const [isManualSyncing, setIsManualSyncing] = useState(false);
+
+  // Admin Password Change Modal State
+  const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
+  const [currentPasswordInput, setCurrentPasswordInput] = useState('');
+  const [newPasswordInput, setNewPasswordInput] = useState('');
+  const [confirmNewPasswordInput, setConfirmNewPasswordInput] = useState('');
+  const [passwordModalError, setPasswordModalError] = useState('');
+  const [isChangingPassword, setIsChangingPassword] = useState(false);
   
   // Product Editor Modal State
   const [isEditorOpen, setIsEditorOpen] = useState(false);
@@ -1286,7 +1302,10 @@ export const AdminMode: React.FC<AdminModeProps> = ({
   const handleCleanAllSamplePhotos = async () => {
     if (window.confirm('모든 상품에서 외부 데모 샘플 사진을 일괄 삭제하시겠습니까?\n\n직접 업로드하거나 등록하신 사진과 상품 정보(가격, 일정, 스펙)는 100% 안전하게 유지됩니다.')) {
       try {
-        const res = await fetch('/api/products/clean-sample-photos', { method: 'POST' });
+        const res = await fetch('/api/products/clean-sample-photos', {
+          method: 'POST',
+          headers: getAdminAuthHeaders()
+        });
         if (res.ok) {
           const data = await res.json();
           if (data.products) {
@@ -1320,7 +1339,10 @@ export const AdminMode: React.FC<AdminModeProps> = ({
   // Reset to Factory Default Seed Products
   const handleResetToFactory = () => {
     if (window.confirm('정말로 모든 상품을 초기 공장 출고 샘플 데이터로 복구하시겠습니까?\n현재 작업 중인 내용은 덮어씌워집니다.')) {
-      fetch('/api/products/reset', { method: 'POST' })
+      fetch('/api/products/reset', {
+        method: 'POST',
+        headers: getAdminAuthHeaders()
+      })
         .then(res => res.json())
         .then(data => {
           if (data.products) {
@@ -1381,10 +1403,45 @@ export const AdminMode: React.FC<AdminModeProps> = ({
     // Sync to server
     fetch(`/api/inquiries/${inqId}`, {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({ status: newStatus })
     }).catch(e => console.warn('Inquiry sync error:', e));
     showNotification('상담 처리 상태가 업데이트되었습니다.');
+  };
+
+  const handleChangePasswordSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isChangingPassword) return;
+    setPasswordModalError('');
+    if (newPasswordInput.length < 8) {
+      setPasswordModalError('새 비밀번호는 최소 8자 이상으로 입력해 주세요.');
+      return;
+    }
+    if (newPasswordInput !== confirmNewPasswordInput) {
+      setPasswordModalError('새 비밀번호 확인이 일치하지 않습니다.');
+      return;
+    }
+    setIsChangingPassword(true);
+    const res = await changeAdminPassword(currentPasswordInput, newPasswordInput, confirmNewPasswordInput);
+    setIsChangingPassword(false);
+    if (res.success) {
+      setCurrentPasswordInput('');
+      setNewPasswordInput('');
+      setConfirmNewPasswordInput('');
+      setIsPasswordModalOpen(false);
+      showNotification('🔐 관리자 비밀번호가 안전하게 변경되었습니다.');
+    } else {
+      setPasswordModalError(res.error || '비밀번호 변경에 실패했습니다.');
+    }
+  };
+
+  const handleAdminLogout = async () => {
+    if (onLogoutAdmin) {
+      onLogoutAdmin();
+    } else {
+      await logoutAdmin();
+      onExitAdmin();
+    }
   };
 
   // Delete Inquiry
@@ -1877,6 +1934,22 @@ export const AdminMode: React.FC<AdminModeProps> = ({
               <span>{isManualSyncing || isSyncing ? '새로고침 중...' : '데이터 새로고침'}</span>
             </button>
 
+            {/* Change Admin Password button */}
+            <button
+              onClick={() => {
+                setPasswordModalError('');
+                setCurrentPasswordInput('');
+                setNewPasswordInput('');
+                setConfirmNewPasswordInput('');
+                setIsPasswordModalOpen(true);
+              }}
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition-all cursor-pointer"
+              title="관리자 비밀번호 변경"
+            >
+              <Key className="w-3.5 h-3.5 text-amber-400" />
+              <span className="hidden md:inline">비밀번호 변경</span>
+            </button>
+
             {/* View live store button */}
             <button
               onClick={onExitAdmin}
@@ -1885,8 +1958,131 @@ export const AdminMode: React.FC<AdminModeProps> = ({
               <Eye className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-300" />
               <span>손님 화면</span>
             </button>
+
+            {/* Admin Logout button */}
+            <button
+              onClick={handleAdminLogout}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:px-3 sm:py-2.5 rounded-xl bg-rose-950/70 hover:bg-rose-900 text-rose-200 font-bold text-xs border border-rose-800/60 transition-all cursor-pointer"
+              title="관리자 로그아웃"
+            >
+              <Lock className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">로그아웃</span>
+            </button>
           </div>
         </div>
+
+        {/* Admin Password Change Modal */}
+        {isPasswordModalOpen && (
+          <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+            <div className="bg-slate-900 border border-slate-700 rounded-3xl w-full max-w-md overflow-hidden shadow-2xl text-slate-100">
+              <div className="bg-slate-950 px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center">
+                    <Key className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-black text-white">관리자 비밀번호 변경</h3>
+                    <p className="text-[11px] text-slate-400">새로운 비밀번호로 변경하면 이전 로그인 세션이 만료됩니다</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsPasswordModalOpen(false)}
+                  className="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {!canChangeAdminPasswordInApp() ? (
+                <div className="p-6 space-y-4 text-xs text-slate-300 leading-relaxed">
+                  <p>
+                    현재 관리자 비밀번호는 서버 환경변수(<strong>ADMIN_PASSWORD</strong>)로 보호되고 있습니다.
+                  </p>
+                  <p className="text-slate-400">
+                    비밀번호를 변경하려면 호스팅 환경(Cloudflare Workers Secrets 또는 서버 설정)의 <code className="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300">ADMIN_PASSWORD</code> 값을 수정해 주세요.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setIsPasswordModalOpen(false)}
+                    className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer"
+                  >
+                    닫기
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleChangePasswordSubmit} className="p-6 space-y-3.5">
+                  <div className="space-y-1">
+                    <label className="text-xs font-bold text-slate-300 block">현재 비밀번호</label>
+                    <input
+                      type="password"
+                      required
+                      autoComplete="current-password"
+                      value={currentPasswordInput}
+                      onChange={(e) => {
+                        setCurrentPasswordInput(e.target.value);
+                        setPasswordModalError('');
+                      }}
+                      placeholder="현재 관리자 비밀번호 입력"
+                      className="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-hidden"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-bold text-slate-300 block">새 비밀번호 (8자 이상)</label>
+                    <input
+                      type="password"
+                      required
+                      minLength={8}
+                      autoComplete="new-password"
+                      value={newPasswordInput}
+                      onChange={(e) => {
+                        setNewPasswordInput(e.target.value);
+                        setPasswordModalError('');
+                      }}
+                      placeholder="영문·숫자·특수문자 조합 8자 이상"
+                      className="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-hidden"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-bold text-slate-300 block">새 비밀번호 확인</label>
+                    <input
+                      type="password"
+                      required
+                      minLength={8}
+                      autoComplete="new-password"
+                      value={confirmNewPasswordInput}
+                      onChange={(e) => {
+                        setConfirmNewPasswordInput(e.target.value);
+                        setPasswordModalError('');
+                      }}
+                      placeholder="새 비밀번호를 한 번 더 입력"
+                      className="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-hidden"
+                    />
+                  </div>
+                  {passwordModalError && (
+                    <p className="text-xs font-bold text-rose-400">{passwordModalError}</p>
+                  )}
+                  <div className="pt-2 flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setIsPasswordModalOpen(false)}
+                      className="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs cursor-pointer"
+                    >
+                      취소
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={isChangingPassword}
+                      className="flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-60 text-slate-950 font-black text-xs cursor-pointer"
+                    >
+                      {isChangingPassword ? '변경 중...' : '비밀번호 변경'}
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* Tab switcher: Products vs Inquiries */}
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center gap-2 sm:gap-3 border-t border-slate-800/80 pt-1.5 pb-1.5 sm:pt-2 sm:pb-2 overflow-x-auto scrollbar-none">
