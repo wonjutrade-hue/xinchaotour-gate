@@ -10,6 +10,7 @@ export interface AdminAuthStatus {
   mode: 'env' | 'stored' | 'unconfigured';
   canChangeInApp: boolean;
   authenticated: boolean;
+  statusError?: string;
 }
 
 export interface AdminAuthResult {
@@ -82,6 +83,7 @@ export async function fetchAdminAuthStatus(): Promise<AdminAuthStatus> {
         mode: 'unconfigured',
         canChangeInApp: false,
         authenticated: false,
+        statusError: '관리자 인증 서버에 연결할 수 없습니다. 최신 버전으로 재배포되었는지 확인해 주세요.',
       };
     }
     const data = await res.json();
@@ -103,6 +105,7 @@ export async function fetchAdminAuthStatus(): Promise<AdminAuthStatus> {
       mode: 'unconfigured',
       canChangeInApp: false,
       authenticated: false,
+      statusError: '네트워크 오류로 관리자 인증 상태를 확인할 수 없습니다.',
     };
   }
 }

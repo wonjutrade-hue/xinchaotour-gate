@@ -479,6 +479,10 @@ export default function App() {
   const [travelInfoTab, setTravelInfoTab] = useState<TravelInfoTab>('course');
   const [isAdminMode, setIsAdminMode] = useState(false);
   const [isAdminLoginOpen, setIsAdminLoginOpen] = useState(false);
+  const isAdminLoginOpenRef = useRef(false);
+  useEffect(() => {
+    isAdminLoginOpenRef.current = isAdminLoginOpen;
+  }, [isAdminLoginOpen]);
   const [adminTargetTab, setAdminTargetTab] = useState<'products' | 'inquiries' | 'analytics' | 'guide' | 'simple_page'>('products');
   const [isFlightsModalOpen, setIsFlightsModalOpen] = useState(false);
 
@@ -661,8 +665,8 @@ export default function App() {
     if (isSavingToServerRef.current || (Date.now() - lastClientSaveTimestampRef.current < 30000)) {
       return;
     }
-    // If admin is actively editing in AdminMode, prevent background polling from overriding active form
-    if (isAdminMode) {
+    // If admin is actively editing or logging in, pause background polling so modals are never interrupted
+    if (isAdminMode || isAdminLoginOpenRef.current) {
       return;
     }
 
@@ -1384,7 +1388,7 @@ export default function App() {
                   💬 카카오톡 1:1 맞춤 상담하기
                 </a>
                 <button
-                  onClick={handleOpenAdmin}
+                  onClick={() => handleOpenAdmin()}
                   className="px-5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-2xl font-bold text-xs cursor-pointer shadow-sm flex items-center gap-1.5"
                 >
                   <PackagePlus className="w-4 h-4" />

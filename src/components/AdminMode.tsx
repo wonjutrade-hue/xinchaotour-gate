@@ -1971,119 +1971,6 @@ export const AdminMode: React.FC<AdminModeProps> = ({
           </div>
         </div>
 
-        {/* Admin Password Change Modal */}
-        {isPasswordModalOpen && (
-          <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-slate-900 border border-slate-700 rounded-3xl w-full max-w-md overflow-hidden shadow-2xl text-slate-100">
-              <div className="bg-slate-950 px-6 py-4 border-b border-slate-800 flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center">
-                    <Key className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-black text-white">관리자 비밀번호 변경</h3>
-                    <p className="text-[11px] text-slate-400">새로운 비밀번호로 변경하면 이전 로그인 세션이 만료됩니다</p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsPasswordModalOpen(false)}
-                  className="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              {!canChangeAdminPasswordInApp() ? (
-                <div className="p-6 space-y-4 text-xs text-slate-300 leading-relaxed">
-                  <p>
-                    현재 관리자 비밀번호는 서버 환경변수(<strong>ADMIN_PASSWORD</strong>)로 보호되고 있습니다.
-                  </p>
-                  <p className="text-slate-400">
-                    비밀번호를 변경하려면 호스팅 환경(Cloudflare Workers Secrets 또는 서버 설정)의 <code className="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300">ADMIN_PASSWORD</code> 값을 수정해 주세요.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setIsPasswordModalOpen(false)}
-                    className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer"
-                  >
-                    닫기
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleChangePasswordSubmit} className="p-6 space-y-3.5">
-                  <div className="space-y-1">
-                    <label className="text-xs font-bold text-slate-300 block">현재 비밀번호</label>
-                    <input
-                      type="password"
-                      required
-                      autoComplete="current-password"
-                      value={currentPasswordInput}
-                      onChange={(e) => {
-                        setCurrentPasswordInput(e.target.value);
-                        setPasswordModalError('');
-                      }}
-                      placeholder="현재 관리자 비밀번호 입력"
-                      className="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-hidden"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <label className="text-xs font-bold text-slate-300 block">새 비밀번호 (8자 이상)</label>
-                    <input
-                      type="password"
-                      required
-                      minLength={8}
-                      autoComplete="new-password"
-                      value={newPasswordInput}
-                      onChange={(e) => {
-                        setNewPasswordInput(e.target.value);
-                        setPasswordModalError('');
-                      }}
-                      placeholder="영문·숫자·특수문자 조합 8자 이상"
-                      className="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-hidden"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <label className="text-xs font-bold text-slate-300 block">새 비밀번호 확인</label>
-                    <input
-                      type="password"
-                      required
-                      minLength={8}
-                      autoComplete="new-password"
-                      value={confirmNewPasswordInput}
-                      onChange={(e) => {
-                        setConfirmNewPasswordInput(e.target.value);
-                        setPasswordModalError('');
-                      }}
-                      placeholder="새 비밀번호를 한 번 더 입력"
-                      className="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-hidden"
-                    />
-                  </div>
-                  {passwordModalError && (
-                    <p className="text-xs font-bold text-rose-400">{passwordModalError}</p>
-                  )}
-                  <div className="pt-2 flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setIsPasswordModalOpen(false)}
-                      className="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs cursor-pointer"
-                    >
-                      취소
-                    </button>
-                    <button
-                      type="submit"
-                      disabled={isChangingPassword}
-                      className="flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-60 text-slate-950 font-black text-xs cursor-pointer"
-                    >
-                      {isChangingPassword ? '변경 중...' : '비밀번호 변경'}
-                    </button>
-                  </div>
-                </form>
-              )}
-            </div>
-          </div>
-        )}
-
         {/* Tab switcher: Products vs Inquiries */}
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center gap-2 sm:gap-3 border-t border-slate-800/80 pt-1.5 pb-1.5 sm:pt-2 sm:pb-2 overflow-x-auto scrollbar-none">
           <button
@@ -5803,6 +5690,134 @@ export const AdminMode: React.FC<AdminModeProps> = ({
               </button>
             </div>
 
+          </div>
+        </div>
+      )}
+
+      {/* Admin Password Change Modal (mounted outside sticky header so fixed overlay is never clipped) */}
+      {isPasswordModalOpen && (
+        <div className="fixed inset-0 z-[120] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-slate-900 border border-slate-700 rounded-3xl w-full max-w-md overflow-hidden shadow-2xl text-slate-100 my-auto">
+            <div className="bg-slate-950 px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center">
+                  <Key className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-black text-white">관리자 비밀번호 변경</h3>
+                  <p className="text-[11px] text-slate-400">새로운 비밀번호로 변경하면 이전 로그인 세션이 만료됩니다</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsPasswordModalOpen(false)}
+                className="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {!canChangeAdminPasswordInApp() ? (
+              <div className="p-6 space-y-4 text-xs text-slate-300 leading-relaxed">
+                <p>
+                  현재 관리자 비밀번호는 서버 환경변수(<strong>ADMIN_PASSWORD</strong>)로 보호되고 있습니다.
+                </p>
+                <p className="text-slate-400">
+                  비밀번호를 변경하려면 호스팅 환경(Cloudflare Workers Secrets 또는 서버 설정)의 <code className="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300">ADMIN_PASSWORD</code> 값을 수정해 주세요.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setIsPasswordModalOpen(false)}
+                  className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer"
+                >
+                  닫기
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleChangePasswordSubmit} autoComplete="off" className="p-6 space-y-3.5">
+                <div className="space-y-1">
+                  <label htmlFor="admin-change-current-pw" className="text-xs font-bold text-slate-300 block">현재 비밀번호</label>
+                  <input
+                    id="admin-change-current-pw"
+                    type="password"
+                    required
+                    autoComplete="off"
+                    value={currentPasswordInput}
+                    onChange={(e) => {
+                      setCurrentPasswordInput(e.target.value);
+                      setPasswordModalError('');
+                    }}
+                    placeholder="현재 관리자 비밀번호 입력"
+                    className="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-hidden"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label htmlFor="admin-change-new-pw" className="text-xs font-bold text-slate-300 block">새 비밀번호 (8자 이상)</label>
+                  <input
+                    id="admin-change-new-pw"
+                    type="password"
+                    required
+                    minLength={8}
+                    autoComplete="off"
+                    value={newPasswordInput}
+                    onChange={(e) => {
+                      setNewPasswordInput(e.target.value);
+                      setPasswordModalError('');
+                    }}
+                    placeholder="영문·숫자·특수문자 조합 8자 이상"
+                    className="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-hidden"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label htmlFor="admin-change-confirm-pw" className="text-xs font-bold text-slate-300 block">새 비밀번호 확인</label>
+                  <input
+                    id="admin-change-confirm-pw"
+                    type="password"
+                    required
+                    minLength={8}
+                    autoComplete="off"
+                    value={confirmNewPasswordInput}
+                    onChange={(e) => {
+                      setConfirmNewPasswordInput(e.target.value);
+                      setPasswordModalError('');
+                    }}
+                    placeholder="새 비밀번호를 한 번 더 입력"
+                    className={`w-full bg-slate-950 border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-hidden ${
+                      confirmNewPasswordInput.length > 0 && newPasswordInput === confirmNewPasswordInput
+                        ? 'border-emerald-500 focus:border-emerald-400'
+                        : confirmNewPasswordInput.length > 0
+                        ? 'border-rose-500 focus:border-rose-400'
+                        : 'border-slate-700 focus:border-amber-400'
+                    }`}
+                  />
+                  {confirmNewPasswordInput.length > 0 && newPasswordInput === confirmNewPasswordInput && (
+                    <p className="text-[11px] font-bold text-emerald-400">비밀번호가 일치합니다.</p>
+                  )}
+                  {confirmNewPasswordInput.length > 0 && newPasswordInput !== confirmNewPasswordInput && (
+                    <p className="text-[11px] font-bold text-rose-400">새 비밀번호 확인이 일치하지 않습니다.</p>
+                  )}
+                </div>
+                {passwordModalError && (
+                  <p className="text-xs font-bold text-rose-400">{passwordModalError}</p>
+                )}
+                <div className="pt-2 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsPasswordModalOpen(false)}
+                    className="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs cursor-pointer"
+                  >
+                    취소
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={isChangingPassword}
+                    className="flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-60 text-slate-950 font-black text-xs cursor-pointer"
+                  >
+                    {isChangingPassword ? '변경 중...' : '비밀번호 변경'}
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
         </div>
       )}

@@ -65,10 +65,21 @@ function loadStoredCredential(): StoredAdminCredential | null {
 function saveStoredCredential(cred: StoredAdminCredential): void {
   inMemoryCredential = cred;
   if (!canUseFilesystem()) return;
+  const tmpPath = `${ADMIN_AUTH_FILE_PATH}.tmp.${process.pid}`;
   try {
-    fs.writeFileSync(ADMIN_AUTH_FILE_PATH, JSON.stringify(cred, null, 2), { encoding: 'utf-8', mode: 0o600 });
+    fs.writeFileSync(tmpPath, JSON.stringify(cred, null, 2), { encoding: 'utf-8', mode: 0o600 });
+    fs.renameSync(tmpPath, ADMIN_AUTH_FILE_PATH);
   } catch (err) {
-    console.warn('[AdminAuth] Failed to persist stored_admin_auth.json:', err);
+    try {
+      if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
+    } catch {
+      // ignore cleanup error
+    }
+    try {
+      fs.writeFileSync(ADMIN_AUTH_FILE_PATH, JSON.stringify(cred, null, 2), { encoding: 'utf-8', mode: 0o600 });
+    } catch (fallbackErr) {
+      console.warn('[AdminAuth] Failed to persist stored_admin_auth.json:', fallbackErr || err);
+    }
   }
 }
 
