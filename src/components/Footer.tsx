@@ -3,7 +3,7 @@ import { PhoneCall, MessageCircle, Palmtree, Users, TrendingUp, BarChart2, Exter
 import { COMPANY_PHONE, COMPANY_PHONE_TEL, getKakaoDirectLink, handleOpenKakaoTalkDirect } from '../constants';
 import { COMPANY_INFO, PARTNER_COMPANY_INFO } from '../data/companyInfo';
 import { NavPage } from './Navbar';
-import { fetchAnalyticsSummary, ANALYTICS_UPDATED_EVENT } from '../lib/analytics';
+import { fetchPublicVisitorCounts, ANALYTICS_UPDATED_EVENT } from '../lib/analytics';
 import { BrandLogoLockup } from './BrandLogoLockup';
 
 interface FooterProps {
@@ -21,7 +21,7 @@ export const Footer: React.FC<FooterProps> = ({
   useEffect(() => {
     let active = true;
     const loadStats = () => {
-      fetchAnalyticsSummary()
+      fetchPublicVisitorCounts()
         .then(res => {
           if (active && res) {
             setVisitorStats({

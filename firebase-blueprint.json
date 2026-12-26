@@ -1,0 +1,259 @@
+{
+  "entities": {
+    "AnalyticsTotals": {
+      "title": "AnalyticsTotals",
+      "description": "Global cumulative non-PII visitor counters persisted across restarts and deployments.",
+      "type": "object",
+      "properties": {
+        "totalUV": {
+          "type": "integer",
+          "description": "Cumulative count of daily unique visitors across all dates."
+        },
+        "totalPV": {
+          "type": "integer",
+          "description": "Cumulative count of page views, tab changes, and product views."
+        },
+        "totalKakaoClicks": {
+          "type": "integer",
+          "description": "Cumulative KakaoTalk consultation button clicks."
+        },
+        "totalPhoneClicks": {
+          "type": "integer",
+          "description": "Cumulative direct phone consultation button clicks."
+        },
+        "totalInquiries": {
+          "type": "integer",
+          "description": "Cumulative submitted inquiry events."
+        },
+        "lastSessionKey": {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}_[a-zA-Z0-9_\\-]+$",
+          "description": "Most recent daily unique session marker key used for atomic UV verification."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp of the last counter update."
+        }
+      },
+      "required": [
+        "totalUV",
+        "totalPV",
+        "totalKakaoClicks",
+        "totalPhoneClicks",
+        "totalInquiries",
+        "lastSessionKey",
+        "updatedAt"
+      ]
+    },
+    "AnalyticsDaily": {
+      "title": "AnalyticsDaily",
+      "description": "Per-day aggregated non-PII visitor statistics keyed by KST date (YYYY-MM-DD).",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "KST calendar date string matching document ID."
+        },
+        "uv": {
+          "type": "integer",
+          "description": "Unique visitors recorded on this KST date."
+        },
+        "pv": {
+          "type": "integer",
+          "description": "Page views recorded on this KST date."
+        },
+        "kakaoClicks": {
+          "type": "integer",
+          "description": "KakaoTalk consultation clicks on this KST date."
+        },
+        "phoneClicks": {
+          "type": "integer",
+          "description": "Phone consultation clicks on this KST date."
+        },
+        "inquiries": {
+          "type": "integer",
+          "description": "Inquiry submissions on this KST date."
+        },
+        "lastSessionKey": {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}_[a-zA-Z0-9_\\-]+$",
+          "description": "Most recent daily unique session marker key for this date."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp of the last update."
+        }
+      },
+      "required": [
+        "date",
+        "uv",
+        "pv",
+        "kakaoClicks",
+        "phoneClicks",
+        "inquiries",
+        "lastSessionKey",
+        "updatedAt"
+      ]
+    },
+    "AnalyticsSession": {
+      "title": "AnalyticsSession",
+      "description": "Immutable daily unique-visitor marker preventing double-counting the same browser within one KST day.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "KST date prefix matching sessionKey."
+        },
+        "sessionKey": {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}_[a-zA-Z0-9_\\-]+$",
+          "description": "Composite key formatted as YYYY-MM-DD_<visitorId>."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp when the session marker was created."
+        }
+      },
+      "required": ["date", "sessionKey", "createdAt"]
+    },
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "Non-PII interaction log entry for admin analytics dashboard (no IP addresses, emails, or personal identifiers).",
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "page_view",
+            "kakao_click",
+            "phone_click",
+            "inquiry_submit",
+            "product_view",
+            "tab_change"
+          ],
+          "description": "Event action category."
+        },
+        "page": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Display label of the visited page or section."
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Optional product identifier for product_view events."
+        },
+        "productTitle": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Optional product display title for product_view events."
+        },
+        "device": {
+          "type": "string",
+          "enum": ["mobile", "desktop", "tablet"],
+          "description": "Client device category."
+        },
+        "browser": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Browser label."
+        },
+        "os": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Operating system label."
+        },
+        "referrer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Normalized referrer source label."
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "KST calendar date string."
+        },
+        "hour": {
+          "type": "integer",
+          "description": "KST hour of day (0-23)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp when the event was recorded."
+        }
+      },
+      "required": [
+        "action",
+        "page",
+        "device",
+        "browser",
+        "os",
+        "referrer",
+        "date",
+        "hour",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted admin role marker document managed out-of-band in Firebase Console.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "RBAC role identifier."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Admin email address (PII, restricted to self or admin)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when admin role was granted."
+        }
+      },
+      "required": ["role", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/analytics_totals/{docId}": {
+      "schema": { "$ref": "#/entities/AnalyticsTotals" },
+      "description": "Global singleton counter document at /analytics_totals/global."
+    },
+    "/analytics_daily/{dateId}": {
+      "schema": { "$ref": "#/entities/AnalyticsDaily" },
+      "description": "Daily visitor aggregate counter document keyed by KST date YYYY-MM-DD."
+    },
+    "/analytics_sessions/{sessionKey}": {
+      "schema": { "$ref": "#/entities/AnalyticsSession" },
+      "description": "Immutable daily unique-visitor marker keyed by YYYY-MM-DD_<visitorId>."
+    },
+    "/analytics_events/{eventId}": {
+      "schema": { "$ref": "#/entities/AnalyticsEvent" },
+      "description": "Non-PII interaction logs readable and deletable by verified admins only."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin RBAC marker documents readable only by the matching user or verified admin."
+    }
+  }
+}
